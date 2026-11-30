@@ -179,19 +179,7 @@ export default function Header({ onOpenEnquiry }) {
               {t("nav_about")}
             </button>
 
-            {/* 3. Shipyard */}
-            <button
-              onClick={() => triggerUnderConstruction(t("nav_shipyard"))}
-              className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
-                isLightHeader
-                  ? "text-[#202020]/75 hover:text-black"
-                  : "text-white/80 hover:text-white"
-              }`}
-            >
-              {t("nav_shipyard")}
-            </button>
-
-            {/* 4. Brands Dropdown */}
+            {/* 3. Brands Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={handleBrandsEnter}
@@ -274,16 +262,16 @@ export default function Header({ onOpenEnquiry }) {
               </AnimatePresence>
             </div>
 
-            {/* 5. Career */}
+            {/* 4. Shipyard */}
             <button
-              onClick={() => triggerUnderConstruction(t("nav_career"))}
+              onClick={() => triggerUnderConstruction(t("nav_shipyard"))}
               className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
                 isLightHeader
                   ? "text-[#202020]/75 hover:text-black"
                   : "text-white/80 hover:text-white"
               }`}
             >
-              {t("nav_career")}
+              {t("nav_shipyard")}
             </button>
 
             {/* 6. More Dropdown */}

@@ -91,6 +91,13 @@ body {
 }
 
 /* Typography Helpers - Azimut Aesthetic */
+
+/* Justified paragraphs — all lines end at the same right edge */
+p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .label-luxury {
   font-family: var(--font-sans), sans-serif;
   font-size: 10.5px;

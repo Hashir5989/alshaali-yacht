@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import AnimatedTitle from "./AnimatedTitle";
-import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function BrandDivisionsSection() {
@@ -14,103 +14,130 @@ export default function BrandDivisionsSection() {
     {
       id: "asmaraty",
       name: t("asmaraty_title"),
-      division: isAr ? "يخوت سوبر يخت" : "Yachts",
+      division: isAr ? "يخوت سوبر يخت" : "Superyacht Series",
       tagline: t("asmaraty_tagline"),
       logoSvg: "/assets/brand-asmaraty.svg",
+      image: "/media/news/news-burj-al-arab.jpg",
       href: "/#fleet",
       badge: t("asmaraty_badge"),
+      specs: isAr ? "من 30 إلى 45 متراً" : "30m to 45m · Tri-Deck & Pilothouse",
     },
     {
       id: "glory",
       name: t("glory_title"),
-      division: isAr ? "قوارب سريعة" : "Power Boats",
+      division: isAr ? "قوارب سريعة فاخرة" : "Flybridge & Power Cruisers",
       tagline: t("glory_tagline"),
       logoSvg: "/assets/brand-glory.svg",
+      image: "/media/news/news-cruiser-yacht.jpg",
       href: "/new-build",
       badge: t("glory_badge"),
+      specs: isAr ? "من 40 إلى 88 قدماً" : "40ft to 88ft · High-Speed Luxury",
     },
     {
       id: "warrior",
       name: t("warrior_title"),
-      division: isAr ? "كونسول أوسط" : "Center Console",
+      division: isAr ? "زوارق كونسول أوسط" : "Center Console Offshore",
       tagline: t("warrior_tagline"),
       logoSvg: "/assets/brand-warrior.svg",
+      image: "/media/news/news-asmaraty-speed.jpg",
       href: "/projects",
       badge: t("warrior_badge"),
+      specs: isAr ? "من 33 إلى 43 قدماً" : "33ft to 43ft · Tournament Sportfish",
     },
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#F5F0E5] border-b border-[#E2DDD1] relative text-[#12352D] overflow-hidden">
-      {/* Ambient background light grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#C6A66B_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.035] pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+    <section id="brands" className="py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020]">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         
-        {/* Section Heading with Animated Word Reveal */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <AnimatedTitle
-            key={isAr ? "ar" : "en"}
-            tagline={t("brands_tagline")}
-            title={t("brands_title")}
-            subtitle={t("brands_subtitle")}
-            align="center"
-            dark={false}
-          />
+        {/* Section Heading - Minimalist Italian Design */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="max-w-2xl">
+            <AnimatedTitle
+              key={isAr ? "ar" : "en"}
+              tagline={t("brands_tagline")}
+              title={t("brands_title")}
+              dark={false}
+            />
+          </div>
+
+          <p className="font-sans text-xs sm:text-sm text-[#777777] max-w-md leading-relaxed font-normal">
+            {t("brands_subtitle")}
+          </p>
         </div>
 
-        {/* 3-Brand Cards Row with 3D Tilt, Glare & Dynamic Hover Lift */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 max-w-5xl mx-auto items-stretch justify-center pt-2">
+        {/* 3 Spacious Collection Showcase Cards (Azimut Style) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-10 items-stretch">
           {brandDivisions.map((brand, index) => (
             <motion.div
               key={brand.id}
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="h-full"
             >
-              <InteractiveCard3D className="h-full rounded-none">
-                <Link
-                  href={brand.href}
-                  className="group flex flex-col items-center justify-between text-center cursor-pointer p-8 sm:p-10 h-full bg-white border border-[#E2DDD1] hover:border-[#C6A66B] transition-all duration-500 shadow-sm hover:shadow-2xl hover:shadow-[#C6A66B]/15 relative overflow-hidden"
-                  aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
-                >
-                  {/* Subtle top indicator bar on hover */}
-                  <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#C6A66B] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <Link
+                href={brand.href}
+                className="group flex flex-col justify-between h-full bg-[#F4F4F2] border border-[#E5E5E5] hover:border-[#202020] transition-all duration-400 overflow-hidden"
+              >
+                {/* Large Cinematic Yacht Photography */}
+                <div className="relative aspect-[16/11] w-full overflow-hidden bg-black/5">
+                  <Image
+                    src={brand.image}
+                    alt={`${brand.name} - ${brand.division}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
-                  {/* Division Badge */}
-                  <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#5D665F] group-hover:text-[#C6A66B] transition-colors font-mono mb-4 block">
+                  {/* Badge */}
+                  <span className={`absolute top-4 ${isAr ? "right-4" : "left-4"} text-[9px] tracking-[0.22em] uppercase font-sans font-medium px-3 py-1 bg-white text-[#202020] border border-[#E5E5E5]`}>
                     {brand.badge}
                   </span>
+                </div>
 
-                  {/* Logo Display with Smooth Scale & Drop Shadow */}
-                  <div className="relative w-full h-28 sm:h-32 md:h-36 flex items-center justify-center my-4">
-                    <div className="relative w-full h-full max-w-[220px] sm:max-w-[240px] flex items-center justify-center transition-all duration-500 ease-out group-hover:scale-110 group-hover:-translate-y-2">
+                {/* Card Content & Minimal Typography */}
+                <div className="p-7 sm:p-8 flex flex-col justify-between flex-grow">
+                  <div>
+                    {/* Brand Division Logo or Monogram */}
+                    <div className="relative w-36 h-10 mb-5">
                       <Image
                         src={brand.logoSvg}
-                        alt={`${brand.name} ${brand.division}`}
+                        alt={brand.name}
                         fill
-                        sizes="(max-width: 640px) 200px, 240px"
-                        className="object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(18,53,45,0.06)] group-hover:drop-shadow-[0_12px_24px_rgba(198,166,107,0.3)]"
+                        sizes="144px"
+                        className="object-contain object-left"
                       />
                     </div>
+
+                    <h3 className="font-sans text-xl sm:text-2xl font-normal text-[#202020] mb-2">
+                      {brand.division}
+                    </h3>
+
+                    <p className="font-sans text-xs text-[#777777] leading-relaxed mb-4">
+                      {brand.tagline}
+                    </p>
+
+                    <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#777777]">
+                      {brand.specs}
+                    </p>
                   </div>
 
-                  {/* Slogan / Name below logo */}
-                  <div className="flex flex-col items-center mt-4">
-                    <span className="font-sans text-xs sm:text-[13.5px] tracking-wide text-[#5D665F] group-hover:text-[#12352D] transition-colors duration-300 font-medium">
-                      {brand.tagline}
+                  {/* Clean Minimal Link */}
+                  <div className="pt-6 mt-6 border-t border-[#E5E5E5] flex items-center justify-between">
+                    <span className="font-sans text-[11px] tracking-[0.22em] uppercase font-medium text-[#202020] group-hover:text-black">
+                      {isAr ? "استكشف المجموعة" : "Discover Collection"}
                     </span>
-                    
-                    {/* Animated Underline Expansion */}
-                    <span className="w-6 group-hover:w-16 h-[2px] bg-[#C6A66B]/30 group-hover:bg-[#C6A66B] mt-3 transition-all duration-500 ease-out" />
+                    <ArrowUpRight className={`w-4 h-4 text-[#202020] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 ${isAr ? "rotate-90" : ""}`} />
                   </div>
-                </Link>
-              </InteractiveCard3D>
+                </div>
+              </Link>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

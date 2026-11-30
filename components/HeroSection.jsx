@@ -40,7 +40,7 @@ export default function HeroSection({ onOpenEnquiry }) {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-stretch bg-[#0A211B] overflow-hidden"
+      className="relative min-h-screen flex items-stretch bg-[#141414] overflow-hidden"
     >
       {/* Background Video with Smooth Parallax & Astra Nord Maritime Mask */}
       <motion.div
@@ -59,9 +59,9 @@ export default function HeroSection({ onOpenEnquiry }) {
         </video>
 
         {/* Dual-axis maritime gradient mask */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A211B] via-[#0A211B]/85 to-transparent w-full md:w-3/4 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A211B] via-transparent to-[#0A211B]/70 pointer-events-none" />
-        <div className="absolute inset-0 bg-[#0A211B]/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/85 to-transparent w-full md:w-3/4 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-[#141414]/70 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#141414]/20 pointer-events-none" />
       </motion.div>
 
       {/* Main Inner Content */}
@@ -77,17 +77,17 @@ export default function HeroSection({ onOpenEnquiry }) {
           className="flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#C6A66B] animate-pulse" />
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#C6A66B] font-medium">
+            <span className="w-2 h-2 rounded-full bg-[#202020] animate-pulse" />
+            <p className="font-sans text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#202020] font-medium">
               Al Shaali Marine &nbsp;·&nbsp; Emirati Shipyard &nbsp;·&nbsp; Est. 1979
             </p>
           </div>
 
           {/* Live Maritime Ticker Badge */}
-          <div className="hidden sm:flex items-center gap-3 px-3 py-1 rounded-full bg-[#0A211B]/80 border border-white/10 backdrop-blur-md text-[10px] font-mono text-[#F0EBE0]/70">
+          <div className="hidden sm:flex items-center gap-3 px-3 py-1 rounded-full bg-[#141414]/80 border border-white/10 backdrop-blur-md text-[10px] font-mono text-[#F0EBE0]/70">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             <span>AJMAN YARD: {uaeTime ? `${uaeTime} GST` : "UTC+4"}</span>
-            <span className="text-[#C6A66B]">·</span>
+            <span className="text-[#202020]">·</span>
             <span>SEA: 0.4M CALM</span>
           </div>
         </motion.div>
@@ -113,7 +113,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                   initial={{ y: "115%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="inline-block italic text-[#C6A66B]"
+                  className="inline-block italic text-[#202020]"
                 >
                   Masters of the Deep.
                 </motion.span>
@@ -143,7 +143,7 @@ export default function HeroSection({ onOpenEnquiry }) {
             </a>
             <a href="#configurator" className="btn-outline-gold flex items-center gap-2 group">
               <span>Configure AS 130 Flagship</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C6A66B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-4 h-4 text-[#202020] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </motion.div>
         </div>
@@ -160,10 +160,10 @@ export default function HeroSection({ onOpenEnquiry }) {
             className="group flex flex-col justify-between p-4 -m-4 rounded-sm hover:bg-white/[0.03] transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-sans text-[11px] tracking-[0.28em] uppercase text-[#C6A66B] group-hover:text-[#E2C896] flex items-center gap-2">
+              <span className="font-sans text-[11px] tracking-[0.28em] uppercase text-[#202020] group-hover:text-[#E2C896] flex items-center gap-2">
                 01 &nbsp;·&nbsp; Superyacht New Build
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#C6A66B] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-[#202020] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
             <p className="text-xs sm:text-sm text-[#F0EBE0]/70 leading-relaxed font-light">
               Flagship AS 130 tri-deck and AS 100 composite motor yachts built in Ajman — crafted to the vision of your naval architects, or to ours.
@@ -175,10 +175,10 @@ export default function HeroSection({ onOpenEnquiry }) {
             className="group flex flex-col justify-between p-4 -m-4 rounded-sm hover:bg-white/[0.03] transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-sans text-[11px] tracking-[0.28em] uppercase text-[#C6A66B] group-hover:text-[#E2C896] flex items-center gap-2">
+              <span className="font-sans text-[11px] tracking-[0.28em] uppercase text-[#202020] group-hover:text-[#E2C896] flex items-center gap-2">
                 02 &nbsp;·&nbsp; Ajman Drydock Refit
               </span>
-              <ArrowUpRight className="w-4 h-4 text-[#C6A66B] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-[#202020] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
             <p className="text-xs sm:text-sm text-[#F0EBE0]/70 leading-relaxed font-light">
               We return your vessel to sea in flawless condition for the upcoming Mediterranean or Gulf season. 200-tonne lift capacity, managed from survey to sea trial.
@@ -190,7 +190,7 @@ export default function HeroSection({ onOpenEnquiry }) {
       {/* Floating Scroll Prompt */}
       <a
         href="#statement"
-        className="hidden md:flex absolute bottom-8 right-12 z-20 items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-[#F0EBE0]/40 hover:text-[#C6A66B] transition-colors"
+        className="hidden md:flex absolute bottom-8 right-12 z-20 items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-[#F0EBE0]/40 hover:text-[#202020] transition-colors"
       >
         <span>Scroll Down</span>
         <ArrowDown className="w-3.5 h-3.5 animate-bounce" />

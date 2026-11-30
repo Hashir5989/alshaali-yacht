@@ -7,7 +7,7 @@ import PageTransitionManager from "@/components/PageTransitionManager";
 import { LanguageProvider } from "@/context/LanguageContext";
 
 export const viewport = {
-  themeColor: "#12352D",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -30,18 +30,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-[#F5F0E5] text-[#12352D] antialiased selection:bg-[#C6A66B] selection:text-[#12352D] flex flex-col min-h-screen relative font-sans">
+      <body className="bg-white text-[#202020] antialiased selection:bg-[#202020] selection:text-white flex flex-col min-h-screen relative font-sans">
         {/* Preloader & Reticle Cursor */}
         <CurtainPreloader />
         <CustomCursor />
 
-        {/* Shimmering Maritime Atmosphere Canvas */}
+        {/* Minimal Subtle Atmosphere Canvas */}
         <OceanAtmosphereCanvas />
 
-        {/* Live Scroll Compass Rose Instrument */}
+        {/* Live Navigation Widget */}
         <ScrollCompass />
 
-        {/* Cinematic Luxury Page-to-Page Transition Manager */}
+        {/* Cinematic Luxury Page Transition Manager */}
         <LanguageProvider>
           <PageTransitionManager>
             {children}

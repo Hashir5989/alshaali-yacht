@@ -7,7 +7,7 @@ export default function AnimatedTitle({
   title,
   subtitle,
   align = "left",
-  dark = false, // true when placed on dark navy background, false for light/white backgrounds
+  dark = false, // true when placed on dark media background, false for light/white backgrounds
   className = "",
 }) {
   const words = title ? title.split(" ") : [];
@@ -16,7 +16,7 @@ export default function AnimatedTitle({
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+      transition: { staggerChildren: 0.06, delayChildren: 0.08 },
     },
   };
 
@@ -25,7 +25,7 @@ export default function AnimatedTitle({
     visible: {
       y: "0%",
       opacity: 1,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -41,27 +41,27 @@ export default function AnimatedTitle({
       {/* Tagline / Eyebrow */}
       {tagline && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-2 mb-3"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-2.5 mb-3.5"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C6A66B] animate-pulse" />
-          <span className="font-sans text-[11px] tracking-[0.32em] uppercase font-bold text-[#C6A66B]">
+          <span className={`w-1 h-1 rounded-full ${dark ? "bg-white/70" : "bg-[#202020]"}`} />
+          <span className={`font-sans text-[10.5px] tracking-[0.3em] uppercase font-medium ${dark ? "text-white/80" : "text-[#777777]"}`}>
             {tagline}
           </span>
         </motion.div>
       )}
 
-      {/* Sliced Word Heading - Light Golden on Blue backgrounds, Deep Navy on White */}
+      {/* Sliced Word Heading - Modern Minimalist Sans */}
       <motion.h2
         variants={container}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        className={`font-serif text-3xl sm:text-5xl md:text-6xl font-light leading-[1.08] flex flex-wrap gap-x-[0.28em] gap-y-1 ${
-          dark ? "text-[#F5F0E5]" : "text-[#12352D]"
+        viewport={{ once: true, margin: "-50px" }}
+        className={`font-sans text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.12] flex flex-wrap gap-x-[0.25em] gap-y-1 ${
+          dark ? "text-white" : "text-[#202020]"
         }`}
       >
         {words.map((word, index) => (
@@ -76,12 +76,12 @@ export default function AnimatedTitle({
       {/* Subtitle / Descriptive Body */}
       {subtitle && (
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className={`text-xs sm:text-sm mt-4 max-w-xl leading-relaxed font-normal ${
-            dark ? "text-[#F5F0E5]/85" : "text-[#5D665F]"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className={`text-xs sm:text-sm mt-3.5 max-w-xl leading-relaxed font-normal ${
+            dark ? "text-white/75" : "text-[#777777]"
           }`}
         >
           {subtitle}

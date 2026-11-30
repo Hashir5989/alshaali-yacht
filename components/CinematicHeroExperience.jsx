@@ -1,185 +1,93 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function CinematicHeroExperience({ onOpenEnquiry }) {
   const { isAr, t } = useLanguage();
-  const containerRef = useRef(null);
-
-  // Track scroll inside this hero container
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  // Smooth out scroll progress for buttery luxury feel
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 80,
-    damping: 25,
-    restDelta: 0.001,
-  });
-
-  // 1. Initial State: Fullscreen full-bleed media (left: 0%, no dark mask)
-  // When scrolling down: Media transitions gracefully to the right side (0% -> 26%),
-  // and the dark gradient mask smoothly blends in (opacity: 0 -> 1)
-  const mediaLeft = useTransform(smoothProgress, [0.05, 0.45], ["0%", "26%"]);
-  const maskOpacity = useTransform(smoothProgress, [0.08, 0.42], [0, 1]);
-  const videoScale = useTransform(smoothProgress, [0, 0.7], [1.06, 1.0]);
-
-  // 2. Scroll cue fades out immediately upon scrolling
-  const cueOpacity = useTransform(smoothProgress, [0, 0.12], [1, 0]);
-  const cueY = useTransform(smoothProgress, [0, 0.12], [0, 20]);
-
-  // 3. Typographic Storytelling Reveals during the scroll
-  // Eyebrow label reveals first
-  const labelOpacity = useTransform(smoothProgress, [0.2, 0.35], [0, 1]);
-  const labelY = useTransform(smoothProgress, [0.2, 0.35], [20, 0]);
-
-  // Headline staggered slide up
-  const headlineLine1Y = useTransform(smoothProgress, [0.28, 0.46], ["115%", "0%"]);
-  const headlineLine2Y = useTransform(smoothProgress, [0.34, 0.52], ["115%", "0%"]);
-
-  // Body narrative & CTAs
-  const bodyOpacity = useTransform(smoothProgress, [0.42, 0.58], [0, 1]);
-  const bodyY = useTransform(smoothProgress, [0.42, 0.58], [24, 0]);
-
-  const ctaOpacity = useTransform(smoothProgress, [0.5, 0.65], [0, 1]);
-  const ctaY = useTransform(smoothProgress, [0.5, 0.65], [20, 0]);
 
   return (
-    <div ref={containerRef} className="relative h-[240vh] bg-[#12352D]">
-      {/* Sticky Fullscreen Viewport pinned during scroll */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        
-        {/* Full-Bleed Yacht Video / Media Layer */}
-        <motion.div
-          style={{
-            left: mediaLeft,
-          }}
-          className="absolute inset-y-0 right-0 z-0 will-change-transform pointer-events-none"
+    <section className="relative h-screen w-full overflow-hidden bg-[#141414] text-white flex flex-col justify-between">
+      {/* 1. Full-Bleed Cinematic Background Video */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg"
+          className="w-full h-full object-cover object-center"
         >
-          <motion.div
-            style={{ scale: videoScale }}
-            className="w-full h-full relative"
-          >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg"
-              className="w-full h-full object-cover object-left md:object-center"
-            >
-              <source src="/media/hero-yacht.mp4" type="video/mp4" />
-            </video>
+          <source src="/media/hero-yacht.mp4" type="video/mp4" />
+        </video>
 
-            {/* Smooth Forest Green Gradient Mask — blends seamlessly with #12352D */}
-            <motion.div
-              style={{ opacity: maskOpacity }}
-              className="absolute inset-0 pointer-events-none"
-            >
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #12352D 0%, rgba(18,53,45,0.95) 16%, rgba(18,53,45,0.65) 38%, rgba(18,53,45,0) 64%)",
-                }}
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(18,53,45,0.55) 0%, transparent 22%, transparent 75%, rgba(18,53,45,0.85) 100%)",
-                }}
-              />
-            </motion.div>
-          </motion.div>
-        </motion.div>
+        {/* Minimalist Azimut Cinematic Vignette & Gradient */}
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
+      </div>
 
-        {/* Minimal Animated Scroll Cue at bottom center */}
+      {/* 2. Top Spacer for Fixed Header */}
+      <div className="pt-24 sm:pt-28" />
+
+      {/* 3. Hero Storytelling Typography */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 my-auto">
         <motion.div
-          style={{ opacity: cueOpacity, y: cueY }}
-          className="absolute left-1/2 -translate-x-1/2 bottom-8 z-20 flex flex-col items-center gap-3 pointer-events-none text-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-3xl"
         >
-          <span className="font-sans text-[10px] tracking-[0.35em] uppercase text-[#F5F0E5] font-medium">
-            {t("hero_scroll_cue")}
-          </span>
-          <div className="w-[1.5px] h-11 bg-gradient-to-b from-[#C6A66B] via-[#F5F0E5] to-transparent animate-pulse" />
-        </motion.div>
-
-        {/* Storytelling Text Content — pinned in view and reveals cleanly as user scrolls */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 pt-32 pb-14 h-full flex flex-col justify-between">
-          
-          {/* Eyebrow Label - Champagne Gold */}
-          <motion.div
-            style={{ opacity: labelOpacity, y: labelY }}
-            className="flex items-center gap-3"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C6A66B]" />
-            <p className="font-sans text-[11px] sm:text-xs tracking-[0.38em] uppercase text-[#C6A66B] font-semibold">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
+            <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-white/90 font-medium">
               {t("hero_eyebrow")}
             </p>
-          </motion.div>
-
-          {/* Lead Headline & Body - Ivory & Champagne Gold on Forest Green */}
-          <div className="my-auto max-w-3xl py-6">
-            {/* Staggered Sliced Headline */}
-            <div className="overflow-hidden mb-4">
-              <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[88px] text-[#F5F0E5] font-light leading-[1.02] tracking-[-0.015em]">
-                <span className="inline-block overflow-hidden pb-1">
-                  <motion.span
-                    style={{ y: headlineLine1Y }}
-                    className="inline-block"
-                  >
-                    {t("hero_title_line1")}
-                  </motion.span>
-                </span>
-                <br />
-                <span className="inline-block overflow-hidden pb-2">
-                  <motion.span
-                    style={{ y: headlineLine2Y }}
-                    className="inline-block italic text-[#C6A66B] font-normal"
-                  >
-                    {t("hero_title_line2")}
-                  </motion.span>
-                </span>
-              </h1>
-            </div>
-
-            <motion.p
-              style={{ opacity: bodyOpacity, y: bodyY }}
-              className="font-sans text-sm sm:text-base md:text-[17px] text-[#F5F0E5]/90 leading-relaxed max-w-2xl mb-8 font-light"
-            >
-              {t("hero_body")}
-            </motion.p>
-
-            {/* Interactive CTAs */}
-            <motion.div
-              style={{ opacity: ctaOpacity, y: ctaY }}
-              className="flex flex-wrap items-center gap-4"
-            >
-              <a href="#fleet" className="btn-ocean group flex items-center gap-2 !bg-[#C6A66B] !text-[#12352D] !border-[#C6A66B] hover:!bg-[#D4B87E]">
-                <span>{t("hero_btn_fleet")}</span>
-                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform text-[#12352D]" />
-              </a>
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry(isAr ? "استشارة اليخوت الرائدة" : "Flagship Consultation")}
-                className="btn-white-outline flex items-center gap-2 group !border-[#C6A66B]/60 !text-[#F5F0E5] hover:!bg-[#C6A66B] hover:!text-[#12352D]"
-              >
-                <span>{t("hero_btn_inquiry")}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C6A66B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </button>
-            </motion.div>
           </div>
 
+          {/* Headline - Modern Sans Minimalist Italian Luxury */}
+          <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.05] tracking-tight text-white mb-6">
+            <span>{t("hero_title_line1")}</span>
+            <br />
+            <span className="font-normal">{t("hero_title_line2")}</span>
+          </h1>
 
+          {/* Body Narrative */}
+          <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light">
+            {t("hero_body")}
+          </p>
 
+          {/* CTAs */}
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="#brands"
+              className="inline-flex items-center gap-2.5 bg-white text-[#202020] hover:bg-[#F4F4F2] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 shadow-md"
+            >
+              <span>{t("hero_btn_fleet")}</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => onOpenEnquiry && onOpenEnquiry(isAr ? "استشارة اليخوت الرائدة" : "Flagship Consultation")}
+              className="inline-flex items-center gap-2 border border-white/80 text-white hover:bg-white hover:text-[#202020] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 backdrop-blur-sm"
+            >
+              <span>{t("hero_btn_inquiry")}</span>
+              <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 4. Minimal Scroll Indicator */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 pb-8 flex items-center justify-between text-white/60 text-[10px] uppercase font-mono tracking-widest">
+        <span>EST. 1979 · AJMAN, UAE</span>
+        <div className="flex items-center gap-2 text-white/80">
+          <span className="tracking-[0.25em]">{t("hero_scroll_cue")}</span>
+          <div className="w-8 h-[1px] bg-white/60" />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

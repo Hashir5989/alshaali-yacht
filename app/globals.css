@@ -1,46 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Luxury Marine Forest Green, Champagne Gold & Ivory Palette */
-  --forest: #12352D;          /* Primary background */
-  --forest-deep: #0A211B;     /* Footer background & deepest dark */
-  --forest-dark: #0D2721;     /* Surface layer on dark */
-  --forest-light: #1A493E;    /* Elevated forest green */
-  --ivory: #F5F0E5;           /* Secondary background & primary text on dark */
-  --ivory-light: #FAF7F0;     /* Ultra soft ivory */
-  --ivory-dark: #EAE4D5;      /* Border / subtle accent on light */
-  --gold: #C6A66B;            /* Champagne Gold accent */
-  --gold-light: #D4B87E;      /* Light Champagne Gold */
-  --gold-dark: #A8884C;       /* Darker gold for active states */
-  --white: #FFFFFF;           /* Yacht cards, clean content */
-  --dark-text: #12352D;       /* Primary text on light backgrounds */
-  --muted-text: #5D665F;      /* Secondary text: Muted Sage Grey */
-  --border-light: #E2DDD1;    /* Refined border on light */
-  --border-dark: rgba(198, 166, 107, 0.25); /* Champagne border on dark */
+  /* Azimut Yachts Minimalist Italian Luxury Palette */
+  --bg-primary: #FFFFFF;       /* Pure White */
+  --bg-secondary: #F4F4F2;     /* Soft Off-White */
+  --text-primary: #202020;     /* Charcoal Black */
+  --text-secondary: #777777;   /* Refined Grey */
+  --border-light: #E5E5E5;     /* Light Grey border */
+  --border-dark: #202020;      /* Charcoal accent border */
+  --white: #FFFFFF;
+  --charcoal: #202020;
+  --grey: #777777;
 
-  /* Aliases to completely replace any old blue variables */
-  --navy: #12352D;
-  --navy-deep: #0A211B;
-  --navy-ink: #0D2721;
-  --ocean: #C6A66B;
-  --ocean-light: #D4B87E;
-  --ice: #F5F0E5;
-  --ice-tint: #FAF7F0;
-  --soft-gray: #F5F0E5;
-  --silver: #5D665F;
-  --steel: #5D665F;
-  --sapphire: #1A493E;
-  --gold-light-old: #D4B87E;
-  --gold-champagne: #C6A66B;
-  --gold-pale: #F5F0E5;
-  --gold-muted: rgba(245, 240, 229, 0.85);
+  /* Aliases to override legacy theme variables */
+  --forest: #FFFFFF;
+  --forest-deep: #F4F4F2;
+  --forest-dark: #F4F4F2;
+  --forest-light: #FFFFFF;
+  --ivory: #F4F4F2;
+  --ivory-light: #FFFFFF;
+  --ivory-dark: #EAEAE8;
+  --gold: #202020;
+  --gold-light: #333333;
+  --gold-dark: #141414;
+  --dark-text: #202020;
+  --muted-text: #777777;
+  --navy: #FFFFFF;
+  --navy-deep: #F4F4F2;
+  --navy-ink: #202020;
+  --ocean: #202020;
+  --ocean-light: #333333;
+  --ice: #F4F4F2;
+  --ice-tint: #FFFFFF;
+  --soft-gray: #F4F4F2;
+  --silver: #777777;
+  --steel: #777777;
+  --sapphire: #202020;
 
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Helvetica Neue', 'Arial', 'Inter', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
 }
 
 * {
@@ -49,91 +51,137 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--ivory);
-  color: var(--dark-text);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--dark-text);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-sans), sans-serif;
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.7;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #C6A66B;
-  color: #12352D;
+  background-color: #202020;
+  color: #FFFFFF;
 }
 
-/* Luxury minimal marine scrollbar */
+/* Minimalist Italian luxury scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F0E5;
+  background: #F4F4F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(198, 166, 107, 0.45);
-  border-radius: 3px;
+  background: #D5D5D5;
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A66B;
+  background: #202020;
 }
 
-/* Typography Helpers */
+/* Typography Helpers - Azimut Aesthetic */
 .label-luxury {
   font-family: var(--font-sans), sans-serif;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #777777;
 }
 
 .heading-serif {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
-  letter-spacing: -0.015em;
-  color: var(--dark-text);
+  letter-spacing: -0.02em;
+  color: #202020;
 }
 
 /* Glass & Surface Effects */
 .glass-panel-light {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(198, 166, 107, 0.2);
+  border: 1px solid #E5E5E5;
 }
 
 .glass-panel-navy {
-  background: rgba(18, 53, 45, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(198, 166, 107, 0.25);
+  border: 1px solid #E5E5E5;
 }
 
 .yacht-card-white {
   background: #FFFFFF;
-  border: 1px solid var(--border-light);
+  border: 1px solid #E5E5E5;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .yacht-card-white:hover {
-  border-color: var(--gold);
-  box-shadow: 0 20px 40px rgba(18, 53, 45, 0.08), 0 0 20px rgba(198, 166, 107, 0.12);
-  transform: translateY(-4px);
+  border-color: #202020;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  transform: translateY(-3px);
 }
 
-/* Champagne Gold Primary CTA Button */
+/* Azimut Luxury Primary CTA Button - Charcoal Black */
 .btn-ocean {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: #202020;
+  border: 1px solid #202020;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.btn-ocean:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #FFFFFF;
+}
+
+/* Minimalist Outline CTA Button */
+.btn-white-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #202020;
+  background: transparent;
+  border: 1px solid #202020;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-white-outline:hover {
+  background: #202020;
+  color: #FFFFFF;
+}
+
+/* Transparent Hero Button */
+.btn-hero-outline {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -142,136 +190,56 @@ body {
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #12352D;
-  background: #C6A66B;
-  border: 1px solid #C6A66B;
-  font-weight: 700;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(198, 166, 107, 0.25);
-}
-
-.btn-ocean:hover {
-  background: #D4B87E;
-  border-color: #D4B87E;
-  color: #0A211B;
-  box-shadow: 0 10px 25px rgba(198, 166, 107, 0.35);
-  transform: translateY(-2px);
-}
-
-.btn-ocean-outline {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 30px;
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #12352D;
-  border: 1.5px solid #12352D;
+  color: #FFFFFF;
   background: transparent;
-  font-weight: 600;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-ocean-outline:hover {
-  background: #12352D;
-  color: #F5F0E5;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(18, 53, 45, 0.2);
+.btn-hero-outline:hover {
+  background: #FFFFFF;
+  color: #202020;
 }
 
-.btn-white-outline {
+/* Aliases for legacy button classes */
+.btn-gold {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 30px;
+  padding: 13px 32px;
   font-size: 11px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #F5F0E5;
-  border: 1.5px solid rgba(198, 166, 107, 0.55);
-  background: rgba(18, 53, 45, 0.45);
-  backdrop-filter: blur(8px);
-  font-weight: 600;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #FFFFFF;
+  background: #202020;
+  border: 1px solid #202020;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-.btn-white-outline:hover {
-  border-color: #C6A66B;
-  background: #C6A66B;
-  color: #12352D;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(198, 166, 107, 0.3);
-}
-
-/* Backward compatibility aliases */
-.btn-gold {
-  @apply btn-ocean;
+.btn-gold:hover {
+  background: #000000;
 }
 
 .btn-outline-gold {
-  @apply btn-white-outline;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #202020;
+  background: transparent;
+  border: 1px solid #202020;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-/* Luxury Interactive Animations & Dynamic Life */
-@keyframes subtle-float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes gold-breathe {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(198, 166, 107, 0.18);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(198, 166, 107, 0.4);
-  }
-}
-
-.animate-subtle-float {
-  animation: subtle-float 5s ease-in-out infinite;
-}
-
-.gold-breathe {
-  animation: gold-breathe 4s ease-in-out infinite;
-}
-
-/* Card 3D perspective enhancements */
-.perspective-container {
-  perspective: 1200px;
-}
-
-.card-luxury {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, box-shadow;
-}
-
-.card-luxury:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px -15px rgba(18, 53, 45, 0.2);
-}
-
-/* Arabic Luxury Typography & RTL Support */
-.font-arabic {
-  font-family: 'Cairo', 'Amiri', 'Segoe UI', Tahoma, sans-serif !important;
-}
-
-.font-arabic .font-serif {
-  font-family: 'Amiri', 'Cairo', serif !important;
-  letter-spacing: normal !important;
-}
-
-[dir="rtl"] {
-  text-align: right;
-}
-
-[dir="rtl"] .object-left {
-  object-position: right !important;
+.btn-outline-gold:hover {
+  background: #202020;
+  color: #FFFFFF;
 }

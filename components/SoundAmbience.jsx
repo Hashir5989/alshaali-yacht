@@ -39,20 +39,18 @@ export default function SoundAmbience() {
           const white = Math.random() * 2 - 1;
           data[i] = (lastOut + 0.02 * white) / 1.02;
           lastOut = data[i];
-          data[i] *= 2.8; // Pink/brown ocean swell curve
+          data[i] *= 2.8;
         }
 
         const noise = ctx.createBufferSource();
         noise.buffer = buffer;
         noise.loop = true;
 
-        // Low-pass filter to sound like underwater marine swell & gentle waves
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
         filter.frequency.value = 380;
         filter.Q.value = 1.2;
 
-        // Low frequency oscillator for wave swell motion (0.14 Hz = 1 wave every ~7 seconds)
         const lfo = ctx.createOscillator();
         lfo.frequency.value = 0.14;
         const lfoGain = ctx.createGain();
@@ -60,10 +58,9 @@ export default function SoundAmbience() {
         lfo.connect(lfoGain);
         lfoGain.connect(filter.frequency);
 
-        // Master Gain
         const masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 2.0); // Gentle background volume
+        masterGain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 2.0);
         gainNodeRef.current = masterGain;
 
         noise.connect(filter);
@@ -95,23 +92,22 @@ export default function SoundAmbience() {
     <button
       onClick={toggleSound}
       title={isPlaying ? t("sound_title_mute") : t("sound_title_enable")}
-      className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#C6A66B]/30 bg-[#12352D]/80 backdrop-blur-md text-[10px] tracking-[0.22em] text-[#C6A66B] hover:border-[#C6A66B] hover:text-[#D4B87E] transition-all group shadow-lg"
+      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-current/25 bg-white/10 backdrop-blur-md text-[10px] tracking-[0.2em] hover:bg-white/20 transition-all shadow-sm"
     >
       {isPlaying ? (
         <>
-          {/* Active Animated Sound Wave Bars */}
           <div className="flex items-center gap-0.5 h-3">
-            <span className="w-0.5 bg-[#C6A66B] h-3 animate-[pulse_0.8s_ease-in-out_infinite]" />
-            <span className="w-0.5 bg-[#D4B87E] h-2 animate-[pulse_1.2s_ease-in-out_infinite_0.2s]" />
-            <span className="w-0.5 bg-[#C6A66B] h-3.5 animate-[pulse_0.9s_ease-in-out_infinite_0.4s]" />
-            <span className="w-0.5 bg-[#D4B87E] h-1.5 animate-[pulse_1.1s_ease-in-out_infinite_0.1s]" />
+            <span className="w-0.5 bg-current h-3 animate-[pulse_0.8s_ease-in-out_infinite]" />
+            <span className="w-0.5 bg-current h-2 animate-[pulse_1.2s_ease-in-out_infinite_0.2s]" />
+            <span className="w-0.5 bg-current h-3.5 animate-[pulse_0.9s_ease-in-out_infinite_0.4s]" />
+            <span className="w-0.5 bg-current h-1.5 animate-[pulse_1.1s_ease-in-out_infinite_0.1s]" />
           </div>
-          <span className="hidden sm:inline font-mono font-medium text-[#D4B87E]">{t("sound_on")}</span>
+          <span className="hidden sm:inline font-mono text-[9px]">{t("sound_on")}</span>
         </>
       ) : (
         <>
-          <VolumeX className="w-3.5 h-3.5 text-[#F5F0E5]/50 group-hover:text-[#C6A66B] transition-colors" />
-          <span className="hidden sm:inline text-[#F5F0E5]/70 font-mono">{t("sound_off")}</span>
+          <VolumeX className="w-3.5 h-3.5 opacity-70" />
+          <span className="hidden sm:inline opacity-70 font-mono text-[9px]">{t("sound_off")}</span>
         </>
       )}
     </button>

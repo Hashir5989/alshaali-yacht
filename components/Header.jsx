@@ -9,7 +9,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  Sparkles,
   Newspaper,
   Calendar,
   Phone,
@@ -43,7 +42,6 @@ export default function Header({ onOpenEnquiry }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setBrandsDropdownOpen(false);
@@ -102,7 +100,6 @@ export default function Header({ onOpenEnquiry }) {
     },
   ];
 
-  // More Submenu: News, Events & Contact Us
   const moreSubmenuItems = [
     {
       name: t("nav_news"),
@@ -132,70 +129,70 @@ export default function Header({ onOpenEnquiry }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
           isLightHeader
-            ? "bg-[#F5F0E5]/95 backdrop-blur-md border-b border-[#E2DDD1] py-3.5 shadow-md text-[#12352D]"
-            : "bg-gradient-to-b from-[#12352D]/95 via-[#12352D]/40 to-transparent py-5 text-[#F5F0E5]"
+            ? "bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] py-3.5 shadow-sm text-[#202020]"
+            : "bg-gradient-to-b from-black/60 via-black/20 to-transparent py-5 text-white"
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between">
           
-          {/* Brand Logo - Navigates to Home */}
+          {/* Brand Logo */}
           <Link href="/" className="flex items-center group py-0.5" aria-label="Al Shaali Marine Home">
-            <div className="relative h-10 sm:h-11 md:h-12 w-48 sm:w-56 md:w-60 transition-transform duration-300 group-hover:scale-[1.02]">
+            <div className="relative h-9 sm:h-10 md:h-11 w-44 sm:w-52 md:w-56 transition-transform duration-300">
               <Image
                 src={isLightHeader ? "/assets/al-shaali-logo-dark.png" : "/assets/al-shaali-logo.png"}
                 alt="Al Shaali Marine"
                 fill
                 priority
-                sizes="(max-width: 640px) 192px, 240px"
+                sizes="(max-width: 640px) 176px, 224px"
                 className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+          {/* Desktop Navigation Links - Minimalist Azimut Style */}
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
             
-            {/* 1. Home - Allowed to navigate normally */}
+            {/* 1. Home */}
             <Link
               href="/"
               className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
                 pathname === "/" && !brandsDropdownOpen && !moreDropdownOpen
-                  ? "text-[#C6A66B] font-bold"
+                  ? isLightHeader ? "text-[#202020] font-semibold" : "text-white font-semibold"
                   : isLightHeader
-                  ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                  : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                  ? "text-[#202020]/75 hover:text-black"
+                  : "text-white/80 hover:text-white"
               }`}
             >
               {t("nav_home")}
             </Link>
 
-            {/* 2. About Us - Triggers Under Construction */}
+            {/* 2. About Us */}
             <button
               onClick={() => triggerUnderConstruction(t("nav_about"))}
               className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
                 isLightHeader
-                  ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                  : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                  ? "text-[#202020]/75 hover:text-black"
+                  : "text-white/80 hover:text-white"
               }`}
             >
               {t("nav_about")}
             </button>
 
-            {/* 3. Shipyard - Triggers Under Construction */}
+            {/* 3. Shipyard */}
             <button
               onClick={() => triggerUnderConstruction(t("nav_shipyard"))}
               className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
                 isLightHeader
-                  ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                  : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                  ? "text-[#202020]/75 hover:text-black"
+                  : "text-white/80 hover:text-white"
               }`}
             >
               {t("nav_shipyard")}
             </button>
 
-            {/* 4. Brands (Dropdown Menu with Transition) */}
+            {/* 4. Brands Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={handleBrandsEnter}
@@ -206,16 +203,16 @@ export default function Header({ onOpenEnquiry }) {
                 onClick={() => setBrandsDropdownOpen((prev) => !prev)}
                 className={`font-sans text-[11px] tracking-[0.24em] uppercase flex items-center gap-1.5 transition-colors ${
                   brandsDropdownOpen
-                    ? "text-[#C6A66B] font-bold"
+                    ? isLightHeader ? "text-[#202020] font-semibold" : "text-white font-semibold"
                     : isLightHeader
-                    ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                    : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                    ? "text-[#202020]/75 hover:text-black"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <span>{t("nav_brands")}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    brandsDropdownOpen ? "rotate-180 text-[#C6A66B]" : ""
+                    brandsDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
@@ -224,15 +221,15 @@ export default function Header({ onOpenEnquiry }) {
               <AnimatePresence>
                 {brandsDropdownOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 10, scale: 0.99 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-80 bg-[#F5F0E5]/98 backdrop-blur-xl border border-[#E2DDD1] shadow-2xl p-3 z-50 text-[#12352D]"
+                    exit={{ opacity: 0, y: 6, scale: 0.99 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-80 bg-white border border-[#E5E5E5] shadow-xl p-3 z-50 text-[#202020]"
                   >
-                    <div className="text-[10px] uppercase tracking-[0.25em] font-mono font-bold text-[#5D665F] px-3 py-2 border-b border-[#E2DDD1]/70 flex items-center justify-between">
+                    <div className="text-[10px] uppercase tracking-[0.25em] font-sans font-semibold text-[#777777] px-3 py-2 border-b border-[#E5E5E5] flex items-center justify-between">
                       <span>{t("nav_brands_title")}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C6A66B]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
                     </div>
 
                     <div className="py-1">
@@ -241,21 +238,21 @@ export default function Header({ onOpenEnquiry }) {
                           key={brand.name}
                           type="button"
                           onClick={() => triggerUnderConstruction(`${brand.name} (${brand.division})`)}
-                          className={`w-full ${isAr ? "text-right" : "text-left"} group/item flex items-start gap-3 p-3 hover:bg-white transition-colors ${isAr ? "border-r-2" : "border-l-2"} border-transparent hover:border-[#C6A66B]`}
+                          className={`w-full ${isAr ? "text-right" : "text-left"} group/item flex items-start gap-3 p-3 hover:bg-[#F4F4F2] transition-colors`}
                         >
-                          <div className="w-8 h-8 rounded-none bg-[#12352D] text-[#C6A66B] flex items-center justify-center flex-shrink-0 text-xs font-serif font-bold group-hover/item:bg-[#C6A66B] group-hover/item:text-[#12352D] transition-colors">
+                          <div className="w-7 h-7 rounded-none bg-[#202020] text-white flex items-center justify-center flex-shrink-0 text-xs font-sans font-medium">
                             {brand.name[0]}
                           </div>
                           <div className="flex-grow">
                             <div className="flex items-center justify-between">
-                              <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#12352D] group-hover/item:text-[#C6A66B]">
+                              <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#202020] group-hover/item:text-black">
                                 {brand.name}
                               </span>
-                              <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 bg-[#EAE4D5] text-[#12352D] font-mono font-semibold">
+                              <span className="text-[8.5px] uppercase tracking-wider px-2 py-0.5 bg-[#F4F4F2] text-[#777777] border border-[#E5E5E5] font-sans font-medium">
                                 {brand.badge}
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#5D665F] leading-snug mt-0.5">
+                            <p className="text-[11px] text-[#777777] leading-snug mt-0.5">
                               {brand.desc}
                             </p>
                           </div>
@@ -263,11 +260,11 @@ export default function Header({ onOpenEnquiry }) {
                       ))}
                     </div>
 
-                    <div className="pt-2 border-t border-[#E2DDD1]/70 px-3 pb-1">
+                    <div className="pt-2 border-t border-[#E5E5E5] px-3 pb-1">
                       <button
                         type="button"
                         onClick={() => triggerUnderConstruction(t("nav_view_all_brands"))}
-                        className="w-full text-[10.5px] uppercase tracking-wider text-[#C6A66B] font-bold flex items-center justify-between hover:underline pt-1"
+                        className="w-full text-[10px] uppercase tracking-wider text-[#202020] font-semibold flex items-center justify-between hover:underline pt-1"
                       >
                         <span>{t("nav_view_all_brands")}</span>
                         <ArrowRight className={`w-3.5 h-3.5 ${isAr ? "rotate-180" : ""}`} />
@@ -278,19 +275,19 @@ export default function Header({ onOpenEnquiry }) {
               </AnimatePresence>
             </div>
 
-            {/* 5. Career - Triggers Under Construction */}
+            {/* 5. Career */}
             <button
               onClick={() => triggerUnderConstruction(t("nav_career"))}
               className={`font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
                 isLightHeader
-                  ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                  : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                  ? "text-[#202020]/75 hover:text-black"
+                  : "text-white/80 hover:text-white"
               }`}
             >
               {t("nav_career")}
             </button>
 
-            {/* 6. More (Submenu with News, Events & Contact Us) */}
+            {/* 6. More Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={handleMoreEnter}
@@ -301,33 +298,32 @@ export default function Header({ onOpenEnquiry }) {
                 onClick={() => setMoreDropdownOpen((prev) => !prev)}
                 className={`font-sans text-[11px] tracking-[0.24em] uppercase flex items-center gap-1.5 transition-colors ${
                   moreDropdownOpen
-                    ? "text-[#C6A66B] font-bold"
+                    ? isLightHeader ? "text-[#202020] font-semibold" : "text-white font-semibold"
                     : isLightHeader
-                    ? "text-[#12352D]/85 hover:text-[#C6A66B]"
-                    : "text-[#F5F0E5]/90 hover:text-[#C6A66B]"
+                    ? "text-[#202020]/75 hover:text-black"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <span>{t("nav_more")}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    moreDropdownOpen ? "rotate-180 text-[#C6A66B]" : ""
+                    moreDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
-              {/* More Submenu: News, Events & Contact Us */}
               <AnimatePresence>
                 {moreDropdownOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 10, scale: 0.99 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className={`absolute top-full ${isAr ? "left-0" : "right-0"} mt-1 w-84 bg-[#F5F0E5]/98 backdrop-blur-xl border border-[#E2DDD1] shadow-2xl p-3 z-50 text-[#12352D]`}
+                    exit={{ opacity: 0, y: 6, scale: 0.99 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className={`absolute top-full ${isAr ? "left-0" : "right-0"} mt-1 w-84 bg-white border border-[#E5E5E5] shadow-xl p-3 z-50 text-[#202020]`}
                   >
-                    <div className="text-[10px] uppercase tracking-[0.25em] font-mono font-bold text-[#5D665F] px-3 py-2 border-b border-[#E2DDD1]/70 flex items-center justify-between">
+                    <div className="text-[10px] uppercase tracking-[0.25em] font-sans font-semibold text-[#777777] px-3 py-2 border-b border-[#E5E5E5] flex items-center justify-between">
                       <span>{t("nav_more_title")}</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C6A66B]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
                     </div>
 
                     <div className="py-1">
@@ -338,21 +334,21 @@ export default function Header({ onOpenEnquiry }) {
                             key={item.name}
                             type="button"
                             onClick={() => triggerUnderConstruction(`${item.name} (${item.category})`)}
-                            className={`w-full ${isAr ? "text-right" : "text-left"} group/more flex items-start gap-3.5 p-3 hover:bg-white transition-colors ${isAr ? "border-r-2" : "border-l-2"} border-transparent hover:border-[#C6A66B]`}
+                            className={`w-full ${isAr ? "text-right" : "text-left"} group/more flex items-start gap-3.5 p-3 hover:bg-[#F4F4F2] transition-colors`}
                           >
-                            <div className="w-8 h-8 rounded-none bg-[#EAE4D5] text-[#12352D] flex items-center justify-center flex-shrink-0 group-hover/more:bg-[#12352D] group-hover/more:text-[#C6A66B] transition-colors">
-                              <Icon className="w-4 h-4" />
+                            <div className="w-7 h-7 rounded-none bg-[#F4F4F2] text-[#202020] border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 group-hover/more:bg-[#202020] group-hover/more:text-white transition-colors">
+                              <Icon className="w-3.5 h-3.5" />
                             </div>
                             <div className="flex-grow">
                               <div className="flex items-center justify-between">
-                                <span className="font-sans text-xs font-bold uppercase tracking-wider text-[#12352D] group-hover/more:text-[#C6A66B] block">
+                                <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#202020] block">
                                   {item.name}
                                 </span>
-                                <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 bg-[#EAE4D5] text-[#12352D] font-mono font-semibold">
+                                <span className="text-[8.5px] uppercase tracking-wider px-2 py-0.5 bg-[#F4F4F2] text-[#777777] border border-[#E5E5E5] font-sans font-medium">
                                   {item.badge}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[#5D665F] leading-snug mt-1 font-light">
+                              <p className="text-[11px] text-[#777777] leading-snug mt-1 font-light">
                                 {item.desc}
                               </p>
                             </div>
@@ -367,37 +363,35 @@ export default function Header({ onOpenEnquiry }) {
 
           </nav>
 
-          {/* Right Action: Language Switcher Button (Instead of Enquiry) */}
-          <div className="hidden sm:flex items-center gap-4">
+          {/* Right Action: Language Switcher */}
+          <div className="hidden sm:flex items-center gap-3">
             <SoundAmbience />
 
-            {/* Language Switcher Button */}
             <button
               onClick={toggleLang}
-              className={`px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase font-bold transition-all rounded-none shadow-md flex items-center gap-2 group ${
+              className={`px-4 py-2 text-[10.5px] tracking-[0.2em] uppercase font-medium transition-all rounded-none flex items-center gap-2 group ${
                 isLightHeader
-                  ? "bg-[#12352D] text-[#F5F0E5] hover:bg-[#C6A66B] hover:text-[#12352D]"
-                  : "bg-[#C6A66B] text-[#12352D] hover:bg-[#D4B87E] hover:text-[#0A211B]"
+                  ? "bg-[#202020] text-white hover:bg-black"
+                  : "bg-white text-[#202020] hover:bg-[#F4F4F2]"
               }`}
-              title={isAr ? "التبديل إلى اللغة الإنجليزية" : "التبديل إلى العربية"}
+              title={isAr ? "التبديل إلى اللغة الإنجليزية" : "Switch to Arabic"}
             >
-              <Globe className="w-4 h-4 text-[#C6A66B] group-hover:rotate-45 transition-transform" />
-              <span>{isAr ? "الإنجليزية" : "العربية"}</span>
-              <span className={`text-[9px] px-1.5 py-0.5 font-mono font-semibold rounded-none ${
-                isLightHeader ? "bg-white/15 text-[#C6A66B]" : "bg-[#12352D]/15 text-[#12352D]"
-              }`}>
-                {isAr ? "إنجليزي" : "عربي"}
-              </span>
+              <Globe className="w-3.5 h-3.5 opacity-80 group-hover:rotate-45 transition-transform" />
+              <span>{isAr ? "English" : "العربية"}</span>
             </button>
           </div>
 
           {/* Mobile Menu Button & Mobile Language Toggle */}
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-2.5 lg:hidden">
             <button
               onClick={toggleLang}
-              className="px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase border border-[#C6A66B]/50 text-[#C6A66B] bg-[#0A211B]"
+              className={`px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase border ${
+                isLightHeader
+                  ? "border-[#E5E5E5] text-[#202020] bg-white"
+                  : "border-white/40 text-white bg-black/40"
+              }`}
             >
-              {isAr ? "إنجليزي" : "عربي"}
+              {isAr ? "EN" : "عربي"}
             </button>
 
             <SoundAmbience />
@@ -405,8 +399,8 @@ export default function Header({ onOpenEnquiry }) {
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className={`p-2 transition-colors ${
-                isLightHeader ? "text-[#12352D]" : "text-[#F5F0E5]"
+              className={`p-1.5 transition-colors ${
+                isLightHeader ? "text-[#202020]" : "text-white"
               }`}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -423,16 +417,16 @@ export default function Header({ onOpenEnquiry }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className={`fixed top-[65px] left-0 right-0 z-40 bg-[#0A211B]/98 backdrop-blur-2xl border-b border-[#C6A66B]/30 text-[#F5F0E5] shadow-2xl lg:hidden overflow-y-auto max-h-[calc(100vh-70px)] ${isAr ? "text-right" : "text-left"}`}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className={`fixed top-[60px] left-0 right-0 z-40 bg-white border-b border-[#E5E5E5] text-[#202020] shadow-xl lg:hidden overflow-y-auto max-h-[calc(100vh-65px)] ${isAr ? "text-right" : "text-left"}`}
           >
-            <div className="px-6 py-8 flex flex-col gap-4">
+            <div className="px-6 py-6 flex flex-col gap-3">
               
               {/* Home */}
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="font-sans text-sm tracking-[0.25em] uppercase py-2 border-b border-[#C6A66B]/20 font-bold text-white hover:text-[#C6A66B]"
+                className="font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] font-semibold text-[#202020]"
               >
                 {t("nav_home")}
               </Link>
@@ -441,7 +435,7 @@ export default function Header({ onOpenEnquiry }) {
               <button
                 type="button"
                 onClick={() => triggerUnderConstruction(t("nav_about"))}
-                className={`${isAr ? "text-right" : "text-left"} font-sans text-sm tracking-[0.25em] uppercase py-2 border-b border-[#C6A66B]/20 text-[#F5F0E5] hover:text-[#C6A66B]`}
+                className={`${isAr ? "text-right" : "text-left"} font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] text-[#202020]`}
               >
                 {t("nav_about")}
               </button>
@@ -450,36 +444,32 @@ export default function Header({ onOpenEnquiry }) {
               <button
                 type="button"
                 onClick={() => triggerUnderConstruction(t("nav_shipyard"))}
-                className={`${isAr ? "text-right" : "text-left"} font-sans text-sm tracking-[0.25em] uppercase py-2 border-b border-[#C6A66B]/20 text-[#F5F0E5] hover:text-[#C6A66B]`}
+                className={`${isAr ? "text-right" : "text-left"} font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] text-[#202020]`}
               >
                 {t("nav_shipyard")}
               </button>
 
               {/* Brands Accordion */}
-              <div className="border-b border-[#C6A66B]/20 pb-2">
+              <div>
                 <button
                   type="button"
                   onClick={() => setMobileBrandsExpanded((prev) => !prev)}
-                  className="w-full flex items-center justify-between font-sans text-sm tracking-[0.25em] uppercase py-2 text-[#C6A66B] font-bold"
+                  className={`w-full flex items-center justify-between font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] text-[#202020]`}
                 >
                   <span>{t("nav_brands")}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      mobileBrandsExpanded ? "rotate-180" : ""
-                    }`}
-                  />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileBrandsExpanded ? "rotate-180" : ""}`} />
                 </button>
 
                 {mobileBrandsExpanded && (
-                  <div className={`${isAr ? "pr-4 border-r" : "pl-4 border-l"} pt-2 space-y-3 pb-2 border-[#C6A66B]/30 mt-1`}>
+                  <div className="py-2 pl-4 flex flex-col gap-2">
                     {brandItems.map((brand) => (
                       <button
                         key={brand.name}
                         type="button"
                         onClick={() => triggerUnderConstruction(`${brand.name} (${brand.division})`)}
-                        className={`block w-full ${isAr ? "text-right" : "text-left"} text-xs uppercase tracking-wider text-[#F5F0E5]/80 hover:text-[#C6A66B]`}
+                        className={`text-xs py-1.5 text-[#777777] hover:text-[#202020] ${isAr ? "text-right" : "text-left"}`}
                       >
-                        <span className="font-bold">{brand.name}</span> · {brand.desc}
+                        {brand.name} — {brand.division}
                       </button>
                     ))}
                   </div>
@@ -490,57 +480,43 @@ export default function Header({ onOpenEnquiry }) {
               <button
                 type="button"
                 onClick={() => triggerUnderConstruction(t("nav_career"))}
-                className={`${isAr ? "text-right" : "text-left"} font-sans text-sm tracking-[0.25em] uppercase py-2 border-b border-[#C6A66B]/20 text-[#F5F0E5] hover:text-[#C6A66B]`}
+                className={`${isAr ? "text-right" : "text-left"} font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] text-[#202020]`}
               >
                 {t("nav_career")}
               </button>
 
-              {/* More (News, Events & Contact Us) Accordion */}
-              <div className="border-b border-[#C6A66B]/20 pb-2">
+              {/* More Accordion */}
+              <div>
                 <button
                   type="button"
                   onClick={() => setMobileMoreExpanded((prev) => !prev)}
-                  className="w-full flex items-center justify-between font-sans text-sm tracking-[0.25em] uppercase py-2 text-[#F5F0E5] hover:text-[#C6A66B]"
+                  className={`w-full flex items-center justify-between font-sans text-xs tracking-[0.22em] uppercase py-2.5 border-b border-[#E5E5E5] text-[#202020]`}
                 >
                   <span>{t("nav_more")}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      mobileMoreExpanded ? "rotate-180 text-[#C6A66B]" : ""
-                    }`}
-                  />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileMoreExpanded ? "rotate-180" : ""}`} />
                 </button>
 
                 {mobileMoreExpanded && (
-                  <div className={`${isAr ? "pr-4 border-r" : "pl-4 border-l"} pt-2 space-y-3 pb-2 border-[#C6A66B]/30 mt-1`}>
+                  <div className="py-2 pl-4 flex flex-col gap-2">
                     {moreSubmenuItems.map((item) => (
                       <button
                         key={item.name}
                         type="button"
                         onClick={() => triggerUnderConstruction(`${item.name} (${item.category})`)}
-                        className={`block w-full ${isAr ? "text-right" : "text-left"} text-xs uppercase tracking-wider text-[#F5F0E5]/80 hover:text-[#C6A66B]`}
+                        className={`text-xs py-1.5 text-[#777777] hover:text-[#202020] ${isAr ? "text-right" : "text-left"}`}
                       >
-                        <span className="font-bold">{item.name}</span> · {item.category}
+                        {item.name}
                       </button>
                     ))}
                   </div>
                 )}
               </div>
 
-              {/* Mobile Language Toggle CTA */}
-              <button
-                onClick={toggleLang}
-                className="w-full bg-[#C6A66B] text-[#12352D] py-3.5 text-xs font-sans tracking-[0.25em] uppercase font-bold mt-4 shadow-lg flex items-center justify-center gap-2 hover:bg-[#D4B87E] transition-colors"
-              >
-                <Globe className="w-4 h-4" />
-                <span>{isAr ? "التبديل إلى اللغة الإنجليزية" : "التبديل إلى العربية"}</span>
-              </button>
-
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Under Construction Modal */}
       <UnderConstructionModal
         isOpen={!!underConstructionTarget}
         sectionName={underConstructionTarget || ""}

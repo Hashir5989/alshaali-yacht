@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Compass, Anchor, ShieldCheck, ArrowRight } from "lucide-react";
 import AnimatedTitle from "./AnimatedTitle";
-import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutUsHomeSection() {
@@ -30,144 +29,132 @@ export default function AboutUsHomeSection() {
   ];
 
   return (
-    <section id="about-us" className="py-24 sm:py-32 bg-[#12352D] border-b border-[#C6A66B]/20 relative overflow-hidden text-[#F5F0E5]">
-      {/* Decorative ambient maritime glow */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#C6A66B]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#0A211B]/80 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+    <section id="about-us" className="py-24 sm:py-32 bg-[#F4F4F2] border-b border-[#E5E5E5] text-[#202020]">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Editorial Storytelling, Attractive Heading & Lead Paragraphs */}
+          {/* Left Column: Editorial Storytelling */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             
-            {/* Animated Title Component (Dark Mode) */}
             <div className="mb-6">
               <AnimatedTitle
                 key={isAr ? "ar" : "en"}
                 tagline={t("about_tagline")}
                 title={t("about_title")}
-                dark={true}
+                dark={false}
               />
             </div>
 
             {/* Paragraph 1 */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="text-sm sm:text-base text-[#F5F0E5]/90 leading-relaxed font-light mb-5"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-sm sm:text-base text-[#202020] leading-relaxed font-light mb-5"
             >
               {t("about_p1")}
             </motion.p>
 
             {/* Paragraph 2 */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="text-xs sm:text-sm text-[#F5F0E5]/80 leading-relaxed font-normal mb-8"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-xs sm:text-sm text-[#777777] leading-relaxed font-normal mb-8"
             >
               {t("about_p2")}
             </motion.p>
 
-            {/* 3 Pillar Value Highlights with Micro-Interactions */}
+            {/* 3 Pillar Value Highlights */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 pt-6 border-t border-[#C6A66B]/20"
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 pt-6 border-t border-[#E5E5E5]"
             >
               {pillars.map((pillar) => (
-                <motion.div
+                <div
                   key={pillar.title}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-start gap-3 p-3 rounded-none bg-[#0A211B]/60 border border-[#C6A66B]/25 hover:border-[#C6A66B] transition-all cursor-default"
+                  className="flex items-start gap-3 p-4 bg-white border border-[#E5E5E5] transition-all hover:border-[#202020]"
                 >
-                  <div className="w-8 h-8 rounded-none bg-[#12352D] border border-[#C6A66B]/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <pillar.icon className="w-4 h-4 text-[#C6A66B]" />
+                  <div className="w-7 h-7 bg-[#F4F4F2] border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 mt-0.5 text-[#202020]">
+                    <pillar.icon className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <h4 className="font-sans text-[11px] uppercase tracking-wider text-[#C6A66B] font-bold">
+                    <h4 className="font-sans text-[11px] uppercase tracking-wider text-[#202020] font-semibold">
                       {pillar.title}
                     </h4>
-                    <p className="text-[11px] text-[#F5F0E5]/75 mt-0.5 leading-snug">
+                    <p className="text-[11px] text-[#777777] mt-1 leading-snug">
                       {pillar.desc}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </motion.div>
 
             {/* Contact Button Link */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: 0.45 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 bg-[#C6A66B] text-[#12352D] hover:bg-[#D4B87E] px-7 py-3.5 font-sans text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 shadow-md group hover:shadow-xl hover:shadow-[#C6A66B]/20"
+                className="inline-flex items-center gap-3 bg-[#202020] text-white hover:bg-black px-8 py-4 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm"
               >
                 <span>{t("about_cta")}</span>
-                <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${isAr ? "rotate-180 group-hover:-translate-x-1.5" : "group-hover:translate-x-1.5"}`} />
+                <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${isAr ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`} />
               </Link>
             </motion.div>
           </div>
 
-          {/* Right Column: Architectural Photography with 3D Tilt & Specular Glare */}
+          {/* Right Column: Architectural Photography */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
             className="lg:col-span-5 relative"
           >
-            <InteractiveCard3D className="w-full">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#C6A66B]/30 shadow-2xl bg-[#0A211B] group">
-                <Image
-                  src="/media/yachts/about-crafting-mastery.jpg"
-                  alt={isAr ? "الشعالي مارين - صناعة الريادة البحرية لأربعة عقود" : "Al Shaali Marine - Crafting Arabian Maritime Mastery for Over Four Decades"}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A211B]/95 via-transparent to-black/20" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-white group">
+              <Image
+                src="/media/yachts/about-crafting-mastery.jpg"
+                alt={isAr ? "الشعالي مارين - صناعة الريادة البحرية لأربعة عقود" : "Al Shaali Marine - Crafting Arabian Maritime Mastery for Over Four Decades"}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
 
-                {/* Floating Top Heritage Milestone Badge */}
-                <div className={`absolute top-6 ${isAr ? "right-6" : "left-6"} bg-[#0A211B]/95 backdrop-blur-md border border-[#C6A66B]/40 px-4 py-2.5 shadow-lg group-hover:border-[#C6A66B] transition-colors`}>
-                  <span className="font-serif text-2xl text-[#C6A66B] block font-light leading-none">{isAr ? "١٩٧٩" : "1979"}</span>
-                  <span className="font-sans text-[8.5px] tracking-[0.28em] uppercase text-[#F5F0E5] block mt-1 font-bold">
-                    {isAr ? "عام التأسيس والريادة" : "Pioneering Est. Date"}
-                  </span>
-                </div>
+              {/* Top Milestone Badge */}
+              <div className={`absolute top-6 ${isAr ? "right-6" : "left-6"} bg-white/95 backdrop-blur-sm border border-[#E5E5E5] px-4 py-2.5 shadow-sm text-[#202020]`}>
+                <span className="font-sans text-2xl font-light block leading-none">{isAr ? "١٩٧٩" : "1979"}</span>
+                <span className="font-sans text-[8px] tracking-[0.25em] uppercase text-[#777777] block mt-1 font-medium">
+                  {isAr ? "عام التأسيس والريادة" : "Pioneering Est. Date"}
+                </span>
+              </div>
 
-                {/* Bottom Inscription Box */}
-                <div className="absolute bottom-6 left-6 right-6 bg-[#0A211B]/95 backdrop-blur-md border border-[#C6A66B]/30 p-5 shadow-xl group-hover:border-[#C6A66B]/60 transition-colors">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="font-serif text-lg text-[#F5F0E5] font-light leading-tight">
-                        {isAr ? "صُنعت يدوياً في عجمان، الإمارات" : "Handcrafted in Ajman, UAE"}
-                      </p>
-                      <p className="font-sans text-[9px] tracking-[0.25em] uppercase text-[#C6A66B] mt-1 font-semibold">
-                        {isAr ? "يخوت مطابقة لمعايير لويدز ريجستر" : "Lloyd's Register Compliant Superyachts"}
-                      </p>
-                    </div>
-                    <div className="w-10 h-10 rounded-full border border-[#C6A66B]/40 flex items-center justify-center flex-shrink-0 bg-[#12352D]">
-                      <span className="text-[#C6A66B] text-xs font-mono font-bold">{isAr ? "٤٥ عاماً" : "45Y"}</span>
-                    </div>
+              {/* Bottom Inscription Box */}
+              <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm border border-[#E5E5E5] p-5 shadow-sm text-[#202020]">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-sans text-base font-medium leading-tight text-[#202020]">
+                      {isAr ? "صُنعت يدوياً في عجمان، الإمارات" : "Handcrafted in Ajman, UAE"}
+                    </p>
+                    <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#777777] mt-1 font-normal">
+                      {isAr ? "يخوت مطابقة لمعايير لويدز ريجستر" : "Lloyd's Register Compliant Superyachts"}
+                    </p>
+                  </div>
+                  <div className="w-9 h-9 border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 bg-[#F4F4F2]">
+                    <span className="text-[#202020] text-xs font-mono font-bold">{isAr ? "٤٥ عاماً" : "45Y"}</span>
                   </div>
                 </div>
               </div>
-            </InteractiveCard3D>
-
-            {/* Decorative Offset Gold Frame Accent */}
-            <div className={`absolute -bottom-4 ${isAr ? "-left-4" : "-right-4"} w-full h-full border border-[#C6A66B]/25 -z-10 pointer-events-none hidden sm:block`} />
+            </div>
           </motion.div>
 
         </div>

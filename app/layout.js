@@ -1,5 +1,4 @@
 import "./globals.css";
-import CurtainPreloader from "@/components/CurtainPreloader";
 import CustomCursor from "@/components/CustomCursor";
 import OceanAtmosphereCanvas from "@/components/OceanAtmosphereCanvas";
 import ScrollCompass from "@/components/ScrollCompass";
@@ -31,8 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
       <body className="bg-white text-[#202020] antialiased selection:bg-[#202020] selection:text-white flex flex-col min-h-screen relative font-sans">
-        {/* Preloader & Reticle Cursor */}
-        <CurtainPreloader />
+        {/* Reticle Cursor */}
         <CustomCursor />
 
         {/* Minimal Subtle Atmosphere Canvas */}

@@ -43,7 +43,7 @@ export default function BrandDivisionsSection() {
   return (
     <section className="py-20 sm:py-28 bg-[#BFC5C8] border-b border-[#AAB1B5] relative text-[#202020] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
-        
+
         {/* Section Heading with Animated Word Reveal */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <AnimatedTitle
@@ -96,7 +96,7 @@ export default function BrandDivisionsSection() {
                     <span className="font-sans text-xs sm:text-[13.5px] tracking-wide text-[#777777] group-hover:text-[#202020] transition-colors duration-300 font-medium">
                       {brand.tagline}
                     </span>
-                    
+
                     {/* Animated Underline Expansion */}
                     <span className="w-6 group-hover:w-16 h-[1.5px] bg-[#202020]/30 group-hover:bg-[#202020] mt-3 transition-all duration-500 ease-out" />
                   </div>

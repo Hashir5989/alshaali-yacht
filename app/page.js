@@ -4,7 +4,6 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import CinematicHeroExperience from "@/components/CinematicHeroExperience";
 import BrandDivisionsSection from "@/components/BrandDivisionsSection";
-import YachtModelSliderSection from "@/components/YachtModelSliderSection";
 import AboutUsHomeSection from "@/components/AboutUsHomeSection";
 import ShipyardRefitSection from "@/components/ShipyardRefitSection";
 import ChairmanSection from "@/components/ChairmanSection";
@@ -36,13 +35,10 @@ export default function HomePage() {
         {/* 1. Immersive Fullscreen Hero Experience */}
         <CinematicHeroExperience onOpenEnquiry={handleOpenEnquiry} />
 
-        {/* 2. Brand Divisions (Asmaraty, Glory, Warrior - Preserved as Original 3-Card Layout) */}
+        {/* 2. Brand Divisions (Asmaraty, Glory, Warrior) on Azimut Cool Grey (#BFC5C8) */}
         <BrandDivisionsSection />
 
-        {/* 3. Azimut Reference Yacht Model Slider on Cool Grey (#BFC5C8) with Pill Buttons & Floating Arrow Controls */}
-        <YachtModelSliderSection />
-
-        {/* 4. About Us & Four Decades of Arabian Shipbuilding Mastery (Pure White with Nautical Contour Map) */}
+        {/* 3. About Us & Four Decades of Arabian Shipbuilding Mastery (Pure White with Nautical Contour Map) */}
         <AboutUsHomeSection />
 
         {/* 5. Ajman Shipyard & Drydock Atelier Facilities */}

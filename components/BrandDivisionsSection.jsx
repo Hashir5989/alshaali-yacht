@@ -41,7 +41,7 @@ export default function BrandDivisionsSection() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
+    <section className="py-20 sm:py-28 bg-[#BFC5C8] border-b border-[#AAB1B5] relative text-[#202020] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         
         {/* Section Heading with Animated Word Reveal */}
@@ -70,7 +70,7 @@ export default function BrandDivisionsSection() {
               <InteractiveCard3D className="h-full rounded-none">
                 <Link
                   href={brand.href}
-                  className="group flex flex-col items-center justify-between text-center cursor-pointer p-8 sm:p-10 h-full bg-[#F4F4F2] border border-[#E5E5E5] hover:border-[#202020] transition-all duration-400 shadow-sm hover:shadow-xl relative overflow-hidden"
+                  className="group flex flex-col items-center justify-between text-center cursor-pointer p-8 sm:p-10 h-full bg-white border border-[#AAB1B5]/60 hover:border-[#202020] transition-all duration-400 shadow-sm hover:shadow-xl relative overflow-hidden"
                   aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
                 >
                   {/* Division Badge */}

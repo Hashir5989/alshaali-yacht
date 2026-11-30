@@ -45,15 +45,15 @@ export default function BrandDivisionsSection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
 
         {/* Section Heading with Animated Word Reveal */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
           <AnimatedTitle
             key={isAr ? "ar" : "en"}
             tagline={t("brands_tagline")}
             title={t("brands_title")}
             subtitle={
               <>
-                <span className="block">Our fleet encompasses three specialized, world-class brands engineered for every maritime calling —</span>
-                <span className="block">delivering bespoke luxury superyachts, dynamic offshore powerboats, and tactical tournament center consoles.</span>
+                <span className="lg:block">Our fleet encompasses three specialized, world-class brands engineered for every maritime calling delivering bespoke luxury superyachts, </span>
+                <span className="lg:block">dynamic offshore powerboats, and tactical tournament center consoles.</span>
               </>
             }
             align="center"

@@ -29,7 +29,7 @@ export default function RefitPage() {
       desc: "One written plan and drydock agreement before the vessel arrives at Ajman.",
       items: [
         "Itemized scope of work with detailed engineering specifications for every trade",
-        "200-tonne haul-out slot, drydock schedule, and critical path milestones",
+        "Dedicated haul-out slot, shipyard schedule, and critical path milestones",
         "Long-lead machinery parts and Awlgrip / Alexseal paint batches ordered early",
         "Continuous transparent reporting directly to the owner and representative",
       ],
@@ -63,7 +63,7 @@ export default function RefitPage() {
   const faqs = [
     {
       q: "Where does Al Shaali Marine carry out superyacht refits?",
-      a: "At our dedicated 45,000 sqm direct seafront drydock facility in Ajman, United Arab Emirates, equipped with a 200-tonne marine travel lift and climate-controlled enclosed sheds.",
+      a: "At our dedicated 45,000 sqm direct seafront facility in Ajman, United Arab Emirates, equipped with precision marine boat hoists, slipways, and climate-controlled enclosed sheds.",
     },
     {
       q: "Can the interior and exterior living areas be redesigned during refit?",

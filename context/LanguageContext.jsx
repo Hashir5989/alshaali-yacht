@@ -4,8 +4,8 @@ import { createContext, useContext } from "react";
 
 const LanguageContext = createContext({
   lang: "en",
-  setLang: () => {},
-  toggleLang: () => {},
+  setLang: () => { },
+  toggleLang: () => { },
   isAr: false,
   t: (key) => key,
 });
@@ -43,9 +43,9 @@ export const translations = {
     hero_eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1979",
     hero_title_line1: "Pioneers of the Gulf.",
     hero_title_line2: "Masters of the Deep.",
-    hero_body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in Ajman, every hull answers to four decades of continuous Emirati composite shipbuilding mastery.",
+    hero_body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.",
     hero_btn_fleet: "Explore 2026 Fleet",
-    hero_btn_inquiry: "Commission Inquiry",
+    hero_btn_inquiry: "Sea Trial Enquiry",
 
     // Brand Divisions Section
     brands_tagline: "Al Shaali Marine Group Divisions",
@@ -85,8 +85,8 @@ export const translations = {
     shipyard_badge_2: "Hull Re-engineering",
     shipyard_feature_title: "Every season counts. We ensure your vessel is back at sea without delay.",
     shipyard_feature_desc: "Whether conducting routine annual maintenance, complete engine repowering with MTU or Caterpillar certified technicians, or an ambitious multi-deck interior reconstruction, Al Shaali Marine delivers unyielding German-grade engineering with Emirati hospitality.",
-    shipyard_cap1_title: "200-Tonne Travel Lift Haul-Out",
-    shipyard_cap1_desc: "Accommodating motor yachts and superyachts up to 55 metres directly into our Ajman drydocks.",
+    shipyard_cap1_title: "Precision Slipway & Boat Hoist Haul-Out",
+    shipyard_cap1_desc: "Dedicated boat hoists and specialized slipway handling to haul out and launch custom yachts safely without hull stress.",
     shipyard_cap2_title: "Climate-Controlled Alexseal Paint Sheds",
     shipyard_cap2_desc: "Dust-free, humidity-regulated spray environments producing mirror-finish superyacht topcoats.",
     shipyard_cap3_title: "TASNEEF & Lloyd's Survey Classification",
@@ -379,8 +379,8 @@ export const translations = {
 
 export function LanguageProvider({ children }) {
   const lang = "en";
-  const setLang = () => {};
-  const toggleLang = () => {};
+  const setLang = () => { };
+  const toggleLang = () => { };
   const isAr = false;
   const t = (key) => translations["en"]?.[key] || key;
 

@@ -110,7 +110,7 @@ export default function CareersPage() {
                 {
                   icon: Wrench,
                   title: "World-Class Infrastructure",
-                  desc: "45,000 sqm drydocks, 200-tonne travel lifts, and climate-controlled vacuum infusion halls.",
+                  desc: "45,000 sqm dedicated boatyard facilities, precision boat hoists, and climate-controlled vacuum infusion halls.",
                 },
                 {
                   icon: Compass,

@@ -181,7 +181,7 @@ export default function HeroSection({ onOpenEnquiry }) {
               <ArrowUpRight className="w-4 h-4 text-[#202020] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
             <p className="text-xs sm:text-sm text-[#F0EBE0]/70 leading-relaxed font-light">
-              We return your vessel to sea in flawless condition for the upcoming Mediterranean or Gulf season. 200-tonne lift capacity, managed from survey to sea trial.
+              We return your vessel to sea in flawless condition for the upcoming Mediterranean or Gulf season. Comprehensive slipway and haul-out facilities, managed from survey to sea trial.
             </p>
           </a>
         </motion.div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import CinematicHeroExperience from "@/components/CinematicHeroExperience";
 import BrandDivisionsSection from "@/components/BrandDivisionsSection";
+import YachtModelSliderSection from "@/components/YachtModelSliderSection";
 import AboutUsHomeSection from "@/components/AboutUsHomeSection";
 import ShipyardRefitSection from "@/components/ShipyardRefitSection";
 import ChairmanSection from "@/components/ChairmanSection";
@@ -32,28 +33,31 @@ export default function HomePage() {
       <Header onOpenEnquiry={handleOpenEnquiry} />
 
       <main className="flex-grow">
-        {/* 1. Immersive Cinematic Hero with Mouse Depth, Video, Ajman Telemetry & Sound Ambience */}
+        {/* 1. Immersive Fullscreen Hero Experience */}
         <CinematicHeroExperience onOpenEnquiry={handleOpenEnquiry} />
 
-        {/* 2. Specialized Brand Divisions (Asmaraty, Glory, Warrior) */}
+        {/* 2. Brand Divisions (Asmaraty, Glory, Warrior - Preserved as Original 3-Card Layout) */}
         <BrandDivisionsSection />
 
-        {/* 3. About Us & Four Decades of Arabian Shipbuilding Mastery */}
+        {/* 3. Azimut Reference Yacht Model Slider on Cool Grey (#BFC5C8) with Pill Buttons & Floating Arrow Controls */}
+        <YachtModelSliderSection />
+
+        {/* 4. About Us & Four Decades of Arabian Shipbuilding Mastery (Pure White with Nautical Contour Map) */}
         <AboutUsHomeSection />
 
-        {/* 4. Ajman Shipyard & Drydock Atelier Facilities */}
+        {/* 5. Ajman Shipyard & Drydock Atelier Facilities */}
         <ShipyardRefitSection onOpenEnquiry={handleOpenEnquiry} />
 
-        {/* 5. Chairman's Vision & Leadership Message */}
+        {/* 6. Chairman's Vision & Leadership Message */}
         <ChairmanSection />
 
-        {/* 6. Latest News & Shipyard Dispatches */}
+        {/* 7. Latest News & Shipyard Dispatches */}
         <JournalHomeSection />
 
-        {/* 7. Words from Our Owners & Captains Testimonial Carousel */}
+        {/* 8. Words from Our Owners & Captains Testimonial Carousel */}
         <TestimonialCarouselSection />
 
-        {/* 8. Private Commission & Drydock Inquiries (Ajman & Dubai Consultation) */}
+        {/* 9. Private Commission & Drydock Inquiries (Ajman & Dubai Consultation) */}
         <CtaVideoSection onOpenEnquiry={handleOpenEnquiry} />
       </main>
 

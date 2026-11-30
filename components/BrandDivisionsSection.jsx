@@ -1,148 +1,110 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+import { motion } from "framer-motion";
+import AnimatedTitle from "./AnimatedTitle";
+import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function BrandDivisionsSection() {
   const { isAr, t } = useLanguage();
-  const sliderRef = useRef(null);
 
-  const scrollLeft = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({ left: isAr ? 480 : -480, behavior: "smooth" });
-    }
-  };
-
-  const scrollRight = () => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({ left: isAr ? -480 : 480, behavior: "smooth" });
-    }
-  };
-
-  const yachtShowcase = [
+  const brandDivisions = [
     {
-      id: "as-130",
-      title: isAr ? "يخت AS 130 ثلاثي الطوابق" : "SEADECK 9 · AS 130",
-      headline: isAr ? "قمة الفخامة البحرية" : "AS 130 TRI-DECK",
-      pillLabel: isAr ? "اكتشف المزيد" : "Discover more",
-      image: "/media/news/news-burj-al-arab.jpg",
+      id: "asmaraty",
+      name: t("asmaraty_title"),
+      division: isAr ? "يخوت سوبر يخت" : "Yachts",
+      tagline: t("asmaraty_tagline"),
+      logoSvg: "/assets/brand-asmaraty.svg",
       href: "/#fleet",
+      badge: t("asmaraty_badge"),
     },
     {
-      id: "as-100",
-      title: isAr ? "المستكشف الكبير" : "THE VOYAGER",
-      headline: isAr ? "يخت AS 100 المرتفع" : "THE VOYAGER",
-      pillLabel: isAr ? "يخت AS 100" : "AS 100 Pilothouse",
-      image: "/media/news/news-cruiser-yacht.jpg",
-      href: "/yachts/as-100",
-    },
-    {
-      id: "glory-85",
-      title: isAr ? "فن العيش في الهواء الطلق" : "THE ART OF OPEN-AIR LIVING",
-      headline: isAr ? "جلوري 85 فلاي بريدج" : "THE ART OF OPEN-AIR LIVING",
-      pillLabel: isAr ? "جلوري 85" : "Glory 85 Fly",
-      image: "/media/news/news-asmaraty-speed.jpg",
+      id: "glory",
+      name: t("glory_title"),
+      division: isAr ? "قوارب سريعة" : "Power Boats",
+      tagline: t("glory_tagline"),
+      logoSvg: "/assets/brand-glory.svg",
       href: "/new-build",
+      badge: t("glory_badge"),
     },
     {
-      id: "warrior-43",
-      title: isAr ? "روحان في قلب واحد" : "TWO SOULS. ONE HEART",
-      headline: isAr ? "واريور 43 عالي الأداء" : "WARRIOR 43 PERFORMANCE",
-      pillLabel: isAr ? "واريور 43" : "Warrior 43",
-      image: "/media/yachts/an-owner-at-ease-on-the-aft-deck-mediterranean-coast-behind.png",
+      id: "warrior",
+      name: t("warrior_title"),
+      division: isAr ? "كونسول أوسط" : "Center Console",
+      tagline: t("warrior_tagline"),
+      logoSvg: "/assets/brand-warrior.svg",
       href: "/projects",
-    },
-    {
-      id: "shark-36",
-      title: isAr ? "أداء الصيد البحري المفتوح" : "OFFSHORE TOURNAMENT",
-      headline: isAr ? "قارب شارك 36" : "SHARK 36 SPORTFISH",
-      pillLabel: isAr ? "شارك 36" : "Shark 36",
-      image: "/media/yachts/ciappaira-65-m-superyacht-aft-deck-and-pool.jpg",
-      href: "/projects",
-    },
-    {
-      id: "sweet-maryi",
-      title: isAr ? "تجديد وصيانة اليخوت الفارهة" : "MASTER ATELIER REFIT",
-      headline: isAr ? "حوض عجمان الجاف" : "AJMAN SHIPYARD REFIT",
-      pillLabel: isAr ? "الحوض الجاف" : "Refit Atelier",
-      image: "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
-      href: "/refit",
+      badge: t("warrior_badge"),
     },
   ];
 
   return (
-    <section id="brands" className="relative py-20 sm:py-28 bg-[#BFC5C8] text-[#202020] overflow-hidden select-none">
-      <div className="max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-14 relative">
+    <section className="py-20 sm:py-28 bg-white border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         
-        {/* Horizontal Slider Track */}
-        <div
-          ref={sliderRef}
-          className="flex gap-7 sm:gap-9 overflow-x-auto scroll-smooth no-scrollbar pb-6 pt-2"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {yachtShowcase.map((item) => (
-            <div
-              key={item.id}
-              className="flex-shrink-0 w-[300px] sm:w-[410px] md:w-[460px] flex flex-col group"
+        {/* Section Heading with Animated Word Reveal */}
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+          <AnimatedTitle
+            key={isAr ? "ar" : "en"}
+            tagline={t("brands_tagline")}
+            title={t("brands_title")}
+            subtitle={t("brands_subtitle")}
+            align="center"
+            dark={false}
+          />
+        </div>
+
+        {/* 3-Brand Cards Row with 3D Tilt, Logos & Dynamic Hover Lift */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 max-w-5xl mx-auto items-stretch justify-center pt-2">
+          {brandDivisions.map((brand, index) => (
+            <motion.div
+              key={brand.id}
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full"
             >
-              {/* Sharp Rectangular Yacht Photography (Azimut Style) */}
-              <Link href={item.href} className="relative aspect-[16/10.5] w-full overflow-hidden bg-black/10 block">
-                <Image
-                  src={item.image}
-                  alt={item.headline}
-                  fill
-                  sizes="(max-width: 640px) 300px, 460px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </Link>
-
-              {/* Title & Pill Button directly on grey background */}
-              <div className="pt-6 sm:pt-7 flex flex-col items-start gap-4">
-                <Link href={item.href}>
-                  <h3 className="font-sans text-xl sm:text-2xl md:text-[25px] font-normal tracking-tight text-[#202020] uppercase leading-snug group-hover:text-black transition-colors line-clamp-1">
-                    {item.headline}
-                  </h3>
-                </Link>
-
-                {/* Pill-shaped Outline Button with Arrow */}
+              <InteractiveCard3D className="h-full rounded-none">
                 <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#202020]/70 hover:border-[#202020] hover:bg-[#202020] hover:text-white px-5 py-2 text-xs font-sans text-[#202020] transition-all duration-300"
+                  href={brand.href}
+                  className="group flex flex-col items-center justify-between text-center cursor-pointer p-8 sm:p-10 h-full bg-[#F4F4F2] border border-[#E5E5E5] hover:border-[#202020] transition-all duration-400 shadow-sm hover:shadow-xl relative overflow-hidden"
+                  aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
                 >
-                  <span className="font-normal">{item.pillLabel}</span>
-                  <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 ${isAr ? "rotate-180" : ""}`} />
+                  {/* Division Badge */}
+                  <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#777777] group-hover:text-[#202020] transition-colors font-mono mb-4 block">
+                    {brand.badge}
+                  </span>
+
+                  {/* Logo Display with Smooth Scale */}
+                  <div className="relative w-full h-28 sm:h-32 md:h-36 flex items-center justify-center my-4">
+                    <div className="relative w-full h-full max-w-[220px] sm:max-w-[240px] flex items-center justify-center transition-all duration-500 ease-out group-hover:scale-110 group-hover:-translate-y-2">
+                      <Image
+                        src={brand.logoSvg}
+                        alt={`${brand.name} ${brand.division}`}
+                        fill
+                        sizes="(max-width: 640px) 200px, 240px"
+                        className="object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Slogan / Name below logo */}
+                  <div className="flex flex-col items-center mt-4">
+                    <span className="font-sans text-xs sm:text-[13.5px] tracking-wide text-[#777777] group-hover:text-[#202020] transition-colors duration-300 font-medium">
+                      {brand.tagline}
+                    </span>
+                    
+                    {/* Animated Underline Expansion */}
+                    <span className="w-6 group-hover:w-16 h-[1.5px] bg-[#202020]/30 group-hover:bg-[#202020] mt-3 transition-all duration-500 ease-out" />
+                  </div>
                 </Link>
-              </div>
-            </div>
+              </InteractiveCard3D>
+            </motion.div>
           ))}
         </div>
-
-        {/* Floating Circular Arrow Controls on the Right (Azimut Style) */}
-        <div
-          className={`absolute ${isAr ? "left-6 sm:left-10" : "right-6 sm:right-10"} top-1/2 -translate-y-1/2 flex flex-col gap-3 z-20 pointer-events-auto`}
-        >
-          <button
-            onClick={scrollRight}
-            aria-label="Next yachts"
-            className="w-12 h-12 rounded-full bg-white/75 hover:bg-white text-[#202020] shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95"
-          >
-            <ArrowRight className={`w-5 h-5 ${isAr ? "rotate-180" : ""}`} />
-          </button>
-          <button
-            onClick={scrollLeft}
-            aria-label="Previous yachts"
-            className="w-12 h-12 rounded-full bg-white/75 hover:bg-white text-[#202020] shadow-lg backdrop-blur-md flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95"
-          >
-            <ArrowLeft className={`w-5 h-5 ${isAr ? "rotate-180" : ""}`} />
-          </button>
-        </div>
-
       </div>
     </section>
   );

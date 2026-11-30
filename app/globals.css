@@ -91,11 +91,8 @@ body {
 }
 
 /* Typography Helpers - Azimut Aesthetic */
-
-/* Justified paragraphs — all lines end at the same right edge */
 p {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 
 .label-luxury {

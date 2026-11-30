@@ -41,8 +41,8 @@ export const translations = {
     // Cinematic Hero
     hero_scroll_cue: "Scroll to Explore",
     hero_eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1979",
-    hero_title_line1: "Pioneers of the Gulf.",
-    hero_title_line2: "Masters of the Deep.",
+    hero_title_line1: "Crafting Luxury,",
+    hero_title_line2: "Navigating Innovation.",
     hero_body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.",
     hero_btn_fleet: "Explore 2026 Fleet",
     hero_btn_inquiry: "Sea Trial Enquiry",

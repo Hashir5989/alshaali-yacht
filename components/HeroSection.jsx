@@ -104,7 +104,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                   transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-block"
                 >
-                  Pioneers of the Gulf.
+                  Crafting Luxury,
                 </motion.span>
               </span>
               <br />
@@ -115,7 +115,7 @@ export default function HeroSection({ onOpenEnquiry }) {
                   transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-block italic text-[#202020]"
                 >
-                  Masters of the Deep.
+                  Navigating innovation.
                 </motion.span>
               </span>
             </h1>

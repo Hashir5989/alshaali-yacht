@@ -24,11 +24,11 @@ export const newsArticles = [
   {
     id: "ajman-drydock-expansion",
     slug: "ajman-drydock-expansion",
-    title: "Ajman Shipyard Expands 200-Tonne Travel Lift & Alexseal Spray Facilities",
+    title: "Ajman Shipyard Expands Marine Boat Hoist & Alexseal Spray Facilities",
     category: "Shipyard",
     date: "September 2026",
     readTime: "5 Min Read",
-    excerpt: "Enhanced superyacht refit infrastructure accommodates vessels up to 55 metres for comprehensive structural overhauls and Lloyd's survey renewals.",
+    excerpt: "Enhanced superyacht refit infrastructure accommodates vessels for comprehensive structural overhauls, custom upgrades, and Lloyd's survey renewals.",
     image: "/media/news/news-asmaraty-speed.jpg",
     content: "To cater to increasing demand for superyacht refits in the Arabian Gulf, Al Shaali Marine has commissioned a brand new climate-controlled paint bay and enhanced haul-out dockage.",
   },

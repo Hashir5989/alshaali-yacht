@@ -50,7 +50,12 @@ export default function BrandDivisionsSection() {
             key={isAr ? "ar" : "en"}
             tagline={t("brands_tagline")}
             title={t("brands_title")}
-            subtitle={t("brands_subtitle")}
+            subtitle={
+              <>
+                <span className="block">Our fleet encompasses three specialized, world-class brands engineered for every maritime calling —</span>
+                <span className="block">delivering bespoke luxury superyachts, dynamic offshore powerboats, and tactical tournament center consoles.</span>
+              </>
+            }
             align="center"
             dark={false}
           />

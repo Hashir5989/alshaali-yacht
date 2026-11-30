@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext } from "react";
 
 const LanguageContext = createContext({
   lang: "en",
@@ -378,38 +378,15 @@ export const translations = {
 };
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState("en");
-
-  // Read language preference from localStorage if available
-  useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("asm_lang");
-      if (savedLang && (savedLang === "en" || savedLang === "ar")) {
-        setLang(savedLang);
-      }
-    } catch (e) {
-      // ignore
-    }
-  }, []);
-
-  const toggleLang = () => {
-    const nextLang = lang === "en" ? "ar" : "en";
-    setLang(nextLang);
-    try {
-      localStorage.setItem("asm_lang", nextLang);
-    } catch (e) {
-      // ignore
-    }
-  };
-
-  const isAr = lang === "ar";
-  const t = (key) => {
-    return translations[lang]?.[key] || translations["en"]?.[key] || key;
-  };
+  const lang = "en";
+  const setLang = () => {};
+  const toggleLang = () => {};
+  const isAr = false;
+  const t = (key) => translations["en"]?.[key] || key;
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggleLang, isAr, t }}>
-      <div dir={isAr ? "rtl" : "ltr"} className={isAr ? "font-arabic" : "font-sans"}>
+      <div dir="ltr" className="font-sans">
         {children}
       </div>
     </LanguageContext.Provider>

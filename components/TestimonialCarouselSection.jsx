@@ -176,7 +176,7 @@ export default function TestimonialCarouselSection() {
   };
 
   return (
-    <section id="testimonials" className="py-24 sm:py-32 bg-[#F4F4F2] border-b border-[#E5E5E5] text-[#202020]">
+    <section id="testimonials" className="py-24 sm:py-32 bg-[hsla(206,6%,77%,0.3)] border-b border-[#E5E5E5] text-[#202020]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         
         {/* Section Header */}

@@ -126,7 +126,7 @@ export default function JournalHomeSection() {
                     </Link>
 
                     {/* Excerpt */}
-                    <p className="text-xs sm:text-sm text-[#777777] leading-relaxed line-clamp-3 font-light">
+                    <p className="text-xs sm:text-sm text-[#777777] leading-relaxed line-clamp-3 font-light text-justify hyphens-auto">
                       {article.excerpt}
                     </p>
                   </div>

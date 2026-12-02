@@ -65,19 +65,21 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
-                <Image
-                  src="/media/yachts/sweet-maryi-52m-yacht-refit-athens.png"
-                  alt={t("shipyard_badge_1")}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
-                  {t("shipyard_badge_1")}
-                </span> */}
-              </div>
+              <InteractiveCard3D className="rounded-none">
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
+                  <Image
+                    src="/media/yachts/sweet-maryi-52m-yacht-refit-athens.png"
+                    alt={t("shipyard_badge_1")}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                  {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
+                    {t("shipyard_badge_1")}
+                  </span> */}
+                </div>
+              </InteractiveCard3D>
             </motion.div>
 
             <motion.div
@@ -87,19 +89,21 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="sm:mt-8"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
-                <Image
-                  src="/media/yachts/sweet-maryi-52m-refit.jpeg"
-                  alt={t("shipyard_badge_2")}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
-                  {t("shipyard_badge_2")}
-                </span> */}
-              </div>
+              <InteractiveCard3D className="rounded-none">
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
+                  <Image
+                    src="/media/yachts/sweet-maryi-52m-refit.jpeg"
+                    alt={t("shipyard_badge_2")}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                  {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
+                    {t("shipyard_badge_2")}
+                  </span> */}
+                </div>
+              </InteractiveCard3D>
             </motion.div>
           </div>
 

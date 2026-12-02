@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Quote, Sparkles } from "lucide-react";
 import AnimatedTitle from "./AnimatedTitle";
+import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ChairmanSection() {
@@ -52,31 +53,33 @@ export default function ChairmanSection() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-5 relative"
           >
-            <div className="relative aspect-[4/5] w-full max-w-md mx-auto overflow-hidden border border-[#E5E5E5] bg-white group shadow-sm">
-              <Image
-                src={leader.image}
-                alt={`${leader.name} - ${leader.role}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
+            <InteractiveCard3D className="max-w-md mx-auto rounded-none">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-white group shadow-sm">
+                <Image
+                  src={leader.image}
+                  alt={`${leader.name} - ${leader.role}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
 
-              {/* Inset Name Plate */}
-              <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md border border-[#E5E5E5] py-3.5 px-4 flex items-center justify-between text-[#202020] shadow-sm">
-                <div>
-                  <span className="font-sans text-[11px] tracking-[0.24em] uppercase font-bold text-[#202020] block">
-                    {leader.name}
-                  </span>
-                  <span className="font-sans text-[8.5px] tracking-[0.3em] uppercase text-[#777777] block mt-0.5 font-medium">
-                    {leader.role}
-                  </span>
+                {/* Inset Name Plate */}
+                <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md border border-[#E5E5E5] py-3.5 px-4 flex items-center justify-between text-[#202020] shadow-sm">
+                  <div>
+                    <span className="font-sans text-[11px] tracking-[0.24em] uppercase font-bold text-[#202020] block">
+                      {leader.name}
+                    </span>
+                    <span className="font-sans text-[8.5px] tracking-[0.3em] uppercase text-[#777777] block mt-0.5 font-medium">
+                      {leader.role}
+                    </span>
+                  </div>
+                  <div className="w-2 h-2 rounded-full bg-[#202020]" />
                 </div>
-                <div className="w-2 h-2 rounded-full bg-[#202020]" />
               </div>
-            </div>
+            </InteractiveCard3D>
           </motion.div>
 
           {/* Right Column: Inspiring Dialogue & Credentials */}

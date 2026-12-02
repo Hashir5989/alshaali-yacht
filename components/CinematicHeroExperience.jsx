@@ -14,9 +14,13 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
     offset: ["start start", "end end"],
   });
 
-  // Navy blue left-to-right gradient sweeps in from the left as you scroll down (0 on load)
-  const gradientOpacity = useTransform(scrollYProgress, [0.02, 0.45], [0, 1]);
-  const gradientX = useTransform(scrollYProgress, [0.02, 0.45], ["-35%", "0%"]);
+  // AstraNord cine-layer.js exact hero scroll animation:
+  // 1. Media shifts slightly right (0% -> 8%) and scales down (1.06 -> 1)
+  const mediaLeft = useTransform(scrollYProgress, [0.02, 0.52], ["0%", "8%"]);
+  const videoScale = useTransform(scrollYProgress, [0, 0.6], [1.06, 1]);
+  // 2. Navy blue left-to-right gradient sweeps in
+  const gradientOpacity = useTransform(scrollYProgress, [0.02, 0.52], [0, 1]);
+  const gradientX = useTransform(scrollYProgress, [0.02, 0.52], ["-35%", "0%"]);
 
   // Line-by-line staggered scroll reveal for left-side content
   const eyebrowOpacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
@@ -42,9 +46,13 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
       className="relative h-[175vh] w-full bg-[#061826] text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
-        {/* 1. Fullscreen Background Video */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <video
+        {/* 1. Fullscreen Background Video (shifts right & scales 1.06 -> 1 on scroll) */}
+        <motion.div
+          style={{ left: mediaLeft }}
+          className="absolute inset-0 z-0 overflow-hidden"
+        >
+          <motion.video
+            style={{ scale: videoScale }}
             autoPlay
             muted
             loop
@@ -53,7 +61,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
             className="w-full h-full object-cover object-center"
           >
             <source src="/media/hero-yacht.mp4" type="video/mp4" />
-          </video>
+          </motion.video>
 
           {/* Left-to-right Navy Blue Gradient Shade (0 on load, sweeps in from left on scroll) */}
           <motion.div
@@ -68,7 +76,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
               }}
             />
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* 2. Left-Side Content (Line-by-Line Reveal on Scroll) */}
         <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 lg:px-12">

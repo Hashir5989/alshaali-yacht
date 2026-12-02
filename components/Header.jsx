@@ -84,18 +84,21 @@ export default function Header({ onOpenEnquiry }) {
       division: "Yachts",
       desc: "Superyachts & Custom Royal Commissions",
       badge: "Flagship",
+      logo: "/assets/brand-asmaraty.png",
     },
     {
       name: "Glory",
       division: "Power Boats",
       desc: "High-Performance Cruisers & Motor Yachts",
       badge: "Performance",
+      logo: "/assets/brand-glory.png",
     },
     {
       name: "Warrior",
       division: "Center Console",
       desc: "Tactical Tournament Offshore Craft",
       badge: "Tactical",
+      logo: "/assets/brand-warrior.svg",
     },
   ];
 
@@ -227,8 +230,14 @@ export default function Header({ onOpenEnquiry }) {
                           onClick={() => triggerUnderConstruction(`${brand.name} (${brand.division})`)}
                           className="w-full text-left group/item flex items-start gap-3 p-3 hover:bg-[#F4F4F2] transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-none bg-[#202020] text-white flex items-center justify-center flex-shrink-0 text-xs font-sans font-medium">
-                            {brand.name[0]}
+                          <div className="relative w-12 h-8 bg-[#F4F4F2] border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 p-1 overflow-hidden">
+                            <Image
+                              src={brand.logo}
+                              alt={`${brand.name} logo`}
+                              fill
+                              sizes="48px"
+                              className="object-contain p-0.5"
+                            />
                           </div>
                           <div className="flex-grow">
                             <div className="flex items-center justify-between">

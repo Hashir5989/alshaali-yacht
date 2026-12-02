@@ -39,7 +39,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
   return (
     <section
       ref={containerRef}
-      className="relative h-[220vh] w-full bg-[#061826] text-white"
+      className="relative h-[175vh] w-full bg-[#061826] text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* 1. Fullscreen Background Video */}

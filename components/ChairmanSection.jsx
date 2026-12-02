@@ -19,7 +19,7 @@ export default function ChairmanSection() {
   };
 
   return (
-    <section id="chairman-vision" className="py-24 sm:py-32 bg-[#F4F4F2] border-b border-[#E5E5E5] text-[#202020]">
+    <section id="chairman-vision" className="py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         
         {/* Section Header with Animated Title & Heritage Emblem */}

@@ -42,7 +42,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
           </video>
           <motion.div
             style={{ opacity: videoOverlayOpacity }}
-            className="absolute inset-0 bg-black pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-[#061826]/95 via-[#082032]/75 to-[#061826]/35 pointer-events-none"
           />
         </div>
 

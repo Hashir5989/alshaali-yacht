@@ -43,34 +43,60 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
 
       {/* 3. Hero Storytelling Typography */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 my-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className={`max-w-3xl ${hasScrolled ? "pointer-events-auto" : "pointer-events-none"}`}
         >
           {/* Eyebrow */}
-          <div className="flex items-center gap-3 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.9, delay: hasScrolled ? 0.1 : 0, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center gap-3 mb-4"
+          >
             <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
             <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-white/90 font-medium">
               {t("hero_eyebrow")}
             </p>
-          </div>
+          </motion.div>
 
           {/* Headline - Modern Sans Minimalist Italian Luxury */}
           <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.05] tracking-tight text-white mb-6">
-            <span>{t("hero_title_line1")}</span>
+            <motion.span
+              className="inline-block"
+              initial={{ opacity: 0, y: 24 }}
+              animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+              transition={{ duration: 0.9, delay: hasScrolled ? 0.3 : 0, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {t("hero_title_line1")}
+            </motion.span>
             <br />
-            <span className="font-normal">{t("hero_title_line2")}</span>
+            <motion.span
+              className="inline-block font-normal"
+              initial={{ opacity: 0, y: 24 }}
+              animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+              transition={{ duration: 0.9, delay: hasScrolled ? 0.5 : 0, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {t("hero_title_line2")}
+            </motion.span>
           </h1>
 
           {/* Body Narrative */}
-          <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.9, delay: hasScrolled ? 0.75 : 0, ease: [0.16, 1, 0.3, 1] }}
+            className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify"
+          >
             {t("hero_body")}
-          </p>
+          </motion.p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.9, delay: hasScrolled ? 1.0 : 0, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center gap-4"
+          >
             <a
               href="#brands"
               className="inline-flex items-center gap-2.5 bg-white text-[#202020] hover:bg-[#F4F4F2] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 shadow-md"
@@ -87,8 +113,8 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
               <span>{t("hero_btn_inquiry")}</span>
               <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />
             </button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       {/* 4. Minimal Scroll Indicator */}

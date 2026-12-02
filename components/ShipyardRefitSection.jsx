@@ -36,7 +36,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
   return (
     <section id="shipyard" className="py-24 sm:py-32 bg-[rgb(244,243,241)] border-b border-[#E5E5E5] text-[#202020]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-        
+
         {/* Section Head */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-3xl">
@@ -48,14 +48,14 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
             />
           </div>
 
-          <p className="font-sans text-xs sm:text-sm text-[#777777] max-w-md leading-relaxed font-normal">
+          <p className="font-sans text-xs sm:text-sm text-[#777777] max-w-md leading-relaxed font-normal text-justify hyphens-auto">
             {t("shipyard_subtitle")}
           </p>
         </div>
 
         {/* Feature Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          
+
           {/* Images Grid (7 cols) */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <motion.div
@@ -73,9 +73,9 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
+                {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
                   {t("shipyard_badge_1")}
-                </span>
+                </span> */}
               </div>
             </motion.div>
 
@@ -95,9 +95,9 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
+                {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
                   {t("shipyard_badge_2")}
-                </span>
+                </span> */}
               </div>
             </motion.div>
           </div>

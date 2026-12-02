@@ -82,7 +82,7 @@ export const translations = {
     shipyard_title: "Where Master Shipwrights Bring Dreams to Water.",
     shipyard_subtitle: "Spanning over 45,000 square metres on the Arabian Gulf, our Ajman drydocks unite 45 years of composite shipbuilding innovation, high-tonnage haul-outs, and bespoke refit engineering.",
     shipyard_badge_1: "Ajman Drydock Haul-out",
-    shipyard_badge_2: "Hull Re-engineering",
+    shipyard_badge_2: "",
     shipyard_feature_title: "Every season counts. We ensure your vessel is back at sea without delay.",
     shipyard_feature_desc: "Whether conducting routine annual maintenance, complete engine repowering with MTU or Caterpillar certified technicians, or an ambitious multi-deck interior reconstruction, Al Shaali Marine delivers unyielding German-grade engineering with Emirati hospitality.",
     shipyard_cap1_title: "Precision Slipway & Boat Hoist Haul-Out",

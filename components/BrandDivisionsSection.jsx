@@ -25,7 +25,7 @@ export default function BrandDivisionsSection() {
       name: t("glory_title"),
       division: isAr ? "قوارب سريعة" : "Power Boats",
       tagline: t("glory_tagline"),
-      logoSvg: "/assets/brand-glory.svg",
+      logoSvg: "/assets/brand-glory.png",
       href: "/new-build",
       badge: t("glory_badge"),
     },

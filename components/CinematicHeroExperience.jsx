@@ -1,11 +1,22 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function CinematicHeroExperience({ onOpenEnquiry }) {
   const { isAr, t } = useLanguage();
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setHasScrolled(window.scrollY > 20);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <section className="relative h-screen w-full overflow-hidden bg-[#141414] text-white flex flex-col justify-between">
@@ -34,9 +45,9 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-12 my-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl"
+          animate={hasScrolled ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className={`max-w-3xl ${hasScrolled ? "pointer-events-auto" : "pointer-events-none"}`}
         >
           {/* Eyebrow */}
           <div className="flex items-center gap-3 mb-4">

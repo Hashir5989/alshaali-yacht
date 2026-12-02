@@ -29,61 +29,15 @@ export default function AboutUsHomeSection() {
   ];
 
   return (
-    <section id="about-us" className="relative py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020] overflow-hidden">
-      
-      {/* Delicate Nautical / Topographical Contour Line Watermark (Matches Azimut Reference) */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.45] overflow-hidden">
-        <svg
-          viewBox="0 0 1440 600"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full object-cover text-[#E5E5E5]"
-        >
-          <path
-            d="M-50,120 C180,80 320,180 560,110 C800,40 1020,160 1280,90 C1400,60 1520,110 1600,100"
-            stroke="currentColor"
-            strokeWidth="1"
-            fill="none"
-          />
-          <path
-            d="M-30,220 C220,160 380,260 620,190 C860,120 1080,240 1340,170 C1460,140 1560,190 1640,180"
-            stroke="currentColor"
-            strokeWidth="1"
-            fill="none"
-          />
-          <path
-            d="M-40,340 C190,290 350,380 590,310 C830,240 1050,350 1310,290 C1440,260 1540,300 1620,290"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            fill="none"
-          />
-          <path
-            d="M-20,440 C240,390 410,480 660,420 C910,360 1120,450 1370,400 C1480,380 1580,410 1650,400"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            fill="none"
-          />
-          {/* Subtle coastline islands outline */}
-          <path
-            d="M120,60 C145,55 160,75 150,95 C135,115 105,100 110,80 Z"
-            stroke="currentColor"
-            strokeWidth="1"
-            fill="none"
-          />
-          <path
-            d="M720,45 C750,40 770,60 760,80 C745,100 710,85 715,65 Z"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            fill="none"
-          />
-          <path
-            d="M1120,280 C1145,275 1160,295 1150,315 C1135,335 1105,320 1110,300 Z"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            fill="none"
-          />
-        </svg>
-      </div>
+    <section
+      id="about-us"
+      className="relative py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020] overflow-hidden"
+    >
+      {/* Topographical / Nautical Contour Map Background Image */}
+      <div
+        className="absolute inset-0 pointer-events-none bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/assets/contour-map-bg.webp')" }}
+      />
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

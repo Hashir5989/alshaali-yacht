@@ -81,7 +81,7 @@ export default function AnimatedTitle({
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className={`text-xs sm:text-sm mt-3.5 max-w-none w-full leading-relaxed font-normal ${
-            align === "center" ? "!text-center" : align === "right" ? "!text-right" : "!text-left"
+            align === "center" ? "!text-center" : align === "right" ? "!text-right" : "text-justify hyphens-auto"
           } ${
             dark ? "text-white/75" : "text-[#777777]"
           }`}

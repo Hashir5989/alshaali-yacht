@@ -89,7 +89,7 @@ export const translations = {
     shipyard_cap1_desc: "Dedicated boat hoists and specialized slipway handling to haul out and launch custom yachts safely without hull stress.",
     shipyard_cap2_title: "Climate-Controlled Alexseal Paint Sheds",
     shipyard_cap2_desc: "Dust-free, humidity-regulated spray environments producing mirror-finish superyacht topcoats.",
-    shipyard_cap3_title: "World Class Cerification & Classification",
+    shipyard_cap3_title: "World Class Certification & Classification",
     shipyard_cap3_desc: "Full statutory survey renewal, thickness testing, naval architecture recertification, and sea trials.",
     shipyard_cap4_title: "First-Grade Burmese Teak Decking",
     shipyard_cap4_desc: "In-house joinery artisans laying continuous quarter-sawn Burmese teak with vacuum bonding.",

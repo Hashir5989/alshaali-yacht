@@ -80,7 +80,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
 
         {/* 2. Left-Side Content (Line-by-Line Reveal on Scroll) */}
         <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 lg:px-12">
-          <div className="max-w-2xl">
+          <div className="max-w-4xl">
             {/* Eyebrow */}
             <motion.div
               style={{ opacity: eyebrowOpacity, y: eyebrowY }}
@@ -93,17 +93,17 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
             </motion.div>
 
             {/* Headline */}
-            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[72px] font-light leading-[1.06] tracking-tight text-white mb-6">
+            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[78px] xl:text-[84px] font-light leading-[1.06] tracking-tight text-white mb-6">
               <motion.span
                 style={{ opacity: title1Opacity, y: title1Y }}
-                className="inline-block"
+                className="inline-block lg:whitespace-nowrap"
               >
                 {t("hero_title_line1")}
               </motion.span>
               <br />
               <motion.span
                 style={{ opacity: title2Opacity, y: title2Y }}
-                className="inline-block font-normal"
+                className="inline-block font-normal lg:whitespace-nowrap"
               >
                 {t("hero_title_line2")}
               </motion.span>

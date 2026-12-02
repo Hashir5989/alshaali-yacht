@@ -54,7 +54,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
           </h1>
 
           {/* Body Narrative */}
-          <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light">
+          <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify">
             {t("hero_body")}
           </p>
 

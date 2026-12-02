@@ -60,7 +60,7 @@ export default function AboutUsHomeSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-sm sm:text-base text-[#202020] leading-relaxed font-light mb-5"
+              className="text-sm sm:text-base text-[#202020] leading-relaxed font-light mb-5 text-justify"
             >
               {t("about_p1")}
             </motion.p>
@@ -71,7 +71,7 @@ export default function AboutUsHomeSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xs sm:text-sm text-[#777777] leading-relaxed font-normal mb-8"
+              className="text-xs sm:text-sm text-[#777777] leading-relaxed font-normal mb-8 text-justify"
             >
               {t("about_p2")}
             </motion.p>

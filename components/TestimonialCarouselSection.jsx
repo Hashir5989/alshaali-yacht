@@ -265,7 +265,7 @@ export default function TestimonialCarouselSection() {
                 </div>
 
                 {/* Testimonial Quote Message */}
-                <blockquote className="font-sans text-lg sm:text-xl lg:text-2xl text-[#202020] font-light leading-relaxed tracking-tight mb-10">
+                <blockquote className="font-sans text-lg sm:text-xl lg:text-2xl text-[#202020] font-light leading-relaxed tracking-tight mb-10 text-justify">
                   “{current.message}”
                 </blockquote>
               </div>

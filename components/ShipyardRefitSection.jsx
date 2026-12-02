@@ -108,7 +108,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
               {t("shipyard_feature_title")}
             </h3>
 
-            <p className="text-sm sm:text-base text-[#777777] leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#777777] leading-relaxed font-normal text-justify">
               {t("shipyard_feature_desc")}
             </p>
 

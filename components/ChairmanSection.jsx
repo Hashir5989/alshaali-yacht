@@ -101,7 +101,7 @@ export default function ChairmanSection() {
             </div>
 
             {/* Leader's Bespoke Quote */}
-            <blockquote className="font-sans text-xl sm:text-2xl md:text-3xl text-[#202020] font-light leading-[1.4] tracking-tight mb-8">
+            <blockquote className="font-sans text-xl sm:text-2xl md:text-3xl text-[#202020] font-light leading-[1.4] tracking-tight mb-8 text-justify">
               “{leader.quote.replace(/^“|”$/g, "")}”
             </blockquote>
 
@@ -115,7 +115,7 @@ export default function ChairmanSection() {
                   {leader.role}
                 </span>
               </div>
-              <p className="text-sm text-[#777777] mt-2.5 max-w-xl leading-relaxed font-light">
+              <p className="text-sm text-[#777777] mt-2.5 max-w-xl leading-relaxed font-light text-justify">
                 {leader.bio}
               </p>
             </div>

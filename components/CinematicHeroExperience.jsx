@@ -14,22 +14,35 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
     offset: ["start start", "end end"],
   });
 
-  // Video stays fullscreen; navy blue shade is 0 on load and fades in only when scrolling down
-  const videoOverlayOpacity = useTransform(scrollYProgress, [0.05, 0.55], [0, 0.85]);
+  // Navy blue left-to-right gradient fades in smoothly as you scroll down (0 on load)
+  const gradientOpacity = useTransform(scrollYProgress, [0.02, 0.45], [0, 1]);
 
-  // Left-side white content fades and slides in over the fullscreen video as you scroll
-  const contentOpacity = useTransform(scrollYProgress, [0.15, 0.65], [0, 1]);
-  const contentX = useTransform(scrollYProgress, [0.15, 0.65], [-36, 0]);
-  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  // Line-by-line staggered scroll reveal for left-side content
+  const eyebrowOpacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
+  const eyebrowY = useTransform(scrollYProgress, [0.1, 0.3], [16, 0]);
+
+  const title1Opacity = useTransform(scrollYProgress, [0.2, 0.42], [0, 1]);
+  const title1Y = useTransform(scrollYProgress, [0.2, 0.42], [22, 0]);
+
+  const title2Opacity = useTransform(scrollYProgress, [0.32, 0.54], [0, 1]);
+  const title2Y = useTransform(scrollYProgress, [0.32, 0.54], [22, 0]);
+
+  const bodyOpacity = useTransform(scrollYProgress, [0.45, 0.68], [0, 1]);
+  const bodyY = useTransform(scrollYProgress, [0.45, 0.68], [18, 0]);
+
+  const ctaOpacity = useTransform(scrollYProgress, [0.58, 0.8], [0, 1]);
+  const ctaY = useTransform(scrollYProgress, [0.58, 0.8], [16, 0]);
+
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
 
   return (
     <section
       ref={containerRef}
-      className="relative h-[200vh] w-full bg-[#141414] text-white"
+      className="relative h-[220vh] w-full bg-[#061826] text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* 1. Fullscreen Background Video */}
-        <div className="absolute inset-0 z-0 overflow-hidden bg-[#141414]">
+        <div className="absolute inset-0 z-0 overflow-hidden">
           <video
             autoPlay
             muted
@@ -40,40 +53,66 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
           >
             <source src="/media/hero-yacht.mp4" type="video/mp4" />
           </video>
+
+          {/* Left-to-right Navy Blue Gradient Shade (0 on load, fades in on scroll) */}
           <motion.div
-            style={{ opacity: videoOverlayOpacity }}
-            className="absolute inset-0 bg-gradient-to-r from-[#061826]/95 via-[#082032]/75 to-[#061826]/35 pointer-events-none"
-          />
+            style={{ opacity: gradientOpacity }}
+            className="absolute inset-0 pointer-events-none"
+          >
+            <div
+              className="w-full h-full"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(6,24,38,0.96) 0%, rgba(6,24,38,0.88) 32%, rgba(6,24,38,0.45) 55%, rgba(6,24,38,0) 78%)",
+              }}
+            />
+          </motion.div>
         </div>
 
-        {/* 2. Left-Side Content (Reveals Over Video on Scroll) */}
-        <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 lg:px-12 pointer-events-none">
-          <motion.div
-            style={{ opacity: contentOpacity, x: contentX }}
-            className="max-w-2xl pointer-events-auto"
-          >
+        {/* 2. Left-Side Content (Line-by-Line Reveal on Scroll) */}
+        <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div className="max-w-2xl">
             {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
+            <motion.div
+              style={{ opacity: eyebrowOpacity, y: eyebrowY }}
+              className="flex items-center gap-3 mb-4"
+            >
               <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
               <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-white/90 font-medium">
                 {t("hero_eyebrow")}
               </p>
-            </div>
+            </motion.div>
 
             {/* Headline */}
-            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.05] tracking-tight text-white mb-6">
-              <span>{t("hero_title_line1")}</span>
+            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[72px] font-light leading-[1.06] tracking-tight text-white mb-6">
+              <motion.span
+                style={{ opacity: title1Opacity, y: title1Y }}
+                className="inline-block"
+              >
+                {t("hero_title_line1")}
+              </motion.span>
               <br />
-              <span className="font-normal">{t("hero_title_line2")}</span>
+              <motion.span
+                style={{ opacity: title2Opacity, y: title2Y }}
+                className="inline-block font-normal"
+              >
+                {t("hero_title_line2")}
+              </motion.span>
             </h1>
 
             {/* Body Narrative */}
-            <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify">
+            <motion.p
+              style={{ opacity: bodyOpacity, y: bodyY }}
+              className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify"
+            >
               {t("hero_body")}
-            </p>
+            </motion.p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4">
+            <motion.div
+              style={{ opacity: ctaOpacity, y: ctaY }}
+              className="flex flex-wrap items-center gap-4"
+            >
               <a
                 href="#brands"
                 className="inline-flex items-center gap-2.5 bg-white text-[#202020] hover:bg-[#F4F4F2] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 shadow-md"
@@ -93,8 +132,8 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
                 <span>{t("hero_btn_inquiry")}</span>
                 <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />
               </button>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
 
         {/* 3. Initial Scroll Cue on Fullscreen Video */}

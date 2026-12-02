@@ -41,7 +41,7 @@ export default function BrandDivisionsSection() {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-[hsla(206,6%,77%,0.3)] border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
+    <section className="py-20 sm:py-28 bg-[#c2c6c9] border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
 
         {/* Section Heading with Animated Word Reveal */}

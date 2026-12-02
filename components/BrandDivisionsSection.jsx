@@ -16,7 +16,7 @@ export default function BrandDivisionsSection() {
       name: t("asmaraty_title"),
       division: isAr ? "يخوت سوبر يخت" : "Yachts",
       tagline: t("asmaraty_tagline"),
-      logoSvg: "/assets/brand-asmaraty.svg",
+      logoSvg: "/assets/brand-asmaraty.png",
       href: "/#fleet",
       badge: t("asmaraty_badge"),
     },

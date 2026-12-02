@@ -14,8 +14,8 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
     offset: ["start start", "end end"],
   });
 
-  // Video stays fullscreen; dark overlay deepens slightly as text appears
-  const videoOverlayOpacity = useTransform(scrollYProgress, [0, 0.55], [0.25, 0.6]);
+  // Video stays fullscreen; navy blue shade is 0 on load and fades in only when scrolling down
+  const videoOverlayOpacity = useTransform(scrollYProgress, [0.05, 0.55], [0, 0.85]);
 
   // Left-side white content fades and slides in over the fullscreen video as you scroll
   const contentOpacity = useTransform(scrollYProgress, [0.15, 0.65], [0, 1]);

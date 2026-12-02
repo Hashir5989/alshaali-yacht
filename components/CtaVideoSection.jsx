@@ -8,7 +8,7 @@ export default function CtaVideoSection({ onOpenEnquiry }) {
   const { isAr, t } = useLanguage();
 
   return (
-    <section id="contact" className="relative py-28 sm:py-36 bg-[#141414] overflow-hidden flex items-center justify-center text-white">
+    <section id="contact" className="relative py-28 sm:py-36 bg-[hsla(206,6%,77%,0.3)] overflow-hidden flex items-center justify-center text-white">
       {/* Background Video with Clean Monochrome Film Scrim */}
       <div className="absolute inset-0 z-0">
         <video

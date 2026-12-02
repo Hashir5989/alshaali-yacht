@@ -34,7 +34,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
   ];
 
   return (
-    <section id="shipyard" className="py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020]">
+    <section id="shipyard" className="py-24 sm:py-32 bg-[rgb(244,243,241)] border-b border-[#E5E5E5] text-[#202020]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         
         {/* Section Head */}

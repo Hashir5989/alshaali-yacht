@@ -14,8 +14,9 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
     offset: ["start start", "end end"],
   });
 
-  // Navy blue left-to-right gradient fades in smoothly as you scroll down (0 on load)
+  // Navy blue left-to-right gradient sweeps in from the left as you scroll down (0 on load)
   const gradientOpacity = useTransform(scrollYProgress, [0.02, 0.45], [0, 1]);
+  const gradientX = useTransform(scrollYProgress, [0.02, 0.45], ["-35%", "0%"]);
 
   // Line-by-line staggered scroll reveal for left-side content
   const eyebrowOpacity = useTransform(scrollYProgress, [0.1, 0.3], [0, 1]);
@@ -54,9 +55,9 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
             <source src="/media/hero-yacht.mp4" type="video/mp4" />
           </video>
 
-          {/* Left-to-right Navy Blue Gradient Shade (0 on load, fades in on scroll) */}
+          {/* Left-to-right Navy Blue Gradient Shade (0 on load, sweeps in from left on scroll) */}
           <motion.div
-            style={{ opacity: gradientOpacity }}
+            style={{ opacity: gradientOpacity, x: gradientX }}
             className="absolute inset-0 pointer-events-none"
           >
             <div

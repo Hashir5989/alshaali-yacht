@@ -93,7 +93,7 @@ export const translations = {
     shipyard_cap3_desc: "Full statutory survey renewal, thickness testing, naval architecture recertification, and sea trials.",
     shipyard_cap4_title: "First-Grade Burmese Teak Decking",
     shipyard_cap4_desc: "In-house joinery artisans laying continuous quarter-sawn Burmese teak with vacuum bonding.",
-    shipyard_cta_explore: "Explore Shipyard & Drydocks",
+    shipyard_cta_explore: "Explore Shipyard",
     shipyard_cta_reserve: "Reserve Drydock Slot",
 
     // Chairman & Founders Vision

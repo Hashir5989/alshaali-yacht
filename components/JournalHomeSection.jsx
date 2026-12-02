@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Calendar, Clock, ChevronRight } from "lucide-react";
 import { newsArticles } from "@/data/news";
 import AnimatedTitle from "./AnimatedTitle";
+import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function JournalHomeSection() {
@@ -82,7 +83,8 @@ export default function JournalHomeSection() {
               transition={{ duration: 0.6, delay: idx * 0.12 }}
               className="h-full"
             >
-              <article className="bg-[#F4F4F2] border border-[#E5E5E5] hover:border-[#202020] flex flex-col justify-between h-full group transition-all duration-300">
+              <InteractiveCard3D className="h-full rounded-none">
+                <article className="bg-[#F4F4F2] border border-[#E5E5E5] hover:border-[#202020] flex flex-col justify-between h-full group transition-all duration-300 shadow-sm hover:shadow-xl">
                 <div>
                   {/* News Image with Category Tag */}
                   <Link href={`/news/${article.slug}`} className="relative aspect-[16/10] w-full block overflow-hidden bg-black/5">
@@ -142,6 +144,7 @@ export default function JournalHomeSection() {
                   <ChevronRight className={`w-4 h-4 text-[#CCCCCC] group-hover:text-[#202020] transition-colors ${isAr ? "rotate-180" : ""}`} />
                 </div>
               </article>
+              </InteractiveCard3D>
             </motion.div>
           ))}
         </div>

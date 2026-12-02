@@ -14,34 +14,22 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
     offset: ["start start", "end end"],
   });
 
-  // Video shrinks from fullscreen (100% x 100%) to a framed right-side window
-  const videoWidth = useTransform(scrollYProgress, [0, 0.75], ["100%", "48%"]);
-  const videoHeight = useTransform(scrollYProgress, [0, 0.75], ["100%", "76%"]);
-  const videoTop = useTransform(scrollYProgress, [0, 0.75], ["0%", "12%"]);
-  const videoRight = useTransform(scrollYProgress, [0, 0.75], ["0%", "4%"]);
-  const videoOverlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.45, 0.15]);
+  // Video stays fullscreen; dark overlay deepens slightly as text appears
+  const videoOverlayOpacity = useTransform(scrollYProgress, [0, 0.55], [0.25, 0.6]);
 
-  // Left-side content fades and slides in as the video shrinks to the right
-  const contentOpacity = useTransform(scrollYProgress, [0.25, 0.7], [0, 1]);
-  const contentX = useTransform(scrollYProgress, [0.25, 0.7], [-32, 0]);
-  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+  // Left-side white content fades and slides in over the fullscreen video as you scroll
+  const contentOpacity = useTransform(scrollYProgress, [0.15, 0.65], [0, 1]);
+  const contentX = useTransform(scrollYProgress, [0.15, 0.65], [-36, 0]);
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   return (
     <section
       ref={containerRef}
-      className="relative h-[200vh] w-full bg-white text-[#202020]"
+      className="relative h-[200vh] w-full bg-[#141414] text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
-        {/* 1. Shrinking Fullscreen-to-Right-Window Video */}
-        <motion.div
-          style={{
-            width: videoWidth,
-            height: videoHeight,
-            top: videoTop,
-            right: videoRight,
-          }}
-          className="absolute z-10 overflow-hidden bg-[#141414] shadow-2xl"
-        >
+        {/* 1. Fullscreen Background Video */}
+        <div className="absolute inset-0 z-0 overflow-hidden bg-[#141414]">
           <video
             autoPlay
             muted
@@ -56,31 +44,31 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
             style={{ opacity: videoOverlayOpacity }}
             className="absolute inset-0 bg-black pointer-events-none"
           />
-        </motion.div>
+        </div>
 
-        {/* 2. Left-Side Content (Reveals as Video Shrinks) */}
+        {/* 2. Left-Side Content (Reveals Over Video on Scroll) */}
         <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 lg:px-12 pointer-events-none">
           <motion.div
             style={{ opacity: contentOpacity, x: contentX }}
-            className="max-w-xl lg:w-[44%] pointer-events-auto"
+            className="max-w-2xl pointer-events-auto"
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
-              <p className="font-sans text-[10.5px] sm:text-xs tracking-[0.3em] uppercase text-[#777777] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
+              <p className="font-sans text-[11px] sm:text-xs tracking-[0.34em] uppercase text-white/90 font-medium">
                 {t("hero_eyebrow")}
               </p>
             </div>
 
             {/* Headline */}
-            <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] tracking-tight text-[#202020] mb-6">
+            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-light leading-[1.05] tracking-tight text-white mb-6">
               <span>{t("hero_title_line1")}</span>
               <br />
               <span className="font-normal">{t("hero_title_line2")}</span>
             </h1>
 
             {/* Body Narrative */}
-            <p className="font-sans text-sm sm:text-base text-[#777777] leading-relaxed mb-8 font-light text-justify">
+            <p className="font-sans text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-9 font-light text-justify">
               {t("hero_body")}
             </p>
 
@@ -88,7 +76,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#brands"
-                className="inline-flex items-center gap-2.5 bg-[#202020] text-white hover:bg-black px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 shadow-sm"
+                className="inline-flex items-center gap-2.5 bg-white text-[#202020] hover:bg-[#F4F4F2] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 shadow-md"
               >
                 <span>{t("hero_btn_fleet")}</span>
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -100,7 +88,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry }) {
                   onOpenEnquiry &&
                   onOpenEnquiry(isAr ? "استشارة اليخوت الرائدة" : "Flagship Consultation")
                 }
-                className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300"
+                className="inline-flex items-center gap-2 border border-white/80 text-white hover:bg-white hover:text-[#202020] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-300 backdrop-blur-sm"
               >
                 <span>{t("hero_btn_inquiry")}</span>
                 <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />

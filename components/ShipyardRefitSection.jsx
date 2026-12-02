@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Wrench, ShieldCheck, Anchor, Compass } from "lucide-react";
 import AnimatedTitle from "./AnimatedTitle";
+import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ShipyardRefitSection({ onOpenEnquiry }) {
@@ -117,20 +118,21 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
               {capabilities.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={idx}
-                    className="flex gap-4 p-4 bg-[#F4F4F2] border border-[#E5E5E5] transition-all duration-200 hover:border-[#202020]"
-                  >
-                    <Icon className="w-4 h-4 text-[#202020] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-xs uppercase tracking-wider text-[#202020] font-semibold">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs text-[#777777] mt-1 leading-relaxed">
-                        {item.desc}
-                      </p>
+                  <InteractiveCard3D key={idx} className="rounded-none">
+                    <div
+                      className="flex gap-4 p-4 bg-[#F4F4F2] border border-[#E5E5E5] transition-all duration-200 hover:border-[#202020] hover:shadow-md"
+                    >
+                      <Icon className="w-4 h-4 text-[#202020] flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="text-xs uppercase tracking-wider text-[#202020] font-semibold">
+                          {item.title}
+                        </h4>
+                        <p className="text-xs text-[#777777] mt-1 leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </InteractiveCard3D>
                 );
               })}
             </div>

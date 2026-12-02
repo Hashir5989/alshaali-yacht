@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Compass, Anchor, ShieldCheck, ArrowRight } from "lucide-react";
 import AnimatedTitle from "./AnimatedTitle";
+import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutUsHomeSection() {
@@ -85,22 +86,23 @@ export default function AboutUsHomeSection() {
               className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 pt-6 border-t border-[#E5E5E5]"
             >
               {pillars.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="flex items-start gap-3 p-4 bg-[#F4F4F2] border border-[#E5E5E5] transition-all hover:border-[#202020]"
-                >
-                  <div className="w-7 h-7 bg-white border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 mt-0.5 text-[#202020]">
-                    <pillar.icon className="w-3.5 h-3.5" />
+                <InteractiveCard3D key={pillar.title} className="h-full rounded-none">
+                  <div
+                    className="flex items-start gap-3 p-4 h-full bg-[#F4F4F2] border border-[#E5E5E5] transition-all hover:border-[#202020] hover:shadow-md"
+                  >
+                    <div className="w-7 h-7 bg-white border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 mt-0.5 text-[#202020]">
+                      <pillar.icon className="w-3.5 h-3.5" />
+                    </div>
+                    <div>
+                      <h4 className="font-sans text-[11px] uppercase tracking-wider text-[#202020] font-semibold">
+                        {pillar.title}
+                      </h4>
+                      <p className="text-[11px] text-[#777777] mt-1 leading-snug">
+                        {pillar.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-sans text-[11px] uppercase tracking-wider text-[#202020] font-semibold">
-                      {pillar.title}
-                    </h4>
-                    <p className="text-[11px] text-[#777777] mt-1 leading-snug">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                </div>
+                </InteractiveCard3D>
               ))}
             </motion.div>
 

@@ -91,7 +91,9 @@ export default function BrandDivisionsSection() {
                         alt={`${brand.name} ${brand.division}`}
                         fill
                         sizes="(max-width: 640px) 200px, 240px"
-                        className="object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
+                        className={`object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)] ${
+                          brand.id === "glory" ? "scale-[1.35]" : ""
+                        }`}
                       />
                     </div>
                   </div>

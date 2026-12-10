@@ -3,9 +3,17 @@
 import { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSiteConfig } from "./SiteConfigContext";
 
-export default function SoundAmbience() {
+export default function SoundAmbience({ settings = null }) {
   const { t } = useLanguage();
+  const { headerSettings } = useSiteConfig();
+  const soundConfig = settings || headerSettings?.soundAmbience;
+
+  const onLabel = soundConfig?.onLabel || t("sound_on");
+  const offLabel = soundConfig?.offLabel || t("sound_off");
+  const muteTitle = soundConfig?.muteTitle || t("sound_title_mute");
+  const enableTitle = soundConfig?.enableTitle || t("sound_title_enable");
   const [isPlaying, setIsPlaying] = useState(false);
   const audioCtxRef = useRef(null);
   const gainNodeRef = useRef(null);
@@ -91,7 +99,7 @@ export default function SoundAmbience() {
   return (
     <button
       onClick={toggleSound}
-      title={isPlaying ? t("sound_title_mute") : t("sound_title_enable")}
+      title={isPlaying ? muteTitle : enableTitle}
       className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-current/25 bg-white/10 backdrop-blur-md text-[10px] tracking-[0.2em] hover:bg-white/20 transition-all shadow-sm"
     >
       {isPlaying ? (
@@ -102,12 +110,12 @@ export default function SoundAmbience() {
             <span className="w-0.5 bg-current h-3.5 animate-[pulse_0.9s_ease-in-out_infinite_0.4s]" />
             <span className="w-0.5 bg-current h-1.5 animate-[pulse_1.1s_ease-in-out_infinite_0.1s]" />
           </div>
-          <span className="hidden sm:inline font-mono text-[9px]">{t("sound_on")}</span>
+          <span className="hidden sm:inline font-mono text-[9px]">{onLabel}</span>
         </>
       ) : (
         <>
           <VolumeX className="w-3.5 h-3.5 opacity-70" />
-          <span className="hidden sm:inline opacity-70 font-mono text-[9px]">{t("sound_off")}</span>
+          <span className="hidden sm:inline opacity-70 font-mono text-[9px]">{offLabel}</span>
         </>
       )}
     </button>

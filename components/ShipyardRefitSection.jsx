@@ -8,31 +8,73 @@ import AnimatedTitle from "./AnimatedTitle";
 import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function ShipyardRefitSection({ onOpenEnquiry }) {
+const SHIPYARD_ICONS = {
+  Anchor,
+  Wrench,
+  ShieldCheck,
+  Compass,
+};
+
+export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) {
   const { isAr, t } = useLanguage();
 
-  const capabilities = [
+  const fallbackCapabilities = [
     {
       title: t("shipyard_cap1_title"),
       desc: t("shipyard_cap1_desc"),
-      icon: Anchor,
+      icon: "Anchor",
     },
     {
       title: t("shipyard_cap2_title"),
       desc: t("shipyard_cap2_desc"),
-      icon: Wrench,
+      icon: "Wrench",
     },
     {
       title: t("shipyard_cap3_title"),
       desc: t("shipyard_cap3_desc"),
-      icon: ShieldCheck,
+      icon: "ShieldCheck",
     },
     {
       title: t("shipyard_cap4_title"),
       desc: t("shipyard_cap4_desc"),
-      icon: Compass,
+      icon: "Compass",
     },
   ];
+
+  const fallbackImages = [
+    {
+      imageUrl: "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
+      alt: t("shipyard_badge_1"),
+    },
+    {
+      imageUrl: "/media/yachts/sweet-maryi-52m-refit.jpeg",
+      alt: t("shipyard_badge_2"),
+    },
+  ];
+
+  const tagline = content?.tagline || t("shipyard_tagline");
+  const title = content?.title || t("shipyard_title");
+  const subtitle = content?.subtitle || t("shipyard_subtitle");
+  const galleryImages =
+    Array.isArray(content?.galleryImages) && content.galleryImages.length > 0
+      ? content.galleryImages
+      : fallbackImages;
+  const featureTitle = content?.featureTitle || t("shipyard_feature_title");
+  const featureDescription =
+    content?.featureDescription || t("shipyard_feature_desc");
+  const capabilities =
+    Array.isArray(content?.capabilities) && content.capabilities.length > 0
+      ? content.capabilities
+      : fallbackCapabilities;
+  const primaryCtaLabel = content?.primaryCta?.label || t("shipyard_cta_explore");
+  const primaryCtaHref = content?.primaryCta?.href || "/refit";
+  const secondaryCtaLabel =
+    content?.secondaryCta?.label || t("shipyard_cta_reserve");
+  const secondaryCtaAction = content?.secondaryCta?.action || "ENQUIRY_MODAL";
+  const secondaryCtaHref = content?.secondaryCta?.href || "/contact";
+  const secondaryPreselected =
+    content?.secondaryCta?.preselectedYacht ||
+    (isAr ? "حجز موعد بالحوض الجاف" : "Shipyard Refit Slot");
 
   return (
     <section id="shipyard" className="py-24 sm:py-32 bg-[rgb(244,243,241)] border-b border-[#E5E5E5] text-[#202020]">
@@ -43,14 +85,14 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
           <div className="max-w-3xl">
             <AnimatedTitle
               key={isAr ? "ar" : "en"}
-              tagline={t("shipyard_tagline")}
-              title={t("shipyard_title")}
+              tagline={tagline}
+              title={title}
               dark={false}
             />
           </div>
 
           <p className="font-sans text-xs sm:text-sm text-[#777777] max-w-md leading-relaxed font-normal text-justify hyphens-auto">
-            {t("shipyard_subtitle")}
+            {subtitle}
           </p>
         </div>
 
@@ -59,68 +101,45 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
 
           {/* Images Grid (7 cols) */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <InteractiveCard3D className="rounded-none">
-                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
-                  <Image
-                    src="/media/yachts/sweet-maryi-52m-yacht-refit-athens.png"
-                    alt={t("shipyard_badge_1")}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                  {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
-                    {t("shipyard_badge_1")}
-                  </span> */}
-                </div>
-              </InteractiveCard3D>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="sm:mt-8"
-            >
-              <InteractiveCard3D className="rounded-none">
-                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
-                  <Image
-                    src="/media/yachts/sweet-maryi-52m-refit.jpeg"
-                    alt={t("shipyard_badge_2")}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-                  {/* <span className={`absolute bottom-4 ${isAr ? "right-4" : "left-4"} text-[9.5px] tracking-[0.22em] uppercase text-white font-medium bg-[#202020] px-3.5 py-1.5 shadow-sm`}>
-                    {t("shipyard_badge_2")}
-                  </span> */}
-                </div>
-              </InteractiveCard3D>
-            </motion.div>
+            {galleryImages.slice(0, 2).map((img, imgIdx) => (
+              <motion.div
+                key={imgIdx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: imgIdx * 0.15 }}
+                className={imgIdx === 1 ? "sm:mt-8" : ""}
+              >
+                <InteractiveCard3D className="rounded-none">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
+                    <Image
+                      src={img.imageUrl || fallbackImages[imgIdx]?.imageUrl}
+                      alt={img.alt ?? ""}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                  </div>
+                </InteractiveCard3D>
+              </motion.div>
+            ))}
           </div>
 
           {/* Details & Capabilities (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6 text-[#202020]">
             <h3 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-light text-[#202020] leading-snug">
-              {t("shipyard_feature_title")}
+              {featureTitle}
             </h3>
 
             <p className="text-sm sm:text-base text-[#777777] leading-relaxed font-normal text-justify">
-              {t("shipyard_feature_desc")}
+              {featureDescription}
             </p>
 
             {/* Staggered Capabilities */}
             <div className="space-y-3 pt-2">
               {capabilities.map((item, idx) => {
-                const Icon = item.icon;
+                const Icon = SHIPYARD_ICONS[item.icon] || Anchor;
                 return (
                   <InteractiveCard3D key={idx} className="rounded-none">
                     <div
@@ -144,18 +163,27 @@ export default function ShipyardRefitSection({ onOpenEnquiry }) {
             {/* Action Buttons */}
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
-                href="/refit"
+                href={primaryCtaHref}
                 className="inline-flex items-center gap-2.5 bg-[#202020] text-white hover:bg-black px-8 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm"
               >
-                <span>{t("shipyard_cta_explore")}</span>
+                <span>{primaryCtaLabel}</span>
                 <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />
               </Link>
-              <button
-                onClick={() => onOpenEnquiry && onOpenEnquiry(isAr ? "حجز موعد بالحوض الجاف" : "Shipyard Refit Slot")}
-                className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300"
-              >
-                <span>{t("shipyard_cta_reserve")}</span>
-              </button>
+              {secondaryCtaAction === "LINK" ? (
+                <Link
+                  href={secondaryCtaHref}
+                  className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300"
+                >
+                  <span>{secondaryCtaLabel}</span>
+                </Link>
+              ) : (
+                <button
+                  onClick={() => onOpenEnquiry && onOpenEnquiry(secondaryPreselected)}
+                  className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300"
+                >
+                  <span>{secondaryCtaLabel}</span>
+                </button>
+              )}
             </div>
           </div>
 

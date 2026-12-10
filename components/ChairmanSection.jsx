@@ -7,16 +7,28 @@ import AnimatedTitle from "./AnimatedTitle";
 import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function ChairmanSection() {
+export default function ChairmanSection({ content = null }) {
   const { isAr, t } = useLanguage();
 
+  const tagline = content?.tagline || t("chairman_tagline");
+  const title = content?.title || t("chairman_title");
+  const headerBadgeLabel =
+    content?.headerBadge?.label ||
+    (isAr ? "المؤسس ورئيس مجلس الإدارة" : "Founder & Chairman");
+  const headerBadgeYear = content?.headerBadge?.year || "· 1979";
+
   const leader = {
-    name: t("abdullah_name"),
-    role: t("abdullah_role"),
-    tagline: t("abdullah_tagline"),
-    quote: t("abdullah_quote"),
-    bio: t("abdullah_bio"),
-    image: "/assets/abdullah-al-shaali.webp",
+    name: content?.leader?.name || t("abdullah_name"),
+    role: content?.leader?.role || t("abdullah_role"),
+    tagline: content?.leader?.tagline || t("abdullah_tagline"),
+    quote: content?.leader?.quote || t("abdullah_quote"),
+    bio: content?.leader?.bio || t("abdullah_bio"),
+    image: content?.leader?.imageUrl || "/assets/abdullah-al-shaali.webp",
+    imageAlt:
+      content?.leader?.imageAlt ||
+      `${content?.leader?.name || t("abdullah_name")} - ${
+        content?.leader?.role || t("abdullah_role")
+      }`,
   };
 
   return (
@@ -28,17 +40,17 @@ export default function ChairmanSection() {
           <div>
             <AnimatedTitle
               key={isAr ? "ar" : "en"}
-              tagline={t("chairman_tagline")}
-              title={t("chairman_title")}
+              tagline={tagline}
+              title={title}
               dark={false}
             />
           </div>
 
           <div className="flex items-center gap-3 px-4 py-2 bg-white border border-[#E5E5E5] text-[#202020] self-start sm:self-auto">
             <span className="text-[10px] font-sans tracking-[0.25em] uppercase font-semibold">
-              {isAr ? "المؤسس ورئيس مجلس الإدارة" : "Founder & Chairman"}
+              {headerBadgeLabel}
             </span>
-            <span className="text-[10px] font-mono text-[#777777]">· 1979</span>
+            <span className="text-[10px] font-mono text-[#777777]">{headerBadgeYear}</span>
           </div>
         </div>
 
@@ -57,7 +69,7 @@ export default function ChairmanSection() {
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-white group shadow-sm">
                 <Image
                   src={leader.image}
-                  alt={`${leader.name} - ${leader.role}`}
+                  alt={leader.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"

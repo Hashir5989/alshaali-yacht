@@ -1,69 +1,85 @@
-"use client";
+import HomePageClient from "@/components/HomePageClient";
+import { getPublishedHomepageData } from "@/lib/cms/homepage";
+import {
+  getPublishedHomepageSeo,
+  getSiteUrl,
+  serializeJsonLd,
+  toAbsoluteUrl,
+} from "@/lib/cms/seo";
 
-import { useState } from "react";
-import Header from "@/components/Header";
-import CinematicHeroExperience from "@/components/CinematicHeroExperience";
-import BrandDivisionsSection from "@/components/BrandDivisionsSection";
-import AboutUsHomeSection from "@/components/AboutUsHomeSection";
-import ShipyardRefitSection from "@/components/ShipyardRefitSection";
-import ChairmanSection from "@/components/ChairmanSection";
-import JournalHomeSection from "@/components/JournalHomeSection";
-import TestimonialCarouselSection from "@/components/TestimonialCarouselSection";
-import CtaVideoSection from "@/components/CtaVideoSection";
-import Footer from "@/components/Footer";
-import VipEnquiryModal from "@/components/VipEnquiryModal";
+export const revalidate = 60;
 
-export default function HomePage() {
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [preselectedYacht, setPreselectedYacht] = useState("");
+export async function generateMetadata() {
+  const seo = await getPublishedHomepageSeo();
+  const canonical = seo.canonicalUrl || "/";
 
-  const handleOpenEnquiry = (yachtName = "") => {
-    setPreselectedYacht(yachtName);
-    setEnquiryOpen(true);
+  return {
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+    keywords: seo.metaKeywords || undefined,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      siteName: "Al Shaali Marine",
+      url: canonical,
+      title: seo.ogTitle,
+      description: seo.ogDescription,
+      images: seo.ogImageUrl
+        ? [{ url: seo.ogImageUrl, alt: seo.ogImageAlt || seo.metaTitle }]
+        : undefined,
+    },
+    robots: {
+      index: seo.robotsIndex,
+      follow: seo.robotsFollow,
+    },
   };
+}
 
-  const handleCloseEnquiry = () => {
-    setEnquiryOpen(false);
-    setPreselectedYacht("");
+export default async function HomePage() {
+  const { sections, articles, testimonials, comfortableBoats } =
+    await getPublishedHomepageData();
+  const siteUrl = getSiteUrl();
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: "Al Shaali Marine",
+        url: siteUrl,
+        logo: toAbsoluteUrl("/assets/al-shaali-logo.png"),
+        foundingDate: "1979",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Ajman",
+          addressCountry: "AE",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: "sales@alshaalimarine.com",
+          telephone: "+971-6-742-2222",
+          contactType: "customer service",
+        },
+      },
+      {
+        "@type": "WebSite",
+        name: "Al Shaali Marine",
+        url: siteUrl,
+      },
+    ],
   };
 
   return (
     <>
-      <Header onOpenEnquiry={handleOpenEnquiry} />
-
-      <main className="flex-grow">
-        {/* 1. Immersive Fullscreen Hero Experience */}
-        <CinematicHeroExperience onOpenEnquiry={handleOpenEnquiry} />
-
-        {/* 2. Brand Divisions (Asmaraty, Glory, Warrior) on Azimut Cool Grey (#BFC5C8) */}
-        <BrandDivisionsSection />
-
-        {/* 3. About Us & Four Decades of Arabian Shipbuilding Mastery (Pure White with Nautical Contour Map) */}
-        <AboutUsHomeSection />
-
-        {/* 5. Ajman Shipyard & Drydock Atelier Facilities */}
-        <ShipyardRefitSection onOpenEnquiry={handleOpenEnquiry} />
-
-        {/* 6. Chairman's Vision & Leadership Message */}
-        <ChairmanSection />
-
-        {/* 7. Latest News & Shipyard Dispatches */}
-        <JournalHomeSection />
-
-        {/* 8. Words from Our Owners & Captains Testimonial Carousel */}
-        <TestimonialCarouselSection />
-
-        {/* 9. Private Commission & Drydock Inquiries (Ajman & Dubai Consultation) */}
-        <CtaVideoSection onOpenEnquiry={handleOpenEnquiry} />
-      </main>
-
-      <Footer onOpenEnquiry={handleOpenEnquiry} />
-
-      {/* Interactive VIP Consultation Drawer */}
-      <VipEnquiryModal
-        isOpen={enquiryOpen}
-        onClose={handleCloseEnquiry}
-        preselectedYacht={preselectedYacht}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+      <HomePageClient
+        sections={sections}
+        articles={articles}
+        testimonials={testimonials}
+        comfortableBoats={comfortableBoats}
       />
     </>
   );

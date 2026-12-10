@@ -9,7 +9,7 @@ import AnimatedTitle from "./AnimatedTitle";
 import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function JournalHomeSection() {
+export default function JournalHomeSection({ content = null, articles: dbArticles = null }) {
   const { isAr, t } = useLanguage();
 
   const arabicArticles = [
@@ -45,7 +45,21 @@ export default function JournalHomeSection() {
     },
   ];
 
-  const articles = isAr ? arabicArticles : newsArticles.slice(0, 3);
+  const tagline = content?.tagline || t("news_tagline");
+  const title = content?.title || t("news_title");
+  const subtitle = content?.subtitle || t("news_subtitle");
+  const viewAllLabel = content?.viewAllLabel || t("news_view_all");
+  const viewAllHref = content?.viewAllHref || "/news";
+  const readArticleLabel = content?.readArticleLabel || t("news_read_article");
+  const maxArticles =
+    typeof content?.maxArticles === "number" && content.maxArticles > 0
+      ? content.maxArticles
+      : 3;
+
+  const fallbackArticles = isAr ? arabicArticles : newsArticles;
+  const articles = Array.isArray(dbArticles)
+    ? dbArticles.slice(0, maxArticles)
+    : fallbackArticles.slice(0, maxArticles);
 
   return (
     <section id="latest-news" className="py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020]">
@@ -56,18 +70,18 @@ export default function JournalHomeSection() {
           <div className="max-w-3xl">
             <AnimatedTitle
               key={isAr ? "ar" : "en"}
-              tagline={t("news_tagline")}
-              title={t("news_title")}
-              subtitle={t("news_subtitle")}
+              tagline={tagline}
+              title={title}
+              subtitle={subtitle}
               dark={false}
             />
           </div>
 
           <Link
-            href="/news"
+            href={viewAllHref}
             className="text-[11px] tracking-[0.24em] uppercase text-[#202020] hover:text-black inline-flex items-center gap-2 transition-colors self-start md:self-end font-semibold group pb-1.5 border-b border-[#202020]"
           >
-            <span>{t("news_view_all")}</span>
+            <span>{viewAllLabel}</span>
             <ArrowUpRight className={`w-3.5 h-3.5 transition-transform ${isAr ? "rotate-90 group-hover:-translate-x-1" : "group-hover:translate-x-1 group-hover:-translate-y-1"}`} />
           </Link>
         </div>
@@ -89,8 +103,8 @@ export default function JournalHomeSection() {
                   {/* News Image with Category Tag */}
                   <Link href={`/news/${article.slug}`} className="relative aspect-[16/10] w-full block overflow-hidden bg-black/5">
                     <Image
-                      src={article.image}
-                      alt={article.title}
+                      src={article.image || "/media/news/news-asmaraty-speed.jpg"}
+                      alt={article.imageAlt || article.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -138,7 +152,7 @@ export default function JournalHomeSection() {
                     href={`/news/${article.slug}`}
                     className="text-[10.5px] tracking-[0.22em] uppercase text-[#202020] group-hover:text-black inline-flex items-center gap-2 transition-colors font-semibold"
                   >
-                    <span>{t("news_read_article")}</span>
+                    <span>{readArticleLabel}</span>
                     <ArrowUpRight className={`w-3.5 h-3.5 transition-transform ${isAr ? "rotate-90 group-hover:-translate-x-1" : "group-hover:translate-x-1 group-hover:-translate-y-1"}`} />
                   </Link>
                   <ChevronRight className={`w-4 h-4 text-[#CCCCCC] group-hover:text-[#202020] transition-colors ${isAr ? "rotate-180" : ""}`} />

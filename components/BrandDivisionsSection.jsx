@@ -7,16 +7,16 @@ import AnimatedTitle from "./AnimatedTitle";
 import InteractiveCard3D from "./InteractiveCard3D";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function BrandDivisionsSection() {
+export default function BrandDivisionsSection({ content = null }) {
   const { isAr, t } = useLanguage();
 
-  const brandDivisions = [
+  const fallbackBrands = [
     {
       id: "asmaraty",
       name: t("asmaraty_title"),
       division: isAr ? "يخوت سوبر يخت" : "Yachts",
       tagline: t("asmaraty_tagline"),
-      logoSvg: "/assets/brand-asmaraty.png",
+      logoUrl: "/assets/brand-asmaraty.png",
       href: "/#fleet",
       badge: t("asmaraty_badge"),
     },
@@ -25,7 +25,7 @@ export default function BrandDivisionsSection() {
       name: t("glory_title"),
       division: isAr ? "قوارب سريعة" : "Power Boats",
       tagline: t("glory_tagline"),
-      logoSvg: "/assets/brand-glory.png",
+      logoUrl: "/assets/brand-glory.png",
       href: "/new-build",
       badge: t("glory_badge"),
     },
@@ -34,11 +34,25 @@ export default function BrandDivisionsSection() {
       name: t("warrior_title"),
       division: isAr ? "كونسول أوسط" : "Center Console",
       tagline: t("warrior_tagline"),
-      logoSvg: "/assets/brand-warrior.svg",
+      logoUrl: "/assets/brand-warrior.svg",
       href: "/projects",
       badge: t("warrior_badge"),
     },
   ];
+
+  const tagline = content?.tagline || t("brands_tagline");
+  const title = content?.title || t("brands_title");
+  const subtitleLines =
+    Array.isArray(content?.subtitleLines) && content.subtitleLines.length > 0
+      ? content.subtitleLines
+      : [
+          "Our fleet encompasses three specialized, world-class brands engineered for every maritime calling delivering bespoke luxury superyachts, ",
+          "dynamic offshore powerboats, and tactical tournament center consoles.",
+        ];
+  const brandDivisions =
+    Array.isArray(content?.items) && content.items.length > 0
+      ? content.items
+      : fallbackBrands;
 
   return (
     <section className="py-20 sm:py-28 bg-[#c2c6c9] border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
@@ -48,12 +62,15 @@ export default function BrandDivisionsSection() {
         <div className="text-center max-w-5xl mx-auto mb-16 sm:mb-20">
           <AnimatedTitle
             key={isAr ? "ar" : "en"}
-            tagline={t("brands_tagline")}
-            title={t("brands_title")}
+            tagline={tagline}
+            title={title}
             subtitle={
               <>
-                <span className="lg:block lg:whitespace-nowrap">Our fleet encompasses three specialized, world-class brands engineered for every maritime calling delivering bespoke luxury superyachts, </span>
-                <span className="lg:block lg:whitespace-nowrap">dynamic offshore powerboats, and tactical tournament center consoles.</span>
+                {subtitleLines.map((line, i) => (
+                  <span key={i} className="lg:block lg:whitespace-nowrap">
+                    {line}
+                  </span>
+                ))}
               </>
             }
             align="center"
@@ -87,7 +104,7 @@ export default function BrandDivisionsSection() {
                   <div className="relative w-full h-28 sm:h-32 md:h-36 flex items-center justify-center my-4">
                     <div className="relative w-full h-full max-w-[220px] sm:max-w-[240px] flex items-center justify-center transition-all duration-500 ease-out group-hover:scale-110 group-hover:-translate-y-2">
                       <Image
-                        src={brand.logoSvg}
+                        src={brand.logoUrl || brand.logoSvg || "/assets/brand-asmaraty.png"}
                         alt={`${brand.name} ${brand.division}`}
                         fill
                         sizes="(max-width: 640px) 200px, 240px"

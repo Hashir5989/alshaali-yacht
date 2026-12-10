@@ -1,0 +1,418 @@
+// Prisma schema for Al Shaali Marine Custom Website CMS
+// Database: PostgreSQL 16 (alshaali_cms)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// Enums
+// ==========================================
+
+enum RoleType {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+}
+
+enum PageTemplate {
+  HOME
+  STANDARD
+  LANDING
+}
+
+enum SectionType {
+  HERO
+  BRAND_DIVISIONS
+  ABOUT_US
+  SHIPYARD_REFIT
+  CHAIRMAN
+  JOURNAL_HIGHLIGHTS
+  TESTIMONIALS
+  CTA_VIDEO
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum StorageProvider {
+  LOCAL
+  S3
+}
+
+enum MenuLocation {
+  HEADER
+  FOOTER_NAV
+  FOOTER_BRANDS
+  FOOTER_CONTACT
+}
+
+enum NavActionType {
+  LINK
+  MODAL
+  ANCHOR
+}
+
+enum RevisionEntityType {
+  PAGE
+  PAGE_SECTION
+  WEBSITE_SETTING
+  NAVIGATION_MENU
+  NAVIGATION_ITEM
+  JOURNAL_ARTICLE
+  TESTIMONIAL
+}
+
+// ==========================================
+// A. User & Role Management (RBAC)
+// ==========================================
+
+model Role {
+  id              String           @id @default(cuid())
+  name            RoleType         @unique
+  description     String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  users           User[]
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  key             String           @unique
+  description     String?
+  createdAt       DateTime         @default(now())
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id                   String            @id @default(cuid())
+  name                 String
+  email                String            @unique
+  passwordHash         String
+  roleId               String
+  role                 Role              @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  isActive             Boolean           @default(true)
+  lastLoginAt          DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  uploadedMedia        Media[]           @relation("MediaUploadedBy")
+  createdPages         Page[]            @relation("PageCreatedBy")
+  updatedPages         Page[]            @relation("PageUpdatedBy")
+  updatedSections      PageSection[]     @relation("SectionUpdatedBy")
+  updatedNavItems      NavigationItem[]  @relation("NavItemUpdatedBy")
+  updatedSeo           SeoMetadata[]     @relation("SeoUpdatedBy")
+  updatedSettings      WebsiteSetting[]  @relation("SettingUpdatedBy")
+  updatedArticles      JournalArticle[]  @relation("ArticleUpdatedBy")
+  updatedTestimonials  Testimonial[]     @relation("TestimonialUpdatedBy")
+  revisions            ContentRevision[] @relation("RevisionCreatedBy")
+
+  @@index([roleId])
+  @@index([isActive])
+  @@map("users")
+}
+
+// ==========================================
+// B. Page Management
+// ==========================================
+
+model Page {
+  id              String            @id @default(cuid())
+  title           String
+  slug            String            @unique
+  template        PageTemplate      @default(STANDARD)
+  // Uniqueness of isHomepage = true is enforced at DB level via partial unique index in migration.sql:
+  // CREATE UNIQUE INDEX "pages_single_homepage_unique_idx" ON "pages" ("isHomepage") WHERE ("isHomepage" = true);
+  isHomepage      Boolean           @default(false)
+  status          ContentStatus     @default(DRAFT)
+  publishedAt     DateTime?
+  createdById     String?
+  updatedById     String?
+  createdBy       User?             @relation("PageCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy       User?             @relation("PageUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  sections        PageSection[]
+  seoMetadata     SeoMetadata?
+  revisions       ContentRevision[]
+  navigationItems NavigationItem[]
+
+  @@index([status])
+  @@index([isHomepage])
+  @@map("pages")
+}
+
+// ==========================================
+// C. Dynamic Page Sections
+// ==========================================
+
+model PageSection {
+  id            String            @id @default(cuid())
+  pageId        String
+  page          Page              @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  sectionKey    String
+  sectionType   SectionType
+  sortOrder     Int               @default(0)
+  isEnabled     Boolean           @default(true)
+  status        ContentStatus     @default(DRAFT)
+  draftData     Json
+  publishedData Json?
+  publishedAt   DateTime?
+  updatedById   String?
+  updatedBy     User?             @relation("SectionUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  revisions     ContentRevision[]
+
+  @@unique([pageId, sectionKey])
+  @@index([pageId, sortOrder])
+  @@index([pageId, isEnabled, status])
+  @@map("page_sections")
+}
+
+// ==========================================
+// D. Media Library
+// ==========================================
+
+model Media {
+  id              String           @id @default(cuid())
+  filename        String
+  originalName    String
+  mimeType        String
+  mediaType       MediaType
+  sizeBytes       Int
+  url             String           @unique
+  storageKey      String           @unique
+  storageProvider StorageProvider  @default(LOCAL)
+  altText         String?
+  title           String?
+  width           Int?
+  height          Int?
+  uploadedById    String?
+  uploadedBy      User?            @relation("MediaUploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  navigationLogos NavigationItem[] @relation("NavItemLogo")
+  seoOgImages     SeoMetadata[]    @relation("SeoOgImage")
+  journalArticles JournalArticle[] @relation("JournalFeaturedImage")
+
+  @@index([mediaType])
+  @@index([storageProvider])
+  @@map("media")
+}
+
+// ==========================================
+// E. Navigation Management
+// ==========================================
+
+model NavigationMenu {
+  id        String           @id @default(cuid())
+  location  MenuLocation     @unique
+  title     String
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  items     NavigationItem[]
+
+  @@map("navigation_menus")
+}
+
+model NavigationItem {
+  id            String            @id @default(cuid())
+  menuId        String
+  menu          NavigationMenu    @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parentId      String?
+  parent        NavigationItem?   @relation("NavSubmenu", fields: [parentId], references: [id], onDelete: Cascade)
+  children      NavigationItem[]  @relation("NavSubmenu")
+  pageId        String?
+  page          Page?             @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  seedKey       String?
+  label         String
+  href          String?
+  actionType    NavActionType     @default(LINK)
+  modalTarget   String?
+  description   String?
+  badge         String?
+  iconName      String?
+  logoMediaId   String?
+  logoMedia     Media?            @relation("NavItemLogo", fields: [logoMediaId], references: [id], onDelete: SetNull)
+  sortOrder     Int               @default(0)
+  isEnabled     Boolean           @default(true)
+  showOnDesktop Boolean           @default(true)
+  showOnMobile  Boolean           @default(true)
+  openInNewTab  Boolean           @default(false)
+  updatedById   String?
+  updatedBy     User?             @relation("NavItemUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  revisions     ContentRevision[]
+
+  @@unique([menuId, seedKey])
+  @@index([menuId, parentId, sortOrder])
+  @@index([isEnabled])
+  @@map("navigation_items")
+}
+
+// ==========================================
+// F. SEO Management
+// ==========================================
+
+model SeoMetadata {
+  id               String   @id @default(cuid())
+  pageId           String   @unique
+  page             Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  metaTitle        String
+  metaDescription  String
+  metaKeywords     String?
+  canonicalUrl     String?
+  ogTitle          String?
+  ogDescription    String?
+  ogImageMediaId   String?
+  ogImageMedia     Media?   @relation("SeoOgImage", fields: [ogImageMediaId], references: [id], onDelete: SetNull)
+  robotsIndex      Boolean  @default(true)
+  robotsFollow     Boolean  @default(true)
+  includeInSitemap Boolean  @default(true)
+  updatedById      String?
+  updatedBy        User?    @relation("SeoUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("seo_metadata")
+}
+
+// ==========================================
+// G. Global Website & Footer Settings
+// ==========================================
+
+model WebsiteSetting {
+  id             String            @id @default(cuid())
+  key            String            @unique
+  draftValue     Json
+  publishedValue Json?
+  updatedById    String?
+  updatedBy      User?             @relation("SettingUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  revisions      ContentRevision[]
+
+  @@map("website_settings")
+}
+
+// ==========================================
+// H. Content Revision History
+// ==========================================
+
+model ContentRevision {
+  id               String             @id @default(cuid())
+  entityType       RevisionEntityType
+  entityId         String
+  pageId           String?
+  page             Page?              @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  pageSectionId    String?
+  pageSection      PageSection?       @relation(fields: [pageSectionId], references: [id], onDelete: SetNull)
+  navigationItemId String?
+  navigationItem   NavigationItem?    @relation(fields: [navigationItemId], references: [id], onDelete: SetNull)
+  websiteSettingId String?
+  websiteSetting   WebsiteSetting?    @relation(fields: [websiteSettingId], references: [id], onDelete: SetNull)
+  journalArticleId String?
+  journalArticle   JournalArticle?    @relation(fields: [journalArticleId], references: [id], onDelete: SetNull)
+  testimonialId    String?
+  testimonial      Testimonial?       @relation(fields: [testimonialId], references: [id], onDelete: SetNull)
+  version          Int
+  snapshot         Json
+  changeNote       String?
+  createdById      String?
+  createdBy        User?              @relation("RevisionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt        DateTime           @default(now())
+
+  @@index([entityType, entityId, version])
+  @@index([pageId, createdAt])
+  @@index([pageSectionId, createdAt])
+  @@index([navigationItemId, createdAt])
+  @@index([journalArticleId, createdAt])
+  @@index([testimonialId, createdAt])
+  @@map("content_revisions")
+}
+
+// ==========================================
+// I. Journal Articles & Dispatches
+// ==========================================
+
+model JournalArticle {
+  id              String            @id @default(cuid())
+  title           String
+  slug            String            @unique
+  category        String
+  dateLabel       String
+  readTime        String
+  excerpt         String
+  content         String
+  featuredImageId String?
+  featuredImage   Media?            @relation("JournalFeaturedImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  status          ContentStatus     @default(DRAFT)
+  sortOrder       Int               @default(0)
+  seoTitle        String?
+  seoDescription  String?
+  seoKeywords     String?
+  publishedAt     DateTime?
+  updatedById     String?
+  updatedBy       User?             @relation("ArticleUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  revisions       ContentRevision[]
+
+  @@index([status, sortOrder])
+  @@map("journal_articles")
+}
+
+// ==========================================
+// J. Owner & Captain Testimonials
+// ==========================================
+
+model Testimonial {
+  id          String            @id @default(cuid())
+  seedKey     String?           @unique
+  clientType  String
+  vessel      String
+  location    String
+  rating      Int               @default(5)
+  iconName    String            @default("Anchor")
+  message     String
+  highlight   String
+  status      ContentStatus     @default(DRAFT)
+  sortOrder   Int               @default(0)
+  updatedById String?
+  updatedBy   User?             @relation("TestimonialUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  revisions   ContentRevision[]
+
+  @@index([status, sortOrder])
+  @@map("testimonials")
+}

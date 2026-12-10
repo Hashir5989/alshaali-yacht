@@ -133,32 +133,65 @@ const TESTIMONIALS_AR = [
 
 const AUTOPLAY_DURATION_MS = 5000;
 
-export default function TestimonialCarouselSection() {
+const TESTIMONIAL_ICONS = {
+  Anchor,
+  Compass,
+  Award,
+  ShieldCheck,
+};
+
+export default function TestimonialCarouselSection({ content = null, items: dbItems = null }) {
   const { isAr, t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
-  const testimonials = isAr ? TESTIMONIALS_AR : TESTIMONIALS_EN;
+  const fallbackTestimonials = isAr ? TESTIMONIALS_AR : TESTIMONIALS_EN;
+  const testimonials = Array.isArray(dbItems) ? dbItems : fallbackTestimonials;
+
+  const tagline = content?.tagline || t("testimonials_tagline");
+  const title = content?.title || t("testimonials_title");
+  const subtitle = content?.subtitle || t("testimonials_subtitle");
+  const verifiedBadgeLabel =
+    content?.verifiedBadgeLabel || t("testimonials_verified");
+  const milestoneLabel =
+    content?.milestoneLabel ||
+    (isAr ? "المحطة المميزة لليخت" : "Vessel Milestone");
+  const autoplayMs =
+    typeof content?.autoplayDurationMs === "number" &&
+    content.autoplayDurationMs >= 1500
+      ? content.autoplayDurationMs
+      : AUTOPLAY_DURATION_MS;
 
   const nextSlide = useCallback(() => {
+    if (testimonials.length === 0) return;
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   }, [testimonials.length]);
 
   const prevSlide = useCallback(() => {
+    if (testimonials.length === 0) return;
     setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   }, [testimonials.length]);
 
   useEffect(() => {
+    if (testimonials.length === 0) return undefined;
     const timer = setInterval(() => {
       nextSlide();
-    }, AUTOPLAY_DURATION_MS);
+    }, autoplayMs);
     return () => clearInterval(timer);
-  }, [nextSlide, currentIndex]);
+  }, [nextSlide, currentIndex, autoplayMs, testimonials.length]);
 
-  const current = testimonials[currentIndex] || testimonials[0];
-  const IconComponent = current.icon;
+  if (testimonials.length === 0) {
+    return null;
+  }
+
+  const safeIndex = currentIndex % testimonials.length;
+  const current = testimonials[safeIndex] || testimonials[0];
+  const IconComponent =
+    typeof current.icon === "function"
+      ? current.icon
+      : TESTIMONIAL_ICONS[current.iconName] || Anchor;
 
   const slideVariants = {
     enter: (dir) => ({
@@ -184,9 +217,9 @@ export default function TestimonialCarouselSection() {
           <div className="max-w-3xl">
             <AnimatedTitle
               key={isAr ? "ar" : "en"}
-              tagline={t("testimonials_tagline")}
-              title={t("testimonials_title")}
-              subtitle={t("testimonials_subtitle")}
+              tagline={tagline}
+              title={title}
+              subtitle={subtitle}
               dark={false}
             />
           </div>
@@ -195,7 +228,7 @@ export default function TestimonialCarouselSection() {
           <div className="flex items-center gap-3 self-start md:self-end">
             <div className="flex items-center gap-2 mr-3 px-3 py-1.5 bg-white border border-[#E5E5E5] text-[10px] font-mono tracking-widest text-[#202020]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
-              <span className="text-[#777777]">0{currentIndex + 1} / 0{testimonials.length}</span>
+              <span className="text-[#777777]">0{safeIndex + 1} / 0{testimonials.length}</span>
             </div>
 
             <button
@@ -220,10 +253,10 @@ export default function TestimonialCarouselSection() {
           
           {/* Progress Bar at Top */}
           <motion.div
-            key={currentIndex}
+            key={safeIndex}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: AUTOPLAY_DURATION_MS / 1000, ease: "linear" }}
+            transition={{ duration: autoplayMs / 1000, ease: "linear" }}
             className={`absolute top-0 ${isAr ? "right-0 origin-right" : "left-0 origin-left"} w-full h-[2px] bg-[#202020] z-20`}
           />
 
@@ -247,14 +280,14 @@ export default function TestimonialCarouselSection() {
                 {/* Top Row: Stars & Vessel Highlight */}
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                   <div className="flex items-center gap-1">
-                    {[...Array(current.rating)].map((_, i) => (
+                    {[...Array(current.rating || 5)].map((_, i) => (
                       <Star
                         key={i}
                         className="w-3.5 h-3.5 fill-[#202020] text-[#202020]"
                       />
                     ))}
                     <span className="mx-2 text-[10px] font-mono tracking-widest text-[#777777] font-medium">
-                      {t("testimonials_verified")}
+                      {verifiedBadgeLabel}
                     </span>
                   </div>
 
@@ -295,7 +328,7 @@ export default function TestimonialCarouselSection() {
                 {/* Milestone */}
                 <div className={`hidden lg:block ${isAr ? "text-left" : "text-right"}`}>
                   <span className="text-[9px] uppercase tracking-[0.22em] text-[#777777] block font-mono">
-                    {isAr ? "المحطة المميزة لليخت" : "Vessel Milestone"}
+                    {milestoneLabel}
                   </span>
                   <span className="text-xs font-sans text-[#202020] font-medium">
                     {current.highlight}
@@ -312,12 +345,12 @@ export default function TestimonialCarouselSection() {
             <button
               key={item.id}
               onClick={() => {
-                setDirection(idx > currentIndex ? 1 : -1);
+                setDirection(idx > safeIndex ? 1 : -1);
                 setCurrentIndex(idx);
               }}
               aria-label={`Go to slide ${idx + 1}`}
               className={`transition-all duration-300 ${
-                idx === currentIndex
+                idx === safeIndex
                   ? "w-7 h-1.5 bg-[#202020]"
                   : "w-2 h-1.5 bg-[#CCCCCC] hover:bg-[#777777]"
               }`}

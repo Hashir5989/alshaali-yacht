@@ -1,61 +1,77 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { newsArticles } from "@/data/news";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { ArrowLeft } from "lucide-react";
+import NewsDetailClient from "@/components/NewsDetailClient";
+import { getPublishedJournalArticleBySlug } from "@/lib/cms/journal";
+import { serializeJsonLd, toAbsoluteUrl } from "@/lib/cms/seo";
 
-export default function NewsDetailPage({ params }) {
-  const article = newsArticles.find((a) => a.slug === params.slug);
+export const revalidate = 60;
+
+export async function generateMetadata({ params }) {
+  const article = await getPublishedJournalArticleBySlug(params.slug);
+  if (!article) {
+    return {};
+  }
+
+  const title = article.seoTitle || `${article.title} | Al Shaali Marine`;
+  const description = article.seoDescription || article.excerpt;
+  const canonical = `/news/${article.slug}`;
+
+  return {
+    title,
+    description,
+    keywords: article.seoKeywords || undefined,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      siteName: "Al Shaali Marine",
+      url: canonical,
+      title,
+      description,
+      images: article.image
+        ? [{ url: article.image, alt: article.imageAlt || article.title }]
+        : undefined,
+    },
+  };
+}
+
+export default async function NewsDetailPage({ params }) {
+  const article = await getPublishedJournalArticleBySlug(params.slug);
 
   if (!article) {
     notFound();
   }
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.seoDescription || article.excerpt,
+    image: [toAbsoluteUrl(article.image || "/media/news/news-asmaraty-speed.jpg")],
+    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+    author: {
+      "@type": "Organization",
+      name: "Al Shaali Marine",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Al Shaali Marine",
+      logo: {
+        "@type": "ImageObject",
+        url: toAbsoluteUrl("/assets/al-shaali-logo.png"),
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": toAbsoluteUrl(`/news/${article.slug}`),
+    },
+  };
+
   return (
     <>
-      <Header />
-
-      <main className="flex-grow pt-28 pb-24 bg-[#202020] text-[#F4F4F2]">
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          <Link
-            href="/news"
-            className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-[#202020] mb-8 hover:text-[#E2C896] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Journal</span>
-          </Link>
-
-          <div className="flex items-center gap-3 text-[11px] tracking-[0.25em] uppercase text-[#202020] mb-3">
-            <span>{article.category}</span>
-            <span>·</span>
-            <span>{article.date}</span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-5xl text-[#F4F4F2] font-light mb-8 leading-[1.1]">
-            {article.title}
-          </h1>
-
-          <div className="relative aspect-[16/9] w-full rounded-sm overflow-hidden mb-10 border border-white/10">
-            <Image src={article.image} alt={article.title} fill className="object-cover" />
-          </div>
-
-          <div className="space-y-6 text-base sm:text-lg text-[#F4F4F2]/85 font-light leading-relaxed">
-            <p className="text-xl sm:text-2xl text-[#202020] font-serif leading-relaxed">
-              {article.excerpt}
-            </p>
-            <p>{article.content}</p>
-            <p>
-              As the premier yachtbuilder of the United Arab Emirates, Al Shaali Marine remains committed to setting international standards for composite naval architecture, vacuum resin lamination, and bespoke luxury appointments.
-            </p>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
+      />
+      <NewsDetailClient article={article} />
     </>
   );
 }

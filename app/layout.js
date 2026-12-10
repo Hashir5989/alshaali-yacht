@@ -3,6 +3,9 @@ import OceanAtmosphereCanvas from "@/components/OceanAtmosphereCanvas";
 import ScrollCompass from "@/components/ScrollCompass";
 import PageTransitionManager from "@/components/PageTransitionManager";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { SiteConfigProvider } from "@/components/SiteConfigContext";
+import { getPublishedSiteChromeData } from "@/lib/cms/site";
+import { getSiteUrl } from "@/lib/cms/seo";
 
 export const viewport = {
   themeColor: "#FFFFFF",
@@ -11,6 +14,7 @@ export const viewport = {
 };
 
 export const metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
   description:
     "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
@@ -25,7 +29,9 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const siteChrome = await getPublishedSiteChromeData();
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className="bg-white text-[#202020] antialiased selection:bg-[#202020] selection:text-white flex flex-col min-h-screen relative font-sans">
@@ -37,9 +43,11 @@ export default function RootLayout({ children }) {
 
         {/* Cinematic Luxury Page Transition Manager */}
         <LanguageProvider>
-          <PageTransitionManager>
-            {children}
-          </PageTransitionManager>
+          <SiteConfigProvider initialData={siteChrome}>
+            <PageTransitionManager>
+              {children}
+            </PageTransitionManager>
+          </SiteConfigProvider>
         </LanguageProvider>
       </body>
     </html>

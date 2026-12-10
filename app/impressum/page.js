@@ -1,45 +1,4 @@
-"use client";
-
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-
+import PublicPageChrome from "@/components/PublicPageChrome";
 export default function ImpressumPage() {
-  return (
-    <>
-      <Header />
-      <main className="flex-grow pt-32 pb-24 bg-[#202020] text-[#F4F4F2]">
-        <div className="max-w-3xl mx-auto px-6 py-12">
-          <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-2 font-medium">
-            Al Shaali Marine &nbsp;·&nbsp; Corporate Details
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#F4F4F2] font-light mb-8">
-            Impressum
-          </h1>
-          <div className="space-y-6 text-sm text-[#F4F4F2]/80 leading-relaxed font-light">
-            <div>
-              <strong className="block text-[#F4F4F2] text-base mb-1">Company:</strong>
-              <p>Al Shaali Marine LLC (الشعالي مارين)</p>
-              <p>Commercial Registration: Ajman Chamber of Commerce</p>
-              <p>Founding Year: 1979</p>
-            </div>
-            <div>
-              <strong className="block text-[#F4F4F2] text-base mb-1">Shipyard Headquarters:</strong>
-              <p>Al Rashidiya Industrial Zone, Port of Ajman</p>
-              <p>PO Box 244, Ajman, United Arab Emirates</p>
-            </div>
-            <div>
-              <strong className="block text-[#F4F4F2] text-base mb-1">Contact:</strong>
-              <p>Telephone: +971 6 742 2222</p>
-              <p>Email: info@alshaalimarine.com / sales@alshaalimarine.com</p>
-            </div>
-            <div>
-              <strong className="block text-[#F4F4F2] text-base mb-1">Governing Law:</strong>
-              <p>Jurisdiction of the Courts of the Emirate of Ajman and Federal Laws of the United Arab Emirates.</p>
-            </div>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
+  return <PublicPageChrome><section className="mx-auto max-w-3xl px-6 pt-32 pb-24"><p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Legal</p><h1 className="mt-5 text-5xl font-light sm:text-7xl">Impressum</h1><p className="mt-10 text-sm leading-8 text-[#777777]">Content required from client.</p></section></PublicPageChrome>;
 }

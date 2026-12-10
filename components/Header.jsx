@@ -18,9 +18,9 @@ import {
   Anchor,
 } from "lucide-react";
 import SoundAmbience from "./SoundAmbience";
-import UnderConstructionModal from "./UnderConstructionModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteConfig } from "./SiteConfigContext";
+import { resolvePublicNavigationItem } from "@/lib/cms/navigationDestinations";
 
 const ICON_MAP = {
   Newspaper,
@@ -56,7 +56,7 @@ function getMobileBrandLabel(child) {
   return child.label;
 }
 
-export default function Header({ onOpenEnquiry, headerItems: propItems = null, headerSettings: propSettings = null }) {
+export default function Header({ headerItems: propItems = null, headerSettings: propSettings = null }) {
   const { t } = useLanguage();
   const { navigation, headerSettings: contextSettings } = useSiteConfig();
   const settings = propSettings || contextSettings;
@@ -65,7 +65,6 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState(null);
   const [expandedMobileIds, setExpandedMobileIds] = useState({});
-  const [underConstructionTarget, setUnderConstructionTarget] = useState(null);
 
   const pathname = usePathname();
   const dropdownTimeoutRef = useRef(null);
@@ -95,12 +94,6 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
     }, 180);
   };
 
-  const triggerUnderConstruction = (name) => {
-    setOpenDropdownId(null);
-    setMobileMenuOpen(false);
-    setUnderConstructionTarget(name);
-  };
-
   const closeMenus = () => {
     setOpenDropdownId(null);
     setMobileMenuOpen(false);
@@ -122,9 +115,8 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
       id: "header-about",
       seedKey: "header-about",
       label: t("nav_about"),
-      href: null,
-      actionType: "MODAL",
-      modalTarget: t("nav_about"),
+      href: "/about",
+      actionType: "LINK",
       showOnDesktop: true,
       showOnMobile: true,
       openInNewTab: false,
@@ -149,8 +141,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           badge: "Flagship",
           logoUrl: "/assets/brand-asmaraty.png",
           logoAlt: "Asmaraty logo",
-          actionType: "MODAL",
-          modalTarget: "Asmaraty (Yachts)",
+          seedKey: "header-brands-asmaraty",
+          href: "/asmaraty",
+          actionType: "LINK",
         },
         {
           id: "header-brands-glory",
@@ -160,8 +153,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           badge: "Performance",
           logoUrl: "/assets/brand-glory.png",
           logoAlt: "Glory logo",
-          actionType: "MODAL",
-          modalTarget: "Glory (Power Boats)",
+          seedKey: "header-brands-glory",
+          href: "/glory",
+          actionType: "LINK",
         },
         {
           id: "header-brands-warrior",
@@ -171,8 +165,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           badge: "Tactical",
           logoUrl: "/assets/brand-warrior.svg",
           logoAlt: "Warrior logo",
-          actionType: "MODAL",
-          modalTarget: "Warrior (Center Console)",
+          seedKey: "header-brands-warrior",
+          href: "/yacht-categories/worrior-series",
+          actionType: "LINK",
         },
       ],
     },
@@ -180,9 +175,8 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
       id: "header-shipyard",
       seedKey: "header-shipyard",
       label: t("nav_shipyard"),
-      href: null,
-      actionType: "MODAL",
-      modalTarget: t("nav_shipyard"),
+      href: "/new-build",
+      actionType: "LINK",
       showOnDesktop: true,
       showOnMobile: true,
       openInNewTab: false,
@@ -192,9 +186,8 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
       id: "header-career",
       seedKey: "header-career",
       label: t("nav_career"),
-      href: null,
-      actionType: "MODAL",
-      modalTarget: t("nav_career"),
+      href: "/careers",
+      actionType: "LINK",
       showOnDesktop: false,
       showOnMobile: true,
       openInNewTab: false,
@@ -218,8 +211,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           description: t("nav_news_desc"),
           badge: "Latest",
           iconName: "Newspaper",
-          actionType: "MODAL",
-          modalTarget: `${t("nav_news")} (Press & Launches)`,
+          seedKey: "header-more-news",
+          href: "/news",
+          actionType: "LINK",
         },
         {
           id: "header-more-events",
@@ -228,8 +222,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           description: t("nav_events_desc"),
           badge: "Upcoming",
           iconName: "Calendar",
-          actionType: "MODAL",
-          modalTarget: `${t("nav_events")} (Boat Shows & Debuts)`,
+          seedKey: "header-more-events",
+          href: "/news",
+          actionType: "LINK",
         },
         {
           id: "header-more-contact",
@@ -238,8 +233,9 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
           description: t("nav_contact_desc"),
           badge: "Direct",
           iconName: "Phone",
-          actionType: "MODAL",
-          modalTarget: `${t("nav_contact")} (Atelier & Consultation)`,
+          seedKey: "header-more-contact",
+          href: "/contact",
+          actionType: "LINK",
         },
       ],
     },
@@ -250,9 +246,13 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
     : Array.isArray(navigation?.HEADER)
     ? navigation.HEADER
     : fallbackHeaderItems;
+  const publicItems = resolvedItems.map((item) => ({
+    ...resolvePublicNavigationItem(item),
+    children: (item.children || []).map(resolvePublicNavigationItem),
+  }));
 
-  const desktopItems = resolvedItems.filter((item) => item.showOnDesktop !== false);
-  const mobileItems = resolvedItems.filter((item) => item.showOnMobile !== false);
+  const desktopItems = publicItems.filter((item) => item.showOnDesktop !== false);
+  const mobileItems = publicItems.filter((item) => item.showOnMobile !== false);
 
   const lightLogoUrl = settings?.lightLogoUrl || "/assets/al-shaali-logo.png";
   const darkLogoUrl = settings?.darkLogoUrl || "/assets/al-shaali-logo-dark.png";
@@ -292,15 +292,7 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
       );
     }
 
-    return (
-      <button
-        type="button"
-        onClick={() => triggerUnderConstruction(item.modalTarget || item.label)}
-        className={className}
-      >
-        {content}
-      </button>
-    );
+    return <span className={className} aria-disabled="true">{content}</span>;
   };
 
   return (
@@ -439,14 +431,14 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
                             </div>
 
                             <div className="pt-2 border-t border-[#E5E5E5] px-3 pb-1">
-                              <button
-                                type="button"
-                                onClick={() => triggerUnderConstruction(brandsFooterCtaLabel)}
+                              <Link
+                                href="/yachts"
+                                onClick={closeMenus}
                                 className="w-full text-[10px] uppercase tracking-wider text-[#202020] font-semibold flex items-center justify-between hover:underline pt-1"
                               >
                                 <span>{brandsFooterCtaLabel}</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
-                              </button>
+                              </Link>
                             </div>
                           </motion.div>
                         ) : (
@@ -631,12 +623,6 @@ export default function Header({ onOpenEnquiry, headerItems: propItems = null, h
         )}
       </AnimatePresence>
 
-      <UnderConstructionModal
-        isOpen={!!underConstructionTarget}
-        sectionName={underConstructionTarget || ""}
-        onClose={() => setUnderConstructionTarget(null)}
-        onOpenEnquiry={onOpenEnquiry}
-      />
     </>
   );
 }

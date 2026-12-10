@@ -219,7 +219,85 @@ Configure in `.env.local` (local dev) and deployment environment (production):
 
 ---
 
-## 10. Instructions for VS Code & GitHub Copilot
+## 10. Phase 1 — Dynamic Page Registry Foundation
+
+- Added `lib/cms/sectionRegistry.js` for all eight existing `SectionType` values.
+- Registry entries reuse existing Zod schemas and declare public, admin, preview and template compatibility metadata.
+- Added `components/cms/CmsSectionRenderer.jsx` and `components/cms/CmsPageRenderer.jsx`.
+- Generic `app/[slug]` CMS routes now use the registry renderer; the homepage `HomePageClient` switch and homepage draft preview remain unchanged.
+- Vitest unit coverage was added for registry completeness, Zod defaults and template compatibility.
+- No Prisma schema, migration, seed, database, navigation, SEO, public URL or homepage behavior changes were made.
+
+---
+
+## 11. Phase 2 — Dynamic Page Section CRUD
+
+- Added generic page-section create, edit and delete API routes.
+- Added generic page-section reorder API.
+- Added section compatibility checks using the existing registry.
+- Added Zod validation and page/section permission enforcement.
+- Draft edits update `draftData`; `publishedData` remains unchanged.
+- Add/edit/reorder/delete operations record revision snapshots.
+- Deleted generic sections can be recreated from revision snapshots.
+- Added generic section controls to `/admin/pages/[id]`.
+- Existing homepage section APIs and homepage draft preview remain unchanged.
+- No Prisma schema, migrations, seed data, page publishing or public URL changes were made.
+
+---
+
+## 12. Live Source Public-Content Migration — Phase 1
+
+- Added source-backed `/about`, `/asmaraty`, `/glory`, and `/faqs` pages.
+- Added live yacht category routes under `/yacht-categories/[slug]`.
+- Added live sitemap entries for public pages and yacht category routes.
+- Replaced static career and contact copy with source-backed live content.
+- Legal pages now display "Content required from client" until source text is approved.
+- Replaced static news fallback articles with live-sourced article titles, URLs and excerpts.
+- Corrected the live Asmaraty G77 yacht record and recorded the original source URL.
+- No Prisma schema, migration, seed data or database records were changed.
+
+---
+
+## 13. Yacht and Enquiry CMS Foundation
+
+- Added Prisma models for yacht categories, yachts and contact enquiries.
+- Applied migrations `20261210163412_yacht_cms` and `20261210163758_contact_enquiries`.
+- Seeded 8 live yacht categories and 23 live yacht URLs/names from the reference sitemap.
+- Added yacht/category/admin APIs and an `/admin/yachts` CMS module.
+- Added `/admin/enquiries` and `POST /api/contact`.
+- Added public read APIs for yachts and yacht detail data.
+- Fields not available on the live source remain empty rather than fabricated.
+
+---
+
+## 14. Outstanding CMS Completion
+
+- Added full yacht and yacht-category create/edit/delete interfaces.
+- Added gallery and specification array editors.
+- Added featured image selection through the existing Media Library.
+- Added brochure URL fields; PDF upload support remains a separate media-library capability.
+- Added yacht/category revision snapshots and delete revision preservation.
+- Added yacht/category restore support to revision history.
+- Added enquiry status and internal notes management.
+- Added optional webhook and Resend-compatible email notification support through environment variables.
+- Notification delivery is non-blocking and does not change enquiry submission success.
+- No database content was removed and no production deployment was performed.
+
+---
+
+## 15. Premium Public-Page Creative Transformation
+
+- Redesigned non-homepage public routes with route-specific premium layouts.
+- Added `components/PremiumReveal.jsx` for reduced-motion-aware scroll reveals.
+- Added `components/PublicPageChrome.jsx` to isolate Header/Footer, enquiry modal and route overflow without modifying homepage components.
+- Redesigned About, Asmaraty, Glory, yacht categories, yacht fleet/detail, Journal/detail, Projects, New Build, Refit, Careers, FAQs, Contact and legal pages.
+- Preserved homepage components and existing homepage route unchanged.
+- Verified non-homepage routes at desktop, tablet and mobile smoke widths.
+- Remaining limitation: final visual QA and image-level art direction should be performed in a browser after implementation is complete.
+
+---
+
+## 16. Instructions for VS Code & GitHub Copilot
 
 1. **Opening & Running in VS Code**:
    - Open `c:\Users\Hashir\OneDrive\Desktop\yacht` in VS Code.

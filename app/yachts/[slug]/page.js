@@ -1,161 +1,88 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { notFound } from "next/navigation";
-import { yachts } from "@/data/yachts";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import VipEnquiryModal from "@/components/VipEnquiryModal";
-import { ArrowLeft, ArrowUpRight, Check, ShieldCheck, Download, Share2 } from "lucide-react";
+import PublicPageChrome from "@/components/PublicPageChrome";
+import PremiumReveal from "@/components/PremiumReveal";
+import { yachts as staticYachts } from "@/data/yachts";
 
 export default function YachtDetailPage({ params }) {
-  const yacht = yachts.find((y) => y.slug === params.slug);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [activeImage, setActiveImage] = useState(yacht?.heroImage);
+  const staticYacht = staticYachts.find((item) => item.slug === params.slug);
+  const [yacht, setYacht] = useState(staticYacht);
+  const [activeImage, setActiveImage] = useState(staticYacht?.heroImage || "/media/yachts/asmaraty-77.jpg");
 
-  if (!yacht) {
-    notFound();
-  }
+  useEffect(() => {
+    fetch(`/api/yachts/${params.slug}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.yacht) return;
+        const db = data.yacht;
+        setYacht((current) => ({
+          ...(current || {}),
+          name: db.name,
+          category: db.category?.name || current?.category,
+          tagline: db.shortDescription || current?.tagline,
+          overview: db.shortDescription || current?.overview,
+          description: db.description || current?.description,
+          heroImage: db.featuredImageUrl || current?.heroImage || "/media/yachts/asmaraty-77.jpg",
+          gallery: Array.isArray(db.gallery) && db.gallery.length ? db.gallery : current?.gallery || [],
+          specifications: Array.isArray(db.specifications) ? db.specifications : current?.specifications || [],
+        }));
+      })
+      .catch(() => {});
+  }, [params.slug]);
+
+  if (!staticYacht && !yacht) notFound();
+  const gallery = yacht?.gallery?.length ? yacht.gallery : [{ url: activeImage, title: yacht?.name }];
 
   return (
-    <>
-      <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-      <main className="flex-grow pt-28 pb-24 bg-[#202020] text-[#F4F4F2]">
-        {/* Hero Section matching Astra Nord Project Page */}
-        <div className="relative min-h-[70vh] flex items-end overflow-hidden border-b border-white/10">
-          <Image
-            src={activeImage || yacht.heroImage}
-            alt={yacht.name}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#202020] via-[#202020]/40 to-black/30 pointer-events-none" />
-
-          <div className="relative z-10 max-w-[1360px] mx-auto px-6 lg:px-12 pb-16 w-full">
-            <Link
-              href="/#fleet"
-              className="inline-flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-[#202020] mb-6 hover:text-[#E2C896] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Fleet</span>
-            </Link>
-
-            <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-2 font-medium">
-              Al Shaali Marine &nbsp;·&nbsp; {yacht.category} &nbsp;·&nbsp; {yacht.lengthMeters} m ({yacht.lengthFeet} ft)
-            </p>
-            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#F4F4F2] font-light">
-              {yacht.name}
-            </h1>
-            <p className="text-base sm:text-lg text-[#F4F4F2]/80 mt-3 max-w-xl font-light">
-              {yacht.tagline}
-            </p>
-          </div>
+    <PublicPageChrome>
+      <section className="relative h-[78vh] overflow-hidden bg-[#202020] text-white">
+        <img src={activeImage} alt={yacht?.name || "Yacht"} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#202020] via-transparent to-black/20" />
+        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-end px-6 pb-12 lg:px-12 lg:pb-16">
+          <PremiumReveal>
+            <p className="mb-4 text-[10px] uppercase tracking-[0.34em] text-white/70">{yacht?.category || "Yacht"}</p>
+            <h1 className="max-w-5xl text-5xl font-light leading-[0.98] sm:text-7xl">{yacht?.name}</h1>
+          </PremiumReveal>
         </div>
-
-        {/* Gallery Thumbnails */}
-        {yacht.gallery && yacht.gallery.length > 1 && (
-          <div className="border-b border-white/10 bg-[#062138]/60 py-4">
-            <div className="max-w-[1360px] mx-auto px-6 lg:px-12 flex gap-3 overflow-x-auto">
-              {yacht.gallery.map((img, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveImage(img.url)}
-                  className={`relative w-28 h-16 rounded-sm overflow-hidden border transition-all flex-shrink-0 ${
-                    activeImage === img.url ? "border-[#202020] scale-105" : "border-white/10 opacity-60 hover:opacity-100"
-                  }`}
-                >
-                  <Image src={img.url} alt={img.title} fill className="object-cover" />
+      </section>
+      <section className="mx-auto max-w-[1440px] px-6 py-16 lg:px-12 lg:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_0.7fr]">
+          <PremiumReveal>
+            <p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Overview</p>
+            <h2 className="mt-5 max-w-3xl text-4xl font-light leading-tight sm:text-5xl">{yacht?.tagline || "Content required from client"}</h2>
+            {yacht?.description && <p className="mt-8 max-w-2xl text-base leading-8 text-[#555555]">{yacht.description}</p>}
+          </PremiumReveal>
+          <PremiumReveal delay={0.08} className="border border-[#E5E5E5] p-6 sm:p-8">
+            <p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Specifications</p>
+            <dl className="mt-6 divide-y divide-[#E5E5E5]">
+              {(yacht?.specifications || []).length ? yacht.specifications.map((spec, index) => (
+                <div key={`${spec.label}-${index}`} className="grid grid-cols-[1fr_1fr] gap-4 py-4 text-sm">
+                  <dt className="text-[#777777]">{spec.label}</dt>
+                  <dd className="text-right">{spec.value}</dd>
+                </div>
+              )) : <p className="py-6 text-sm text-[#777777]">Content required from client</p>}
+            </dl>
+          </PremiumReveal>
+        </div>
+      </section>
+      {gallery.length > 0 && (
+        <section className="bg-[#F4F4F2] px-6 py-16 lg:px-12 lg:py-24">
+          <div className="mx-auto max-w-[1440px]">
+            <PremiumReveal>
+              <p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Gallery</p>
+            </PremiumReveal>
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {gallery.slice(0, 6).map((image, index) => (
+                <button key={`${image.url}-${index}`} type="button" onClick={() => setActiveImage(image.url)} className={index === 0 ? "md:col-span-2" : ""}>
+                  <img src={image.url} alt={image.alt || image.title || yacht?.name} className={`${index === 0 ? "h-[520px]" : "h-[340px]"} w-full object-cover`} />
                 </button>
               ))}
             </div>
           </div>
-        )}
-
-        {/* Content & Specs Grid */}
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-12 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Story & Description */}
-            <div className="lg:col-span-7 space-y-6">
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F4F2] font-light">
-                Architectural Concept
-              </h2>
-              <p className="text-base sm:text-lg text-[#F4F4F2]/90 leading-relaxed font-light">
-                {yacht.overview}
-              </p>
-              <p className="text-sm text-[#F4F4F2]/70 leading-relaxed">
-                {yacht.description}
-              </p>
-
-              {/* Master Features */}
-              {yacht.features && (
-                <div className="pt-6 border-t border-white/10">
-                  <h3 className="font-sans text-[11px] tracking-[0.28em] uppercase text-[#202020] mb-4 font-medium">
-                    Master Specifications & Appointments
-                  </h3>
-                  <ul className="space-y-3">
-                    {yacht.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-[#F4F4F2]/80">
-                        <Check className="w-4 h-4 text-[#202020] flex-shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Commission Actions */}
-              <div className="pt-8 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={() => setEnquiryOpen(true)}
-                  className="btn-gold"
-                >
-                  Commission {yacht.name}
-                </button>
-                <Link href="/#configurator" className="btn-outline-gold">
-                  Configure AS 130
-                </Link>
-              </div>
-            </div>
-
-            {/* Specifications Card */}
-            <div className="lg:col-span-5 bg-[#062138] border border-white/10 p-6 sm:p-8 rounded-sm">
-              <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-6 font-medium">
-                Vessel Dossier
-              </p>
-
-              <dl className="divide-y divide-white/10 text-xs sm:text-sm">
-                {yacht.specifications?.map((spec, i) => (
-                  <div key={i} className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#F4F4F2]/50 tracking-wider uppercase text-[10.5px]">{spec.label}</dt>
-                    <dd className="font-mono text-[#F4F4F2] text-right font-medium">{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#F4F4F2]/50">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#202020]" />
-                  <span>Lloyd&apos;s & TASNEEF Ready</span>
-                </span>
-                <span className="text-[#202020] font-mono">Ajman Shipyard</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-      <VipEnquiryModal
-        isOpen={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
-        preselectedYacht={yacht.name}
-      />
-    </>
+        </section>
+      )}
+    </PublicPageChrome>
   );
 }

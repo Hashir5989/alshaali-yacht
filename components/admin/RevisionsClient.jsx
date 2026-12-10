@@ -22,6 +22,7 @@ export default function RevisionsClient({ user, initialRevisions }) {
   const canRestoreSettings = hasPermission(user, "settings.manage");
   const canRestoreJournal = hasPermission(user, "journal.manage");
   const canRestoreTestimonials = hasPermission(user, "testimonials.manage");
+  const canRestoreYachts = hasPermission(user, "pages.write");
 
   const filtered =
     filterType === "ALL"
@@ -79,6 +80,8 @@ export default function RevisionsClient({ user, initialRevisions }) {
           <option value="WEBSITE_SETTING">Website Settings</option>
           <option value="JOURNAL_ARTICLE">Journal Articles</option>
           <option value="TESTIMONIAL">Testimonials</option>
+          <option value="YACHT_CATEGORY">Yacht Categories</option>
+          <option value="YACHT">Yachts</option>
         </select>
       </div>
 
@@ -127,7 +130,9 @@ export default function RevisionsClient({ user, initialRevisions }) {
                   (rev.entityType === "NAVIGATION_ITEM" && canRestoreNav) ||
                   (rev.entityType === "WEBSITE_SETTING" && canRestoreSettings) ||
                   (rev.entityType === "JOURNAL_ARTICLE" && canRestoreJournal) ||
-                  (rev.entityType === "TESTIMONIAL" && canRestoreTestimonials);
+                  (rev.entityType === "TESTIMONIAL" && canRestoreTestimonials) ||
+                  (rev.entityType === "YACHT_CATEGORY" && canRestoreYachts) ||
+                  (rev.entityType === "YACHT" && canRestoreYachts);
                 return (
                   <tr key={rev.id} className="border-b border-[#E5E5E5]">
                     <td className="py-3 px-4">

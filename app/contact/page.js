@@ -1,118 +1,65 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import VipEnquiryModal from "@/components/VipEnquiryModal";
-import { companyInfo } from "@/data/yachts";
+import PublicPageChrome from "@/components/PublicPageChrome";
+import PremiumReveal from "@/components/PremiumReveal";
 
 export default function ContactPage() {
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", location: "", country: "", message: "", mailingList: false });
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState("");
 
-  const offices = [
-    {
-      city: "Ajman Shipyard & Drydock",
-      role: "Global Headquarters & Manufacturing Shipyard",
-      address: "Al Rashidiya Industrial Zone, Port of Ajman, United Arab Emirates",
-      phone: "+971 6 742 2222",
-      email: "sales@alshaalimarine.com",
-      hours: "08:00 - 18:00 GST (Sunday - Friday)",
-      coords: "25.4052° N, 55.4418° E",
-      image: "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
-    },
-    {
-      city: "Dubai Harbour Marina",
-      role: "Client Consultation & Sea Trials Suite",
-      address: "Dubai Harbour Marina, Pier 4, Dubai, United Arab Emirates",
-      phone: "+971 50 481 9999",
-      email: "dubai@alshaalimarine.com",
-      hours: "10:00 - 20:00 GST (Daily by Appointment)",
-      coords: "25.0911° N, 55.1437° E",
-      image: "/media/yachts/ciappaira-65-m-superyacht-design.jpg",
-    },
-    {
-      city: "Abu Dhabi",
-      role: "Yas Marina Private Representative",
-      address: "Yas Marina, Building 1, Yas Island, Abu Dhabi, UAE",
-      phone: "+971 2 642 8888",
-      email: "abudhabi@alshaalimarine.com",
-      hours: "By Private Appointment",
-      coords: "24.4672° N, 54.6068° E",
-      image: "/media/yachts/neon-78-m-superyacht-design.jpg",
-    },
-  ];
+  const submit = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setFeedback("");
+    try {
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, sourceUrl: "/contact" }) });
+      const data = await res.json();
+      setFeedback(res.ok ? "Thank you. Your enquiry has been received." : data.error || "Unable to submit.");
+      if (res.ok) setForm({ firstName: "", lastName: "", email: "", phone: "", location: "", country: "", message: "", mailingList: false });
+    } catch {
+      setFeedback("Unable to submit.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <>
-      <Header onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-      <main className="flex-grow pt-28 pb-24 bg-[#202020] text-[#F4F4F2]">
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
-          {/* Header */}
-          <div className="py-12 border-b border-white/10 mb-16">
-            <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-2 font-medium">
-              Al Shaali Marine &nbsp;·&nbsp; Connect with the Shipyard
-            </p>
-            <h1 className="font-serif text-4xl sm:text-6xl text-[#F4F4F2] font-light">
-              Come and Talk to Us.
-            </h1>
-            <p className="text-sm sm:text-base text-[#F4F4F2]/70 max-w-xl mt-4 leading-relaxed font-light">
-              Whether you are commissioning a new AS 130 superyacht, acquiring an express sportfish cruiser, or reserving a drydock slot, we invite you to consult directly with our naval architects.
-            </p>
-          </div>
-
-          {/* Offices Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-            {offices.map((office, idx) => (
-              <div key={idx} className="bg-[#062138] border border-white/10 p-6 rounded-sm flex flex-col justify-between">
-                <div>
-                  <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden mb-6 border border-white/5">
-                    <Image src={office.image} alt={office.city} fill className="object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062138] via-transparent to-transparent" />
-                  </div>
-
-                  <span className="text-[10px] tracking-[0.25em] uppercase text-[#202020] block mb-1">
-                    {office.role}
-                  </span>
-                  <h3 className="font-serif text-2xl text-[#F4F4F2] font-light mb-3">
-                    {office.city}
-                  </h3>
-                  <p className="text-xs text-[#F4F4F2]/65 leading-relaxed mb-4">
-                    {office.address}
-                  </p>
-
-                  <div className="space-y-2 text-xs border-t border-white/10 pt-4 text-[#F4F4F2]/80">
-                    <div className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-[#202020]" />
-                      <a href={`tel:${office.phone}`} className="hover:text-[#202020] transition-colors">{office.phone}</a>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Mail className="w-3.5 h-3.5 text-[#202020]" />
-                      <a href={`mailto:${office.email}`} className="hover:text-[#202020] transition-colors">{office.email}</a>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setEnquiryOpen(true)}
-                  className="btn-outline-gold !py-2.5 text-[10.5px] mt-6 w-full text-center"
-                >
-                  Schedule Appointment
-                </button>
-              </div>
-            ))}
-          </div>
+    <PublicPageChrome dark>
+      <section className="mx-auto max-w-[1440px] px-6 pt-32 pb-16 lg:px-12 lg:pb-24">
+        <PremiumReveal>
+          <p className="text-[10px] uppercase tracking-[0.34em] text-white/55">Contact Al Shaali Marine</p>
+          <h1 className="mt-6 max-w-5xl text-6xl font-light leading-[0.94] sm:text-8xl">Start a conversation.</h1>
+        </PremiumReveal>
+      </section>
+      <section className="border-t border-white/10 px-6 py-12 lg:px-12 lg:py-16">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 lg:grid-cols-[0.65fr_1.35fr]">
+          <PremiumReveal>
+            <p className="text-sm leading-8 text-white/65">Al Shaali Marine Factory, 0013, Al Rashidhiya, Ajman</p>
+            <a className="mt-8 block text-sm underline" href="mailto:sales@alshaalimarine.com">sales@alshaalimarine.com</a>
+            <a className="mt-4 block text-sm" href="https://wa.me/+971565268126">+971 6743 6443</a>
+          </PremiumReveal>
+          <PremiumReveal delay={0.08}>
+            <form onSubmit={submit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                ["firstName", "First Name"],
+                ["lastName", "Last Name"],
+                ["email", "Email"],
+                ["phone", "Phone"],
+                ["location", "Location"],
+                ["country", "Country"],
+              ].map(([key, label]) => (
+                <input key={key} required={key === "firstName" || key === "email"} type={key === "email" ? "email" : "text"} placeholder={label} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className="border border-white/15 bg-transparent px-4 py-3 text-sm outline-none placeholder:text-white/45 focus:border-white" />
+              ))}
+              <textarea required rows={5} placeholder="Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="sm:col-span-2 border border-white/15 bg-transparent px-4 py-3 text-sm outline-none placeholder:text-white/45 focus:border-white" />
+              <label className="sm:col-span-2 flex items-center gap-2 text-xs text-white/65"><input type="checkbox" checked={form.mailingList} onChange={(e) => setForm({ ...form, mailingList: e.target.checked })} />I would like to be added to the mailing list</label>
+              <button type="submit" disabled={busy} className="w-fit border border-white px-6 py-3 text-[11px] uppercase tracking-[0.22em] disabled:opacity-50">{busy ? "Submitting..." : "Submit enquiry"}</button>
+              {feedback && <p className="sm:col-span-2 text-xs text-white/70">{feedback}</p>}
+            </form>
+          </PremiumReveal>
         </div>
-      </main>
-
-      <Footer onOpenEnquiry={() => setEnquiryOpen(true)} />
-
-      <VipEnquiryModal
-        isOpen={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
-      />
-    </>
+      </section>
+    </PublicPageChrome>
   );
 }

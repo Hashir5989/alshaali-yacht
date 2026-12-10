@@ -1,158 +1,64 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { SlidersHorizontal, ArrowUpRight, Compass, Anchor, ArrowRight } from "lucide-react";
-import { yachts, categories } from "@/data/yachts";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import VipEnquiryModal from "@/components/VipEnquiryModal";
-
-function YachtCollectionContent() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") || "all";
-
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [selectedYachtName, setSelectedYachtName] = useState("");
-
-  const handleOpenEnquiry = (name = "") => {
-    setSelectedYachtName(name);
-    setEnquiryOpen(true);
-  };
-
-  const filteredYachts = useMemo(() => {
-    if (selectedCategory === "all") return yachts;
-    return yachts.filter((y) => y.categorySlug === selectedCategory);
-  }, [selectedCategory]);
-
-  return (
-    <>
-      <Header onOpenEnquiry={() => handleOpenEnquiry()} />
-
-      <main className="flex-grow pt-32 pb-24 bg-[#202020] text-[#F4F4F2]">
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
-          {/* Header */}
-          <div className="mb-12 border-b border-white/10 pb-8">
-            <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-2 font-medium">
-              Al Shaali Marine · Complete Fleet
-            </p>
-            <h1 className="font-serif text-4xl sm:text-6xl text-[#F4F4F2] font-light">
-              Designs Ready to be Built in Ajman.
-            </h1>
-            <p className="text-sm sm:text-base text-[#F4F4F2]/70 max-w-2xl mt-4 leading-relaxed font-light">
-              From the flagship AS 130 tri-deck superyacht to tournament sportfish cruisers, each hull is engineered in the UAE to withstand world ocean voyages.
-            </p>
-          </div>
-
-          {/* Filter Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 border-b border-white/10 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 text-[11px] tracking-[0.2em] uppercase rounded-sm transition-all whitespace-nowrap ${
-                  selectedCategory === cat.id
-                    ? "bg-[#202020] text-[#202020] font-medium"
-                    : "text-[#F4F4F2]/60 hover:text-[#F4F4F2] hover:bg-white/5"
-                }`}
-              >
-                {cat.name} ({cat.count})
-              </button>
-            ))}
-          </div>
-
-          {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredYachts.map((yacht) => (
-              <article
-                key={yacht.id}
-                className="group flex flex-col bg-[#062138] border border-white/10 hover:border-[#202020]/50 transition-all rounded-sm overflow-hidden"
-              >
-                <Link href={`/yachts/${yacht.slug}`} className="relative aspect-[16/10] w-full block overflow-hidden">
-                  <Image
-                    src={yacht.heroImage}
-                    alt={yacht.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#062138] via-transparent to-transparent" />
-                  <span className="absolute top-3 right-3 text-[10px] tracking-wider font-mono px-2.5 py-1 bg-[#202020]/80 backdrop-blur-md rounded-sm border border-white/10">
-                    {yacht.lengthMeters} m
-                  </span>
-                </Link>
-
-                <div className="p-6 flex flex-col flex-grow justify-between gap-4">
-                  <div>
-                    <span className="text-[10px] tracking-[0.25em] uppercase text-[#202020] block mb-1">
-                      {yacht.category}
-                    </span>
-                    <Link href={`/yachts/${yacht.slug}`}>
-                      <h3 className="font-serif text-2xl text-[#F4F4F2] group-hover:text-[#202020] transition-colors font-light">
-                        {yacht.name}
-                      </h3>
-                    </Link>
-                    <p className="text-xs text-[#F4F4F2]/60 mt-2 line-clamp-2 leading-relaxed">
-                      {yacht.tagline}
-                    </p>
-                  </div>
-
-                  <dl className="grid grid-cols-3 gap-2 py-3 border-y border-white/10 text-center text-xs">
-                    <div>
-                      <dt className="text-[9px] text-[#F4F4F2]/40 uppercase tracking-widest">Beam</dt>
-                      <dd className="font-mono text-[#F4F4F2] mt-0.5">{yacht.beam.split("/")[0]}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[9px] text-[#F4F4F2]/40 uppercase tracking-widest">Speed</dt>
-                      <dd className="font-mono text-[#202020] mt-0.5">{yacht.maxSpeed.split(" ")[0]} kts</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[9px] text-[#F4F4F2]/40 uppercase tracking-widest">Guests</dt>
-                      <dd className="font-mono text-[#F4F4F2] mt-0.5">{yacht.guestCapacity.split(" ")[0]}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="flex items-center justify-between pt-1">
-                    <Link
-                      href={`/yachts/${yacht.slug}`}
-                      className="text-[11px] tracking-[0.22em] uppercase text-[#202020] flex items-center gap-1.5"
-                    >
-                      <span>Explore Vessel</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-
-                    <button
-                      onClick={() => handleOpenEnquiry(yacht.name)}
-                      className="px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase border border-white/15 text-[#F4F4F2]/80 hover:border-[#202020] hover:text-[#202020] transition-all rounded-sm"
-                    >
-                      Enquire
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </main>
-
-      <Footer onOpenEnquiry={() => handleOpenEnquiry()} />
-
-      <VipEnquiryModal
-        isOpen={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
-        preselectedYacht={selectedYachtName}
-      />
-    </>
-  );
-}
+import PublicPageChrome from "@/components/PublicPageChrome";
+import PremiumReveal from "@/components/PremiumReveal";
+import { yachts as staticYachts } from "@/data/yachts";
 
 export default function YachtCollectionPage() {
+  const [yachts, setYachts] = useState(staticYachts);
+
+  useEffect(() => {
+    fetch("/api/yachts")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.yachts?.length) return;
+        setYachts(data.yachts.map((item) => ({
+          id: item.id,
+          slug: item.slug,
+          name: item.name,
+          category: item.category?.name || "Yacht",
+          tagline: item.shortDescription || "Content required from client",
+          heroImage: item.featuredImageUrl || "/media/yachts/asmaraty-77.jpg",
+        })));
+      })
+      .catch(() => {});
+  }, []);
+
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#202020]" />}>
-      <YachtCollectionContent />
-    </Suspense>
+    <PublicPageChrome>
+      <section className="border-b border-[#E5E5E5] px-6 pt-32 pb-16 lg:px-12 lg:pb-20">
+        <div className="mx-auto max-w-[1440px]">
+          <PremiumReveal>
+            <p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Al Shaali Marine Fleet</p>
+            <h1 className="mt-5 max-w-5xl text-5xl font-light leading-[0.98] tracking-tight sm:text-7xl">Yachts &amp; boats,<br />built in Ajman.</h1>
+          </PremiumReveal>
+        </div>
+      </section>
+      <section className="mx-auto max-w-[1440px] px-6 py-12 lg:px-12 lg:py-16">
+        <div className="space-y-12">
+          {yachts.map((yacht, index) => (
+            <PremiumReveal key={yacht.id || yacht.slug} delay={(index % 3) * 0.06}>
+              <article className="grid grid-cols-1 items-stretch gap-0 border-t border-[#E5E5E5] pt-8 lg:grid-cols-[1.35fr_0.65fr]">
+                <Link href={`/yachts/${yacht.slug}`} className={`group relative block overflow-hidden ${index % 2 ? "lg:col-start-2" : ""}`}>
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <img src={yacht.heroImage} alt={yacht.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </div>
+                </Link>
+                <div className="flex flex-col justify-between bg-[#F4F4F2] p-7 sm:p-10">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-[#777777]">{yacht.category}</p>
+                    <h2 className="mt-4 text-3xl font-light leading-tight sm:text-4xl">{yacht.name}</h2>
+                    <p className="mt-5 max-w-md text-sm leading-7 text-[#777777]">{yacht.tagline}</p>
+                  </div>
+                  <Link href={`/yachts/${yacht.slug}`} className="mt-10 inline-flex w-fit items-center gap-3 text-[11px] uppercase tracking-[0.22em]">Explore vessel <span aria-hidden="true">→</span></Link>
+                </div>
+              </article>
+            </PremiumReveal>
+          ))}
+        </div>
+      </section>
+    </PublicPageChrome>
   );
 }

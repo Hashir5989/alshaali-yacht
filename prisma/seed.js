@@ -883,8 +883,9 @@ async function main() {
 
   await upsertNavItem(headerMenu.id, "header-about", {
     label: "About Us",
-    actionType: "MODAL",
-    modalTarget: "About Us",
+    href: "/about",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 2,
     isEnabled: true,
     showOnDesktop: true,
@@ -903,8 +904,9 @@ async function main() {
 
   await upsertNavItem(headerMenu.id, "header-shipyard", {
     label: "Shipyard",
-    actionType: "MODAL",
-    modalTarget: "Shipyard",
+    href: "/new-build",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 4,
     isEnabled: true,
     showOnDesktop: true,
@@ -914,8 +916,9 @@ async function main() {
   // Career appears in mobile drawer (and footer) in existing Header.jsx
   await upsertNavItem(headerMenu.id, "header-career", {
     label: "Career",
-    actionType: "MODAL",
-    modalTarget: "Career",
+    href: "/careers",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 5,
     isEnabled: true,
     showOnDesktop: false,
@@ -938,8 +941,9 @@ async function main() {
     label: "Asmaraty",
     badge: "Flagship",
     description: "Superyachts & Custom Royal Commissions",
-    actionType: "MODAL",
-    modalTarget: "Asmaraty (Yachts)",
+    href: "/asmaraty",
+    actionType: "LINK",
+    modalTarget: null,
     logoMediaId: mediaByUrl.get("/assets/brand-asmaraty.png")?.id || null,
     sortOrder: 1,
     isEnabled: true,
@@ -952,8 +956,9 @@ async function main() {
     label: "Glory",
     badge: "Performance",
     description: "High-Performance Cruisers & Motor Yachts",
-    actionType: "MODAL",
-    modalTarget: "Glory (Power Boats)",
+    href: "/glory",
+    actionType: "LINK",
+    modalTarget: null,
     logoMediaId: mediaByUrl.get("/assets/brand-glory.png")?.id || null,
     sortOrder: 2,
     isEnabled: true,
@@ -966,8 +971,9 @@ async function main() {
     label: "Warrior",
     badge: "Tactical",
     description: "Tactical Tournament Offshore Craft",
-    actionType: "MODAL",
-    modalTarget: "Warrior (Center Console)",
+    href: "/yacht-categories/worrior-series",
+    actionType: "LINK",
+    modalTarget: null,
     logoMediaId: mediaByUrl.get("/assets/brand-warrior.svg")?.id || null,
     sortOrder: 3,
     isEnabled: true,
@@ -982,8 +988,9 @@ async function main() {
     badge: "Latest",
     description: "Shipyard dispatches, new vessel reveals & engineering milestones",
     iconName: "Newspaper",
-    actionType: "MODAL",
-    modalTarget: "News (Press & Launches)",
+    href: "/news",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 1,
     isEnabled: true,
     showOnDesktop: true,
@@ -996,8 +1003,9 @@ async function main() {
     badge: "Upcoming",
     description: "Dubai International Boat Show, global expos & private VIP previews",
     iconName: "Calendar",
-    actionType: "MODAL",
-    modalTarget: "Events (Boat Shows & Debuts)",
+    href: "/news",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 2,
     isEnabled: true,
     showOnDesktop: true,
@@ -1010,8 +1018,9 @@ async function main() {
     badge: "Direct",
     description: "Direct private consultation with Ajman shipwrights & directors",
     iconName: "Phone",
-    actionType: "MODAL",
-    modalTarget: "Contact Us (Atelier & Consultation)",
+    href: "/contact",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 3,
     isEnabled: true,
     showOnDesktop: true,
@@ -1028,79 +1037,91 @@ async function main() {
   });
   await upsertNavItem(footerNavMenu.id, "footer-nav-about", {
     label: "About Us",
-    actionType: "MODAL",
-    modalTarget: "About Us",
+    href: "/about",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 2,
   });
   await upsertNavItem(footerNavMenu.id, "footer-nav-shipyard", {
     label: "Shipyard",
-    actionType: "MODAL",
-    modalTarget: "Shipyard",
+    href: "/new-build",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 3,
   });
   await upsertNavItem(footerNavMenu.id, "footer-nav-career", {
     label: "Career",
     badge: "Hiring",
-    actionType: "MODAL",
-    modalTarget: "Career",
+    href: "/careers",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 4,
   });
   await upsertNavItem(footerNavMenu.id, "footer-nav-news", {
     label: "News",
-    actionType: "MODAL",
-    modalTarget: "News",
+    href: "/news",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 5,
   });
 
   // Footer Column 2: Brand Divisions
   await upsertNavItem(footerBrandsMenu.id, "footer-brands-asmaraty", {
     label: "Asmaraty (Yachts)",
-    actionType: "MODAL",
-    modalTarget: "Asmaraty (Yachts)",
+    href: "/asmaraty",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 1,
   });
   await upsertNavItem(footerBrandsMenu.id, "footer-brands-glory", {
     label: "Glory (Power Boats)",
-    actionType: "MODAL",
-    modalTarget: "Glory (Power Boats)",
+    href: "/glory",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 2,
   });
   await upsertNavItem(footerBrandsMenu.id, "footer-brands-warrior", {
     label: "Warrior (Center Console)",
-    actionType: "MODAL",
-    modalTarget: "Warrior (Center Console)",
+    href: "/yacht-categories/worrior-series",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 3,
   });
   await upsertNavItem(footerBrandsMenu.id, "footer-brands-chairman", {
     label: "Words of the Founders & Chairmen.",
-    actionType: "MODAL",
-    modalTarget: "Words of the Founders & Chairmen.",
+    href: "/#chairman-vision",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 4,
   });
   await upsertNavItem(footerBrandsMenu.id, "footer-brands-testimonials", {
     label: "Words from Our Owners & Captains.",
-    actionType: "MODAL",
-    modalTarget: "Words from Our Owners & Captains.",
+    href: "/#testimonials",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 5,
   });
 
   // Footer Column 3: Contact & Legal
   await upsertNavItem(footerContactMenu.id, "footer-contact-write", {
     label: "Write to us",
-    actionType: "MODAL",
-    modalTarget: "Contact Us",
+    href: "/contact",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 1,
   });
   await upsertNavItem(footerContactMenu.id, "footer-contact-impressum", {
     label: "Impressum",
-    actionType: "MODAL",
-    modalTarget: "Impressum",
+    href: "/impressum",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 2,
   });
   await upsertNavItem(footerContactMenu.id, "footer-contact-privacy", {
     label: "Privacy Policy",
-    actionType: "MODAL",
-    modalTarget: "Privacy Policy",
+    href: "/privacy",
+    actionType: "LINK",
+    modalTarget: null,
     sortOrder: 3,
   });
 
@@ -1197,6 +1218,95 @@ async function main() {
         status: "PUBLISHED",
         sortOrder: item.sortOrder,
         updatedById: superAdmin.id,
+      },
+    });
+  }
+
+  // 10. Live yacht categories
+  const LIVE_YACHT_CATEGORIES = [
+    { name: "AS Series", slug: "as-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/as-series/", sortOrder: 1 },
+    { name: "Glory Series", slug: "glory-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/glory-series/", sortOrder: 2 },
+    { name: "Warrior", slug: "worrior-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/worrior-series/", sortOrder: 3 },
+    { name: "Dolphin", slug: "dolphin-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/dolphin-series/", sortOrder: 4 },
+    { name: "Shark", slug: "shark-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/shark-series/", sortOrder: 5 },
+    { name: "Canary", slug: "canary-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/canary-series/", sortOrder: 6 },
+    { name: "Metro", slug: "ferry-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/ferry-series/", sortOrder: 7 },
+    { name: "Shadow", slug: "speed-boat-series", sourceUrl: "https://alshaalimarine.com/yacht-categories/speed-boat-series/", sortOrder: 8 },
+  ];
+
+  const categoryBySlug = new Map();
+  for (const category of LIVE_YACHT_CATEGORIES) {
+    const saved = await prisma.yachtCategory.upsert({
+      where: { slug: category.slug },
+      update: {
+        name: category.name,
+        sourceUrl: category.sourceUrl,
+        status: "PUBLISHED",
+        sortOrder: category.sortOrder,
+      },
+      create: {
+        name: category.name,
+        slug: category.slug,
+        sourceUrl: category.sourceUrl,
+        status: "PUBLISHED",
+        sortOrder: category.sortOrder,
+      },
+    });
+    categoryBySlug.set(category.slug, saved.id);
+  }
+
+  // 11. Live yacht URLs/models from the reference sitemap
+  const LIVE_YACHTS = [
+    ["glory-d-47-open-deck", "Glory D 47 Open Deck", "glory-series", "https://alshaalimarine.com/yacht/glory-d-47-open-deck/", null, null],
+    ["glory-series-40-luxury-yacht-in-uae", "Glory Series 40", "glory-series", "https://alshaalimarine.com/yacht/glory-series-40-luxury-yacht-in-uae/", null, null],
+    ["glory-d-50-centre-console", "Glory D 50 Centre Console", "glory-series", "https://alshaalimarine.com/yacht/glory-d-50-centre-console/", null, null],
+    ["glory-d-47", "Glory D 47", "glory-series", "https://alshaalimarine.com/yacht/glory-d-47/", null, null],
+    ["asmaraty-50", "ASMARATY G 50 Luxury Yacht", "as-series", "https://alshaalimarine.com/yacht/asmaraty-50/", null, null],
+    ["asmaraty-66", "ASMARATY G 66 Luxury Yacht", "as-series", "https://alshaalimarine.com/yacht/asmaraty-66/", null, null],
+    ["asmaraty-77", "ASMARATY G 77 Luxury Yacht", "as-series", "https://alshaalimarine.com/yacht/asmaraty-77/", "Immediately, find yourself in a world of luxury with spacious interior, generous cockpit and hospitable flybridge.", [{ label: "Hull Construction", value: "GRP" }, { label: "Length Overall", value: "78 ft (23.7 m)" }, { label: "Length Water Line", value: "66 ft (20.1 m)" }, { label: "Beam Maximum", value: "20 ft (6.0 m)" }, { label: "Draft", value: "3.5 ft (1.06 m)" }, { label: "Displacement", value: "50 Tons Approx." }, { label: "Fuel Capacity", value: "1870 Gals – 7068 L" }, { label: "Bedrooms", value: "4" }]],
+    ["asmaraty-100", "ASMARATY G 100 Super Yacht", "as-series", "https://alshaalimarine.com/yacht/asmaraty-100/", null, [{ label: "Length", value: "100 ft (30.48 m)" }, { label: "Beam", value: "22.91 ft (6.98 m)" }, { label: "Fuel Tank", value: "2900 Gals" }]],
+    ["asmaraty-130", "ASMARATY G 130 Super Yacht", "as-series", "https://alshaalimarine.com/yacht/asmaraty-130/", null, [{ label: "Length", value: "130 ft (39.62 m)" }, { label: "Beam", value: "25 ft (7.62 m)" }, { label: "Fuel Tank", value: "5450 Gals" }]],
+    ["dolphin-40-adventure-passenger-boat", "Dolphin 40 Adventure Passenger Boat", "dolphin-series", "https://alshaalimarine.com/yacht/dolphin-40-adventure-passenger-boat/", null, null],
+    ["as-33-walk-around", "AS 33 Walk Around", "worrior-series", "https://alshaalimarine.com/yacht/as-33-walk-around/", null, null],
+    ["dolphin-40-adventure-diving-boat-uae", "Dolphin 40 Adventure Diving Boat", "dolphin-series", "https://alshaalimarine.com/yacht/dolphin-40-adventure-diving-boat-uae/", null, null],
+    ["as-warrior-33", "AS Warrior 33", "worrior-series", "https://alshaalimarine.com/yacht/as-warrior-33/", null, null],
+    ["as-40-w", "AS 40 W", "dolphin-series", "https://alshaalimarine.com/yacht/as-40-w/", null, null],
+    ["speed-boat-1", "Speed Boat 1", "speed-boat-series", "https://alshaalimarine.com/yacht/speed-boat-1/", null, null],
+    ["speed-boat-3", "Speed Boat 3", "speed-boat-series", "https://alshaalimarine.com/yacht/speed-boat-3/", null, null],
+    ["new-metro", "New Metro", "ferry-series", "https://alshaalimarine.com/yacht/new-metro/", null, null],
+    ["express-55-pessenger-boat", "Express 55 Pessenger Boat", "ferry-series", "https://alshaalimarine.com/yacht/express-55-pessenger-boat/", null, null],
+    ["as-47-pessenger", "AS 47 Passenger Cruiser", "ferry-series", "https://alshaalimarine.com/yacht/as-47-pessenger/", null, null],
+    ["as-shark-22-sports-fishing", "AS Shark 22 Sports Fishing", "shark-series", "https://alshaalimarine.com/yacht/as-shark-22-sports-fishing/", null, null],
+    ["canary-24", "Canary 24", "canary-series", "https://alshaalimarine.com/yacht/canary-24/", null, null],
+    ["canary-19", "Canary 19", "canary-series", "https://alshaalimarine.com/yacht/canary-19/", null, null],
+    ["canary-17", "Canary 17", "canary-series", "https://alshaalimarine.com/yacht/canary-17/", null, null],
+  ];
+
+  for (let index = 0; index < LIVE_YACHTS.length; index += 1) {
+    const [slug, name, categorySlug, sourceUrl, shortDescription, specifications] =
+      LIVE_YACHTS[index];
+    await prisma.yacht.upsert({
+      where: { slug },
+      update: {
+        name,
+        sourceUrl,
+        categoryId: categoryBySlug.get(categorySlug) || null,
+        shortDescription,
+        specifications: specifications || null,
+        status: "PUBLISHED",
+        sortOrder: index + 1,
+        publishedAt: now,
+      },
+      create: {
+        slug,
+        name,
+        sourceUrl,
+        categoryId: categoryBySlug.get(categorySlug) || null,
+        shortDescription,
+        specifications: specifications || null,
+        status: "PUBLISHED",
+        sortOrder: index + 1,
+        publishedAt: now,
       },
     });
   }

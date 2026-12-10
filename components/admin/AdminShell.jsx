@@ -20,6 +20,8 @@ import {
   ExternalLink,
   Shield,
   X,
+  Compass,
+  Inbox,
 } from "lucide-react";
 
 function userHasPerm(user, perm) {
@@ -64,6 +66,20 @@ export default function AdminShell({ user, children }) {
       href: "/admin/pages",
       icon: FileText,
       active: pathname.startsWith("/admin/pages"),
+      visible: userHasPerm(user, "pages.read"),
+    },
+    {
+      label: "Yachts",
+      href: "/admin/yachts",
+      icon: Compass,
+      active: pathname.startsWith("/admin/yachts"),
+      visible: userHasPerm(user, "pages.read"),
+    },
+    {
+      label: "Enquiries",
+      href: "/admin/enquiries",
+      icon: Inbox,
+      active: pathname.startsWith("/admin/enquiries"),
       visible: userHasPerm(user, "pages.read"),
     },
     {

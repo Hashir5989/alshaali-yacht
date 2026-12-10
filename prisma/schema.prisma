@@ -74,6 +74,8 @@ enum RevisionEntityType {
   NAVIGATION_ITEM
   JOURNAL_ARTICLE
   TESTIMONIAL
+  YACHT_CATEGORY
+  YACHT
 }
 
 // ==========================================
@@ -344,6 +346,10 @@ model ContentRevision {
   journalArticle   JournalArticle?    @relation(fields: [journalArticleId], references: [id], onDelete: SetNull)
   testimonialId    String?
   testimonial      Testimonial?       @relation(fields: [testimonialId], references: [id], onDelete: SetNull)
+  yachtCategoryId  String?
+  yachtCategory    YachtCategory?     @relation("YachtCategoryRevisions", fields: [yachtCategoryId], references: [id], onDelete: SetNull)
+  yachtId          String?
+  yacht            Yacht?             @relation("YachtRevisions", fields: [yachtId], references: [id], onDelete: SetNull)
   version          Int
   snapshot         Json
   changeNote       String?
@@ -357,6 +363,8 @@ model ContentRevision {
   @@index([navigationItemId, createdAt])
   @@index([journalArticleId, createdAt])
   @@index([testimonialId, createdAt])
+  @@index([yachtCategoryId, createdAt])
+  @@index([yachtId, createdAt])
   @@map("content_revisions")
 }
 
@@ -415,4 +423,71 @@ model Testimonial {
 
   @@index([status, sortOrder])
   @@map("testimonials")
+}
+
+model YachtCategory {
+  id              String            @id @default(cuid())
+  name            String
+  slug            String            @unique
+  sourceUrl       String?
+  description     String?
+  featuredImageUrl String?
+  status          ContentStatus     @default(DRAFT)
+  sortOrder       Int               @default(0)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  yachts          Yacht[]
+  revisions       ContentRevision[] @relation("YachtCategoryRevisions")
+
+  @@index([status, sortOrder])
+  @@map("yacht_categories")
+}
+
+model Yacht {
+  id              String            @id @default(cuid())
+  name            String
+  slug            String            @unique
+  sourceUrl       String?
+  categoryId      String?
+  category        YachtCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  shortDescription String?
+  description     String?
+  featuredImageUrl String?
+  gallery         Json?
+  specifications  Json?
+  brochureUrl     String?
+  lengthMeters    Float?
+  lengthFeet      Float?
+  beam            String?
+  draft           String?
+  fuelCapacity    String?
+  status          ContentStatus     @default(DRAFT)
+  sortOrder       Int               @default(0)
+  publishedAt     DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  revisions       ContentRevision[] @relation("YachtRevisions")
+
+  @@index([categoryId, status, sortOrder])
+  @@map("yachts")
+}
+
+model Enquiry {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String?
+  email       String
+  phone       String?
+  location    String?
+  country     String?
+  message     String
+  internalNotes String?
+  mailingList Boolean  @default(false)
+  status      String   @default("NEW")
+  sourceUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@map("enquiries")
 }

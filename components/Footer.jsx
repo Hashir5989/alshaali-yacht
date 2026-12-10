@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Shield } from "lucide-react";
-import UnderConstructionModal from "./UnderConstructionModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteConfig } from "./SiteConfigContext";
+import { resolvePublicNavigationItem } from "@/lib/cms/navigationDestinations";
 
 function isExternalHref(href) {
   if (typeof href !== "string") return false;
@@ -31,7 +31,6 @@ function isLegalContactItem(item) {
 }
 
 export default function Footer({
-  onOpenEnquiry,
   footerNavItems: propNav = null,
   footerBrandsItems: propBrands = null,
   footerContactItems: propContact = null,
@@ -43,7 +42,6 @@ export default function Footer({
 
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const [underConstructionTarget, setUnderConstructionTarget] = useState(null);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -52,10 +50,6 @@ export default function Footer({
       setTimeout(() => setSubscribed(false), 5000);
       setEmail("");
     }
-  };
-
-  const triggerUnderConstruction = (name) => {
-    setUnderConstructionTarget(name);
   };
 
   const newsletter = settings?.newsletter;
@@ -96,61 +90,70 @@ export default function Footer({
     { id: "footer-nav-home", label: t("nav_home"), href: "/", actionType: "LINK" },
     {
       id: "footer-nav-about",
+      seedKey: "footer-nav-about",
       label: t("nav_about"),
-      actionType: "MODAL",
-      modalTarget: t("nav_about"),
+      href: "/about",
+      actionType: "LINK",
     },
     {
       id: "footer-nav-shipyard",
+      seedKey: "footer-nav-shipyard",
       label: t("nav_shipyard"),
-      actionType: "MODAL",
-      modalTarget: t("nav_shipyard"),
+      href: "/new-build",
+      actionType: "LINK",
     },
     {
       id: "footer-nav-career",
+      seedKey: "footer-nav-career",
       label: t("nav_career"),
       badge: t("footer_hiring"),
-      actionType: "MODAL",
-      modalTarget: t("nav_career"),
+      href: "/careers",
+      actionType: "LINK",
     },
     {
       id: "footer-nav-news",
+      seedKey: "footer-nav-news",
       label: t("nav_news"),
-      actionType: "MODAL",
-      modalTarget: t("nav_news"),
+      href: "/news",
+      actionType: "LINK",
     },
   ];
 
   const fallbackFooterBrands = [
     {
       id: "footer-brands-asmaraty",
+      seedKey: "footer-brands-asmaraty",
       label: `${t("asmaraty_title")} (${t("asmaraty_division")})`,
-      actionType: "MODAL",
-      modalTarget: `${t("asmaraty_title")} (${t("asmaraty_division")})`,
+      href: "/asmaraty",
+      actionType: "LINK",
     },
     {
       id: "footer-brands-glory",
+      seedKey: "footer-brands-glory",
       label: `${t("glory_title")} (${t("glory_division")})`,
-      actionType: "MODAL",
-      modalTarget: `${t("glory_title")} (${t("glory_division")})`,
+      href: "/glory",
+      actionType: "LINK",
     },
     {
       id: "footer-brands-warrior",
+      seedKey: "footer-brands-warrior",
       label: `${t("warrior_title")} (${t("warrior_division")})`,
-      actionType: "MODAL",
-      modalTarget: `${t("warrior_title")} (${t("warrior_division")})`,
+      href: "/yacht-categories/worrior-series",
+      actionType: "LINK",
     },
     {
       id: "footer-brands-chairman",
+      seedKey: "footer-brands-chairman",
       label: t("chairman_title"),
-      actionType: "MODAL",
-      modalTarget: t("chairman_title"),
+      href: "/#chairman-vision",
+      actionType: "LINK",
     },
     {
       id: "footer-brands-testimonials",
+      seedKey: "footer-brands-testimonials",
       label: t("testimonials_title"),
-      actionType: "MODAL",
-      modalTarget: t("testimonials_title"),
+      href: "/#testimonials",
+      actionType: "LINK",
     },
   ];
 
@@ -159,42 +162,47 @@ export default function Footer({
       id: "footer-contact-write",
       seedKey: "footer-contact-write",
       label: t("footer_write_us"),
-      actionType: "MODAL",
-      modalTarget: t("nav_contact"),
+      href: "/contact",
+      actionType: "LINK",
     },
     {
       id: "footer-contact-impressum",
       seedKey: "footer-contact-impressum",
       label: t("footer_impressum"),
-      actionType: "MODAL",
-      modalTarget: t("footer_impressum"),
+      href: "/impressum",
+      actionType: "LINK",
     },
     {
       id: "footer-contact-privacy",
       seedKey: "footer-contact-privacy",
       label: t("footer_privacy"),
-      actionType: "MODAL",
-      modalTarget: t("footer_privacy"),
+      href: "/privacy",
+      actionType: "LINK",
     },
   ];
 
-  const footerNavItems = Array.isArray(propNav)
+  const resolvedFooterNavItems = Array.isArray(propNav)
     ? propNav
     : Array.isArray(navigation?.FOOTER_NAV)
     ? navigation.FOOTER_NAV
     : fallbackFooterNav;
 
-  const footerBrandItems = Array.isArray(propBrands)
+  const resolvedFooterBrandItems = Array.isArray(propBrands)
     ? propBrands
     : Array.isArray(navigation?.FOOTER_BRANDS)
     ? navigation.FOOTER_BRANDS
     : fallbackFooterBrands;
 
-  const footerContactItems = Array.isArray(propContact)
+  const resolvedFooterContactItems = Array.isArray(propContact)
     ? propContact
     : Array.isArray(navigation?.FOOTER_CONTACT)
     ? navigation.FOOTER_CONTACT
     : fallbackFooterContact;
+  const footerNavItems = resolvedFooterNavItems.map(resolvePublicNavigationItem);
+  const footerBrandItems =
+    resolvedFooterBrandItems.map(resolvePublicNavigationItem);
+  const footerContactItems =
+    resolvedFooterContactItems.map(resolvePublicNavigationItem);
 
   const primaryContactItems = footerContactItems.filter(
     (item) => !isLegalContactItem(item)
@@ -219,7 +227,7 @@ export default function Footer({
       ? `${className} flex items-center gap-2`
       : className;
 
-    if (item.actionType !== "MODAL" && item.href) {
+    if (item.href) {
       if (isExternalHref(item.href)) {
         return (
           <a
@@ -246,16 +254,7 @@ export default function Footer({
       );
     }
 
-    return (
-      <button
-        key={item.id}
-        type="button"
-        onClick={() => triggerUnderConstruction(item.modalTarget || item.label)}
-        className={effectiveClass}
-      >
-        {content}
-      </button>
-    );
+    return <span key={item.id} className={effectiveClass} aria-disabled="true">{content}</span>;
   };
 
   return (
@@ -424,12 +423,6 @@ export default function Footer({
         </div>
       </footer>
 
-      <UnderConstructionModal
-        isOpen={!!underConstructionTarget}
-        sectionName={underConstructionTarget || ""}
-        onClose={() => setUnderConstructionTarget(null)}
-        onOpenEnquiry={onOpenEnquiry}
-      />
     </>
   );
 }

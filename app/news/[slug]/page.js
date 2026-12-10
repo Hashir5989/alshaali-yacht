@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import NewsDetailClient from "@/components/NewsDetailClient";
+import PublicPageChrome from "@/components/PublicPageChrome";
+import PremiumReveal from "@/components/PremiumReveal";
 import { getPublishedJournalArticleBySlug } from "@/lib/cms/journal";
 import { serializeJsonLd, toAbsoluteUrl } from "@/lib/cms/seo";
 
@@ -71,7 +72,32 @@ export default async function NewsDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
-      <NewsDetailClient article={article} />
+      <PublicPageChrome>
+        <article>
+          <header className="mx-auto max-w-[1440px] px-6 pt-32 pb-10 lg:px-12 lg:pb-16">
+            <PremiumReveal>
+              <p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">{article.category} · {article.date}</p>
+              <h1 className="mt-6 max-w-5xl text-5xl font-light leading-[0.98] sm:text-7xl">{article.title}</h1>
+            </PremiumReveal>
+          </header>
+          {article.image && (
+            <section className="px-6 lg:px-12">
+              <PremiumReveal className="mx-auto max-w-[1440px]">
+                <img src={article.image} alt={article.imageAlt || article.title} className="h-[540px] w-full object-cover sm:h-[680px]" />
+              </PremiumReveal>
+            </section>
+          )}
+          <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-[0.3fr_0.7fr] lg:px-12 lg:py-24">
+            <PremiumReveal>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[#777777]">{article.readTime}</p>
+            </PremiumReveal>
+            <PremiumReveal>
+              <p className="text-xl leading-9 text-[#333333]">{article.excerpt}</p>
+              {article.content && <div className="mt-8 whitespace-pre-line text-base leading-8 text-[#555555]">{article.content}</div>}
+            </PremiumReveal>
+          </section>
+        </article>
+      </PublicPageChrome>
     </>
   );
 }

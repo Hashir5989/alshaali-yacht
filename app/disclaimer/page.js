@@ -1,34 +1,4 @@
-"use client";
-
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-
+import PublicPageChrome from "@/components/PublicPageChrome";
 export default function DisclaimerPage() {
-  return (
-    <>
-      <Header />
-      <main className="flex-grow pt-32 pb-24 bg-[#202020] text-[#F4F4F2]">
-        <div className="max-w-3xl mx-auto px-6 py-12">
-          <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#202020] mb-2 font-medium">
-            Al Shaali Marine &nbsp;·&nbsp; Legal Disclaimer
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#F4F4F2] font-light mb-8">
-            Disclaimer
-          </h1>
-          <div className="space-y-6 text-sm text-[#F4F4F2]/80 leading-relaxed font-light">
-            <p>
-              The technical data, computer-generated visual renderings, speeds, range figures, and interior specifications presented on this website are for conceptual and illustrative purposes only.
-            </p>
-            <p>
-              Actual vessel performance, dimensions, and capacities are finalized pursuant to binding contractual agreements, naval architecture engineering sign-offs, and final Lloyd&apos;s or TASNEEF sea trial certifications.
-            </p>
-            <p>
-              Al Shaali Marine LLC reserves the right to modify specifications, engineering details, and finishes without prior notification as part of our continuous naval research and technological development.
-            </p>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
+  return <PublicPageChrome><section className="mx-auto max-w-3xl px-6 pt-32 pb-24"><p className="text-[10px] uppercase tracking-[0.34em] text-[#777777]">Legal</p><h1 className="mt-5 text-5xl font-light sm:text-7xl">Disclaimer</h1><p className="mt-10 text-sm leading-8 text-[#777777]">Content required from client.</p></section></PublicPageChrome>;
 }

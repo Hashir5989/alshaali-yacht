@@ -30,5 +30,24 @@ export default async function AdminPageDetailPage({ params }) {
     notFound();
   }
 
-  return <PageDetailClient user={user} initialPage={page} />;
+  const mediaAssets = await prisma.media.findMany({
+    orderBy: { createdAt: "desc" },
+    take: 100,
+    select: {
+      id: true,
+      filename: true,
+      mediaType: true,
+      url: true,
+      altText: true,
+      title: true,
+    },
+  });
+
+  return (
+    <PageDetailClient
+      user={user}
+      initialPage={page}
+      initialMediaAssets={mediaAssets}
+    />
+  );
 }

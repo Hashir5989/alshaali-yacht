@@ -8,6 +8,10 @@ export const dynamic = "force-dynamic";
 
 const STATIC_PUBLIC_ROUTES = [
   { path: "/news", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/about", changeFrequency: "yearly", priority: 0.8 },
+  { path: "/asmaraty", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/glory", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/faqs", changeFrequency: "monthly", priority: 0.6 },
   { path: "/yachts", changeFrequency: "weekly", priority: 0.9 },
   { path: "/projects", changeFrequency: "monthly", priority: 0.8 },
   { path: "/new-build", changeFrequency: "monthly", priority: 0.8 },
@@ -17,6 +21,17 @@ const STATIC_PUBLIC_ROUTES = [
   { path: "/impressum", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
+];
+
+const STATIC_YACHT_CATEGORY_ROUTES = [
+  "as-series",
+  "glory-series",
+  "worrior-series",
+  "dolphin-series",
+  "shark-series",
+  "canary-series",
+  "ferry-series",
+  "speed-boat-series",
 ];
 
 const getCachedSitemapRecords = unstable_cache(
@@ -119,6 +134,13 @@ export default async function sitemap() {
     addEntry(route.path, {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
+    });
+  }
+
+  for (const slug of STATIC_YACHT_CATEGORY_ROUTES) {
+    addEntry(`/yacht-categories/${slug}`, {
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 

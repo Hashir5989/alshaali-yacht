@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildDraftSectionPatch,
+  buildPublishedSectionPatch,
   createSectionKey,
   snapshotDeletedPageSection,
   validateOrderedSectionIds,
@@ -71,6 +72,33 @@ describe("generic page section helpers", () => {
     expect(result.patch.publishedData).toEqual({ title: "Live content" });
   });
 
+  it("keeps the published About timeline unchanged while editing its draft", () => {
+    const publishedData = {
+      layout: "TIMELINE",
+      title: "Verified heritage",
+      items: [{ year: "1979", label: "Established" }],
+    };
+    const result = buildDraftSectionPatch(
+      {
+        sectionType: "ABOUT_EDITORIAL",
+        isEnabled: true,
+        draftData: publishedData,
+        publishedData,
+      },
+      {
+        draftData: {
+          layout: "TIMELINE",
+          title: "Updated heritage draft",
+          items: [{ year: "1979", label: "Established" }],
+        },
+      }
+    );
+
+    expect(result.success).toBe(true);
+    expect(result.patch.draftData.title).toBe("Updated heritage draft");
+    expect(result.patch.publishedData).toEqual(publishedData);
+  });
+
   it("rejects invalid draft section data", () => {
     const result = buildDraftSectionPatch(
       {
@@ -82,6 +110,39 @@ describe("generic page section helpers", () => {
       { draftData: { title: "" } }
     );
     expect(result.success).toBe(false);
+  });
+
+  it("publishes validated draft data without mutating the existing section", () => {
+    const section = {
+      sectionType: "ABOUT_EDITORIAL",
+      status: "PUBLISHED",
+      draftData: {
+        layout: "HERO",
+        title: "About Al Shaali Marine",
+        sourceUrl: "https://alshaalimarine.com/about/",
+      },
+      publishedData: { layout: "HERO", title: "Published title" },
+    };
+
+    const result = buildPublishedSectionPatch(
+      section,
+      new Date("2026-12-13T00:00:00.000Z")
+    );
+
+    expect(result.success).toBe(true);
+    expect(result.patch.status).toBe("PUBLISHED");
+    expect(result.patch.publishedData).toEqual(section.draftData);
+    expect(section.publishedData.title).toBe("Published title");
+  });
+
+  it("rejects invalid section drafts during publish", () => {
+    const result = buildPublishedSectionPatch({
+      sectionType: "ABOUT_EDITORIAL",
+      draftData: { layout: "HERO", title: "" },
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error).toBeTruthy();
   });
 
   it("requires every section exactly once for reorder", () => {

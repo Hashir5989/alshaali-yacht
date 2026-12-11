@@ -27,6 +27,7 @@ import InteractiveCard3D from "@/components/InteractiveCard3D";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VipEnquiryModal from "@/components/VipEnquiryModal";
+import AboutEditorialSection from "@/components/cms/AboutEditorialSection";
 
 const ICON_MAP = {
   Compass,
@@ -751,6 +752,14 @@ export default function HomepageDraftPreview({
           {sections.map((section) => {
             const data = section.draftData || {};
             switch (section.sectionType) {
+              case "ABOUT_EDITORIAL":
+                return (
+                  <AboutEditorialSection
+                    key={section.id}
+                    sectionKey={section.sectionKey}
+                    content={data}
+                  />
+                );
               case "HERO":
                 return (
                   <PreviewHero

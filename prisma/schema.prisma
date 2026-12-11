@@ -34,6 +34,7 @@ enum PageTemplate {
 
 enum SectionType {
   HERO
+  ABOUT_EDITORIAL
   BRAND_DIVISIONS
   ABOUT_US
   SHIPYARD_REFIT

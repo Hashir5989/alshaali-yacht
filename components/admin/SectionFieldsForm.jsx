@@ -108,6 +108,271 @@ export default function SectionFieldsForm({
 }) {
   const update = (patch) => onChange({ ...data, ...patch });
 
+  if (sectionType === "ABOUT_EDITORIAL") {
+    const items = data.items || [];
+    return (
+      <div className="space-y-5">
+        <div>
+          <label className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-[#777777]">
+            Editorial Layout
+          </label>
+          <select
+            value={data.layout || "SPLIT_LEFT"}
+            onChange={(e) => update({ layout: e.target.value })}
+            className="w-full border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#202020]"
+          >
+            <option value="HERO">Cinematic Introduction</option>
+            <option value="TIMELINE">Heritage Timeline</option>
+            <option value="FOUNDER">Founder Editorial</option>
+            <option value="SPLIT_LEFT">Editorial — Image Left</option>
+            <option value="SPLIT_RIGHT">Editorial — Image Right</option>
+            <option value="IMAGE_BLEED">Full-Bleed Image Story</option>
+            <option value="CREDENTIALS">Awards & Certifications</option>
+            <option value="REGIONS">International Regions</option>
+            <option value="VALUES">Design Values</option>
+            <option value="CLOSING">Closing Statement</option>
+          </select>
+        </div>
+        <TextInput
+          label="Eyebrow"
+          value={data.eyebrow}
+          onChange={(v) => update({ eyebrow: v })}
+        />
+        <TextInput
+          label="Heading"
+          value={data.title}
+          onChange={(v) => update({ title: v })}
+        />
+        <TextAreaInput
+          label="Description"
+          value={data.body}
+          onChange={(v) => update({ body: v })}
+          rows={5}
+        />
+        {data.layout === "FOUNDER" ? (
+          <div className="space-y-4 border-l border-[#A88B5C] pl-4">
+            <TextInput
+              label="Pull-Quote Label"
+              value={data.pullQuoteLabel}
+              onChange={(v) => update({ pullQuoteLabel: v })}
+            />
+            <TextAreaInput
+              label="Editorial Pull-Quote (not attributed to the founder)"
+              value={data.pullQuote}
+              onChange={(v) => update({ pullQuote: v })}
+              rows={3}
+            />
+          </div>
+        ) : null}
+        {data.layout === "REGIONS" ? (
+          <TextInput
+            label="Abstract Network Origin Label"
+            value={data.mapOriginLabel}
+            onChange={(v) => update({ mapOriginLabel: v })}
+          />
+        ) : null}
+        <TextInput
+          label="Original Source URL (internal record)"
+          value={data.sourceUrl}
+          onChange={(v) => update({ sourceUrl: v })}
+        />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <MediaField
+            label="Section Image"
+            value={data.imageUrl}
+            onChange={(v) => update({ imageUrl: v })}
+            mediaAssets={mediaAssets}
+            mediaType="IMAGE"
+            canUpload={canUploadMedia}
+            onMediaUploaded={onMediaUploaded}
+          />
+          <TextInput
+            label="Image Alt Text"
+            value={data.imageAlt}
+            onChange={(v) => update({ imageAlt: v })}
+          />
+        </div>
+        <TextAreaInput
+          label="Client Content Placeholder (optional)"
+          value={data.clientPlaceholder}
+          onChange={(v) => update({ clientPlaceholder: v })}
+          rows={2}
+        />
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#777777]">
+              Editorial Items ({items.length})
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                update({
+                  items: [
+                    ...items,
+                    {
+                      label: "Content required from client",
+                      year: "",
+                      description: "",
+                      imageUrl: "",
+                      imageAlt: "",
+                    },
+                  ],
+                })
+              }
+              className="inline-flex items-center gap-1 border border-[#202020] px-3 py-1.5 text-xs text-[#202020] hover:bg-[#202020] hover:text-white"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>Add Item</span>
+            </button>
+          </div>
+          {items.map((item, index) => (
+            <div
+              key={`${index}-${item.label}`}
+              className="space-y-3 border border-[#E5E5E5] bg-[#F4F4F2] p-4"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Item {index + 1}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    update({ items: items.filter((_, itemIndex) => itemIndex !== index) })
+                  }
+                  className="inline-flex items-center gap-1 text-xs text-[#777777] hover:text-[#202020]"
+                  aria-label={`Remove editorial item ${index + 1}`}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Remove</span>
+                </button>
+              </div>
+              <TextInput
+                label="Item Heading"
+                value={item.label}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[index] = { ...item, label: v };
+                  update({ items: next });
+                }}
+              />
+              {data.layout === "TIMELINE" ? (
+                <TextInput
+                  label="Year or Period (optional)"
+                  value={item.year}
+                  onChange={(v) => {
+                    const next = [...items];
+                    next[index] = { ...item, year: v };
+                    update({ items: next });
+                  }}
+                />
+              ) : null}
+              <TextAreaInput
+                label="Item Description"
+                value={item.description}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[index] = { ...item, description: v };
+                  update({ items: next });
+                }}
+                rows={2}
+              />
+              <MediaField
+                label="Item Image (optional)"
+                value={item.imageUrl}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[index] = { ...item, imageUrl: v };
+                  update({ items: next });
+                }}
+                mediaAssets={mediaAssets}
+                mediaType="IMAGE"
+                canUpload={canUploadMedia}
+                onMediaUploaded={onMediaUploaded}
+              />
+              <TextInput
+                label="Item Image Alt Text"
+                value={item.imageAlt}
+                onChange={(v) => {
+                  const next = [...items];
+                  next[index] = { ...item, imageAlt: v };
+                  update({ items: next });
+                }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="space-y-3 border-t border-[#E5E5E5] pt-4">
+          <label className="inline-flex items-center gap-2 text-xs uppercase tracking-wider">
+            <input
+              type="checkbox"
+              checked={Boolean(data.cta)}
+              onChange={(e) =>
+                update({
+                  cta: e.target.checked
+                    ? { label: "Contact us", href: "/contact" }
+                    : undefined,
+                })
+              }
+              className="h-4 w-4 accent-[#202020]"
+            />
+            <span>Show Button</span>
+          </label>
+          {data.cta ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <TextInput
+                label="Button Label"
+                value={data.cta.label}
+                onChange={(v) => update({ cta: { ...data.cta, label: v } })}
+              />
+              <TextInput
+                label="Button Destination"
+                value={data.cta.href}
+                onChange={(v) => update({ cta: { ...data.cta, href: v } })}
+              />
+            </div>
+          ) : null}
+          <label className="inline-flex items-center gap-2 text-xs uppercase tracking-wider">
+            <input
+              type="checkbox"
+              checked={Boolean(data.secondaryCta)}
+              onChange={(e) =>
+                update({
+                  secondaryCta: e.target.checked
+                    ? { label: "Contact us", href: "/contact" }
+                    : undefined,
+                })
+              }
+              className="h-4 w-4 accent-[#202020]"
+            />
+            <span>Show Secondary Button</span>
+          </label>
+          {data.secondaryCta ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <TextInput
+                label="Secondary Button Label"
+                value={data.secondaryCta.label}
+                onChange={(v) =>
+                  update({
+                    secondaryCta: { ...data.secondaryCta, label: v },
+                  })
+                }
+              />
+              <TextInput
+                label="Secondary Button Destination"
+                value={data.secondaryCta.href}
+                onChange={(v) =>
+                  update({
+                    secondaryCta: { ...data.secondaryCta, href: v },
+                  })
+                }
+              />
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
   if (sectionType === "HERO") {
     return (
       <div className="space-y-5">

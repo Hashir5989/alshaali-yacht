@@ -11,6 +11,7 @@ import {
 
 const EXPECTED_TYPES = [
   "HERO",
+  "ABOUT_EDITORIAL",
   "BRAND_DIVISIONS",
   "ABOUT_US",
   "SHIPYARD_REFIT",
@@ -19,6 +20,9 @@ const EXPECTED_TYPES = [
   "TESTIMONIALS",
   "CTA_VIDEO",
 ];
+const HOMEPAGE_TYPES = EXPECTED_TYPES.filter(
+  (type) => type !== "ABOUT_EDITORIAL"
+);
 
 describe("section registry completeness", () => {
   it("registers all existing SectionType values exactly once", () => {
@@ -56,11 +60,59 @@ describe("section registry completeness", () => {
       expect(result.success, `${type}: ${JSON.stringify(result.error?.flatten?.())}`).toBe(true);
     }
   });
+
+  it("validates source-backed About editorial content and rejects unknown layouts", () => {
+    const valid = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "HERO",
+      title: "A heritage carried forward",
+      body: "Traditional craftsmanship meets modern design.",
+      sourceUrl: "https://alshaalimarine.com/about/",
+      imageUrl:
+        "https://alshaalimarine.com/wp-content/uploads/2023/06/IMG_2777.jpeg",
+    });
+    const timeline = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "TIMELINE",
+      title: "Heritage timeline",
+      items: [{ year: "1979", label: "Al Shaali Marine established" }],
+    });
+    const credentials = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "CREDENTIALS",
+      title: "Recognition",
+      cta: { label: "Explore yacht collections", href: "/yachts" },
+      secondaryCta: { label: "Contact", href: "/contact" },
+    });
+    const founder = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "FOUNDER",
+      title: "Abdullah Al Shaali",
+      pullQuoteLabel: "Company foundation",
+      pullQuote: "Arabian boatbuilding heritage remains its foundation.",
+    });
+    const network = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "REGIONS",
+      title: "International reach",
+      mapOriginLabel: "Ajman, UAE",
+      items: [{ label: "45+ years of heritage" }],
+    });
+    const invalid = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "UNKNOWN_LAYOUT",
+      title: "Content required from client",
+    });
+
+    expect(valid.success).toBe(true);
+    expect(timeline.success).toBe(true);
+    expect(credentials.success).toBe(true);
+    expect(founder.success).toBe(true);
+    expect(network.success).toBe(true);
+    expect(invalid.success).toBe(false);
+  });
 });
 
 describe("section template compatibility", () => {
-  it("allows every existing section on the homepage", () => {
-    expect(getCompatibleSectionTypes("HOME", true)).toEqual(EXPECTED_TYPES);
+  it("keeps the existing homepage sections compatible and excludes About Editorial", () => {
+    expect(getCompatibleSectionTypes("HOME", true)).toEqual(HOMEPAGE_TYPES);
+    expect(
+      isSectionCompatibleWithTemplate("ABOUT_EDITORIAL", "HOME", true)
+    ).toBe(false);
   });
 
   it("allows HERO only on homepage or landing pages", () => {
@@ -74,6 +126,7 @@ describe("section template compatibility", () => {
     const landingTypes = getCompatibleSectionTypes("LANDING", false);
 
     expect(standardTypes).not.toContain("HERO");
+    expect(standardTypes).toContain("ABOUT_EDITORIAL");
     expect(landingTypes).toContain("HERO");
     expect(landingTypes).toEqual(EXPECTED_TYPES);
   });

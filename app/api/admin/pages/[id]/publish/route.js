@@ -5,6 +5,10 @@ import { createContentRevision } from "@/lib/revisions";
 import { revalidateHomepageTags, revalidateSiteChromeTags, revalidateCmsPageTag } from "@/lib/cms/revalidate";
 import { HOMEPAGE_CACHE_TAGS } from "@/lib/cms/homepage";
 import { SITE_CACHE_TAGS } from "@/lib/cms/site";
+import {
+  buildPublishedSectionPatch,
+  cloneSectionData,
+} from "@/lib/cms/pageSections";
 
 export async function POST(request, { params }) {
   const { user, errorResponse } = await requireApiPermission(
@@ -26,7 +30,26 @@ export async function POST(request, { params }) {
     return NextResponse.json({ error: "Page not found." }, { status: 404 });
   }
 
-  const updated = await prisma.$transaction(async (tx) => {
+  const publishResult = await prisma.$transaction(async (tx) => {
+    const sections = existing.isHomepage
+      ? []
+      : await tx.pageSection.findMany({
+          where: { pageId: existing.id },
+          orderBy: { sortOrder: "asc" },
+        });
+
+    const sectionPatches = [];
+    for (const section of sections) {
+      const result = buildPublishedSectionPatch(section);
+      if (!result.success) {
+        return {
+          error: `Section "${section.sectionKey}" has invalid draft content: ${result.error}`,
+        };
+      }
+      sectionPatches.push({ section, patch: result.patch });
+    }
+
+    const publishedAt = new Date();
     await createContentRevision(tx, {
       entityType: "PAGE",
       entityId: existing.id,
@@ -43,15 +66,56 @@ export async function POST(request, { params }) {
       createdById: user.id,
     });
 
-    return tx.page.update({
-      where: { id: existing.id },
-      data: {
-        status: "PUBLISHED",
-        publishedAt: new Date(),
-        updatedById: user.id,
-      },
-    });
+    for (const { section, patch } of sectionPatches) {
+      await createContentRevision(tx, {
+        entityType: "PAGE_SECTION",
+        entityId: section.id,
+        pageId: existing.id,
+        pageSectionId: section.id,
+        snapshot: {
+          sectionKey: section.sectionKey,
+          sectionType: section.sectionType,
+          sortOrder: section.sortOrder,
+          isEnabled: section.isEnabled,
+          status: section.status,
+          draftData: cloneSectionData(section.draftData),
+          publishedData: cloneSectionData(section.publishedData),
+          publishedAt: section.publishedAt,
+        },
+        changeNote:
+          (typeof body?.changeNote === "string" && body.changeNote.trim()) ||
+          `Published section (${section.sectionKey})`,
+        createdById: user.id,
+      });
+
+      await tx.pageSection.update({
+        where: { id: section.id },
+        data: {
+          ...patch,
+          updatedById: user.id,
+        },
+      });
+    }
+
+    return {
+      page: await tx.page.update({
+        where: { id: existing.id },
+        data: {
+          status: "PUBLISHED",
+          publishedAt,
+          updatedById: user.id,
+        },
+      }),
+    };
   });
+
+  if (publishResult.error) {
+    return NextResponse.json(
+      { error: publishResult.error },
+      { status: 400 }
+    );
+  }
+  const updated = publishResult.page;
 
   if (existing.isHomepage) {
     revalidateHomepageTags([HOMEPAGE_CACHE_TAGS.HOMEPAGE]);

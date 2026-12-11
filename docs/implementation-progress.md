@@ -297,7 +297,22 @@ Configure in `.env.local` (local dev) and deployment environment (production):
 
 ---
 
-## 16. Instructions for VS Code & GitHub Copilot
+## 16. CMS-Driven About Page
+
+- Added the non-homepage `ABOUT_EDITORIAL` section type with ten layout variants, Zod validation, registry/template compatibility, public rendering, draft preview, admin editing and Media Library selection.
+- Replaced the hardcoded `/about` route with published CMS page loading and page SEO metadata.
+- Seeded nine editable About sections using only the verified live-source facts. The original source URL is recorded in the hero and recognition sections' internal CMS data.
+- Added client-content placeholders for unavailable founder/team biographies, further milestones, manufacturing details, award/certificate names and supporting imagery. No unverified details were added.
+- The editable page sequence is: cinematic introduction; founder and chairman; a 1979 heritage timeline; tradition and modern technology; UAE flybridge yacht manufacturing; international dealer network and after-sales service; stated design values and standards; unnamed awards/certificates; closing statement with yacht-collection and contact CTAs.
+- Added Framer Motion parallax and section reveals plus a GSAP ScrollTrigger timeline progress animation; reduced-motion preference disables the moving effects.
+- Added section revision snapshots and draft validation to the generic page-publish transaction; existing homepage publish handling remains separate. Published generic pages can now publish updates from the page editor.
+- Applied migration `20261213000000_about_editorial_section` and seeded the About page only in the local `alshaali_cms` database on `localhost:5432`. `npm run seed:about` is idempotent and does not overwrite an existing About page. No production database was accessed.
+- The homepage route, homepage section components, public styles and SEO implementation were not modified.
+- Validation: 41 tests passed; the production build generated all 60 pages/routes; Prisma validation passed and migration status is up to date.
+- Browser verification: About rendered all nine sections at desktop, tablet and mobile sizes with no horizontal overflow or broken About images. Mobile navigation opened and exposed the About link. Both closing CTAs were present. Homepage remained on its existing hero and nine-section layout with no horizontal overflow.
+- No production deployment. Final browser polish remains available for approval; awards/certifications and founder/factory details remain client-content placeholders.
+
+## 17. Instructions for VS Code & GitHub Copilot
 
 1. **Opening & Running in VS Code**:
    - Open `c:\Users\Hashir\OneDrive\Desktop\yacht` in VS Code.

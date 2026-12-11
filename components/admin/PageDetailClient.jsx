@@ -123,7 +123,15 @@ export default function PageDetailClient({
         setFeedback({ type: "error", message: data.error || "Action failed." });
       } else {
         await reloadPage();
-        setFeedback({ type: "success", message: `Page status set to ${data.page.status}.` });
+        setFeedback({
+          type: "success",
+          message:
+            action === "publish"
+              ? page.status === "PUBLISHED"
+                ? "Page updates published."
+                : "Page published."
+              : `Page status set to ${data.page.status}.`,
+        });
       }
     } catch {
       setFeedback({ type: "error", message: "Network error." });
@@ -440,7 +448,7 @@ export default function PageDetailClient({
               <span>Save Changes</span>
             </button>
           )}
-          {canPublish && page.status !== "PUBLISHED" && (
+          {canPublish && (page.status !== "PUBLISHED" || !page.isHomepage) && (
             <button
               type="button"
               disabled={busy}
@@ -448,7 +456,7 @@ export default function PageDetailClient({
               className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-5 py-2.5 text-xs uppercase tracking-[0.2em] font-medium"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Publish</span>
+              <span>{page.status === "PUBLISHED" ? "Publish Changes" : "Publish"}</span>
             </button>
           )}
           {canPublish && page.status === "PUBLISHED" && !page.isHomepage && (

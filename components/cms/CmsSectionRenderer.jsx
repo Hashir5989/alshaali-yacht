@@ -8,6 +8,7 @@ import ChairmanSection from "@/components/ChairmanSection";
 import JournalHomeSection from "@/components/JournalHomeSection";
 import TestimonialCarouselSection from "@/components/TestimonialCarouselSection";
 import CtaVideoSection from "@/components/CtaVideoSection";
+import AboutEditorialSection from "./AboutEditorialSection";
 import {
   isSectionCompatibleWithTemplate,
   validateRegisteredSectionData,
@@ -42,6 +43,14 @@ export default function CmsSectionRenderer({
         }
 
         switch (section.sectionType) {
+          case "ABOUT_EDITORIAL":
+            return (
+              <AboutEditorialSection
+                key={section.id}
+                sectionKey={section.sectionKey}
+                content={content}
+              />
+            );
           case "HERO":
             return (
               <CinematicHeroExperience

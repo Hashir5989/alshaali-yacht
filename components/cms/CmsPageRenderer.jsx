@@ -12,6 +12,7 @@ export default function CmsPageRenderer({
   articles = null,
   testimonials = null,
   pageTitle = "",
+  sectionMode = "standard",
 }) {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [preselectedYacht, setPreselectedYacht] = useState("");
@@ -37,6 +38,7 @@ export default function CmsPageRenderer({
             articles={articles}
             testimonials={testimonials}
             onOpenEnquiry={handleOpenEnquiry}
+            sectionMode={sectionMode}
           />
         ) : (
           <section className="pt-36 pb-24 bg-white text-[#202020]">

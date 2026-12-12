@@ -122,8 +122,13 @@ export default function SectionFieldsForm({
             className="w-full border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#202020]"
           >
             <option value="HERO">Cinematic Introduction</option>
+            <option value="INTRO">Who We Are — Editorial Intro</option>
+            <option value="HISTORY">Company History — Heading and Description</option>
             <option value="TIMELINE">Heritage Timeline</option>
             <option value="FOUNDER">Founder Editorial</option>
+            <option value="SHIPYARD">Inside the Shipyard</option>
+            <option value="MAP">Location Map</option>
+            <option value="CONTACT">Contact Call to Action</option>
             <option value="SPLIT_LEFT">Editorial — Image Left</option>
             <option value="SPLIT_RIGHT">Editorial — Image Right</option>
             <option value="IMAGE_BLEED">Full-Bleed Image Story</option>
@@ -149,8 +154,41 @@ export default function SectionFieldsForm({
           onChange={(v) => update({ body: v })}
           rows={5}
         />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <TextInput
+            label="Demo / Content Status"
+            value={data.demoStatus}
+            onChange={(v) => update({ demoStatus: v })}
+          />
+          <div>
+            <label className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-[#777777]">
+              Approval Status
+            </label>
+            <select
+              value={data.approvalStatus || "IN_REVIEW"}
+              onChange={(e) => update({ approvalStatus: e.target.value })}
+              className="w-full border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm"
+            >
+              <option value="DRAFT">Draft</option>
+              <option value="IN_REVIEW">In Review</option>
+              <option value="APPROVED">Approved</option>
+            </select>
+          </div>
+        </div>
         {data.layout === "FOUNDER" ? (
           <div className="space-y-4 border-l border-[#A88B5C] pl-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <TextInput
+                label="Founder Name"
+                value={data.founderName}
+                onChange={(v) => update({ founderName: v })}
+              />
+              <TextInput
+                label="Founder Role"
+                value={data.founderRole}
+                onChange={(v) => update({ founderRole: v })}
+              />
+            </div>
             <TextInput
               label="Pull-Quote Label"
               value={data.pullQuoteLabel}
@@ -162,6 +200,89 @@ export default function SectionFieldsForm({
               onChange={(v) => update({ pullQuote: v })}
               rows={3}
             />
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#777777]">
+                  Leadership Profiles
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    update({
+                      profiles: [
+                        ...(data.profiles || []),
+                        {
+                          name: "Demo Profile",
+                          role: "Demo Role",
+                          bio: "Demo content – awaiting client approval",
+                          imageUrl: "",
+                          imageAlt: "",
+                          demoStatus: "Demo profile – not a current employee",
+                        },
+                      ],
+                    })
+                  }
+                  className="inline-flex items-center gap-1 border border-[#202020] px-3 py-1.5 text-xs"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Profile
+                </button>
+              </div>
+              {(data.profiles || []).map((profile, index) => (
+                <div key={`${profile.name}-${index}`} className="space-y-3 border border-[#E5E5E5] p-3">
+                  <TextInput
+                    label="Profile Name"
+                    value={profile.name}
+                    onChange={(v) => {
+                      const next = [...(data.profiles || [])];
+                      next[index] = { ...profile, name: v };
+                      update({ profiles: next });
+                    }}
+                  />
+                  <TextInput
+                    label="Profile Role"
+                    value={profile.role}
+                    onChange={(v) => {
+                      const next = [...(data.profiles || [])];
+                      next[index] = { ...profile, role: v };
+                      update({ profiles: next });
+                    }}
+                  />
+                  <TextAreaInput
+                    label="Profile Biography"
+                    value={profile.bio}
+                    onChange={(v) => {
+                      const next = [...(data.profiles || [])];
+                      next[index] = { ...profile, bio: v };
+                      update({ profiles: next });
+                    }}
+                    rows={3}
+                  />
+                  <MediaField
+                    label="Profile Image"
+                    value={profile.imageUrl}
+                    onChange={(v) => {
+                      const next = [...(data.profiles || [])];
+                      next[index] = { ...profile, imageUrl: v };
+                      update({ profiles: next });
+                    }}
+                    mediaAssets={mediaAssets}
+                    mediaType="IMAGE"
+                    canUpload={canUploadMedia}
+                    onMediaUploaded={onMediaUploaded}
+                  />
+                  <TextInput
+                    label="Profile Demo Label"
+                    value={profile.demoStatus}
+                    onChange={(v) => {
+                      const next = [...(data.profiles || [])];
+                      next[index] = { ...profile, demoStatus: v };
+                      update({ profiles: next });
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
         {data.layout === "REGIONS" ? (
@@ -170,6 +291,22 @@ export default function SectionFieldsForm({
             value={data.mapOriginLabel}
             onChange={(v) => update({ mapOriginLabel: v })}
           />
+        ) : null}
+        {data.layout === "MAP" ? (
+          <div className="grid grid-cols-1 gap-4 border-l border-[#A88B5C] pl-4 md:grid-cols-2">
+            <TextInput
+              label="Map Location Label"
+              value={data.mapOriginLabel}
+              onChange={(v) => update({ mapOriginLabel: v })}
+              placeholder="Ajman, United Arab Emirates"
+            />
+            <TextInput
+              label="Google Maps Embed URL"
+              value={data.mapEmbedUrl}
+              onChange={(v) => update({ mapEmbedUrl: v })}
+              placeholder="https://www.google.com/maps?q=...&output=embed"
+            />
+          </div>
         ) : null}
         <TextInput
           label="Original Source URL (internal record)"
@@ -190,6 +327,32 @@ export default function SectionFieldsForm({
             label="Image Alt Text"
             value={data.imageAlt}
             onChange={(v) => update({ imageAlt: v })}
+          />
+        </div>
+        <TextInput
+          label="Image Focal Point (CSS object-position)"
+          value={data.focalPoint}
+          onChange={(v) => update({ focalPoint: v })}
+          placeholder="50% 50%"
+        />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <MediaField
+            label="Background Video URL"
+            value={data.videoUrl}
+            onChange={(v) => update({ videoUrl: v })}
+            mediaAssets={mediaAssets}
+            mediaType="VIDEO"
+            canUpload={canUploadMedia}
+            onMediaUploaded={onMediaUploaded}
+          />
+          <MediaField
+            label="Video Poster Image"
+            value={data.posterUrl}
+            onChange={(v) => update({ posterUrl: v })}
+            mediaAssets={mediaAssets}
+            mediaType="IMAGE"
+            canUpload={canUploadMedia}
+            onMediaUploaded={onMediaUploaded}
           />
         </div>
         <TextAreaInput

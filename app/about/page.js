@@ -29,6 +29,7 @@ export default async function AboutPage() {
       articles={articles}
       testimonials={testimonials}
       pageTitle={page.title}
+      sectionMode="about-full"
     />
   );
 }

@@ -14,16 +14,31 @@ import {
   validateRegisteredSectionData,
 } from "@/lib/cms/sectionRegistry";
 
+const ABOUT_DESIGN_SECTION_KEYS = new Set([
+  "brand-introduction",
+  "arabian-heritage",
+  "founder",
+  "craftsmanship-and-technology",
+  "international-presence",
+  "closing-statement",
+]);
+
 export default function CmsSectionRenderer({
   sections = [],
   template = "STANDARD",
   articles = null,
   testimonials = null,
   onOpenEnquiry,
+  sectionMode = "standard",
 }) {
+  const visibleSections =
+    sectionMode === "about-full"
+      ? sections.filter((section) => ABOUT_DESIGN_SECTION_KEYS.has(section.sectionKey))
+      : sections;
+
   return (
     <>
-      {sections.map((section) => {
+      {visibleSections.map((section) => {
         if (
           !isSectionCompatibleWithTemplate(
             section.sectionType,
@@ -49,6 +64,9 @@ export default function CmsSectionRenderer({
                 key={section.id}
                 sectionKey={section.sectionKey}
                 content={content}
+                presentation={
+                  sectionMode === "about-full" ? "brand-editorial" : "default"
+                }
               />
             );
           case "HERO":

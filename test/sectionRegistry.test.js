@@ -83,9 +83,42 @@ describe("section registry completeness", () => {
     });
     const founder = validateRegisteredSectionData("ABOUT_EDITORIAL", {
       layout: "FOUNDER",
-      title: "Abdullah Al Shaali",
+      title: "From Arabian craft to modern yachts",
+      founderName: "Abdullah Al Shaali",
+      founderRole: "Founder & Chairman",
       pullQuoteLabel: "Company foundation",
       pullQuote: "Arabian boatbuilding heritage remains its foundation.",
+    });
+    const intro = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "INTRO",
+      title: "An Emirati shipyard with roots in Ajman",
+      items: [
+        { label: "1979", description: "ESTABLISHED" },
+        { label: "Ajman, UAE", description: "HOME OF AL SHAALI MARINE" },
+      ],
+    });
+    const shipyard = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "SHIPYARD",
+      title: "Inside the Al Shaali shipyard",
+      items: [{ label: "Design & performance", description: "Editorial copy." }],
+      imageUrl: "https://alshaalimarine.com/wp-content/uploads/2023/06/IMG_1630-scaled.jpg",
+    });
+    const contact = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "CONTACT",
+      title: "A yacht begins with a conversation.",
+      cta: { label: "Contact our team", href: "/contact" },
+    });
+    const map = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "MAP",
+      title: "A home in Ajman",
+      mapOriginLabel: "Ajman, United Arab Emirates",
+      mapEmbedUrl:
+        "https://www.google.com/maps?q=Al+Shaali+Marine%2C+Ajman%2C+United+Arab+Emirates&output=embed",
+    });
+    const invalidMap = validateRegisteredSectionData("ABOUT_EDITORIAL", {
+      layout: "MAP",
+      title: "External map",
+      mapEmbedUrl: "https://example.com/maps?q=Ajman&output=embed",
     });
     const network = validateRegisteredSectionData("ABOUT_EDITORIAL", {
       layout: "REGIONS",
@@ -102,6 +135,11 @@ describe("section registry completeness", () => {
     expect(timeline.success).toBe(true);
     expect(credentials.success).toBe(true);
     expect(founder.success).toBe(true);
+    expect(intro.success).toBe(true);
+    expect(shipyard.success).toBe(true);
+    expect(contact.success).toBe(true);
+    expect(map.success).toBe(true);
+    expect(invalidMap.success).toBe(false);
     expect(network.success).toBe(true);
     expect(invalid.success).toBe(false);
   });

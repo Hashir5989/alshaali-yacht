@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Save, Trash2, CheckCircle2, AlertCircle, Edit3 } from "lucide-react";
+import { Plus, Save, Trash2, CheckCircle2, AlertCircle, Edit3, Image as ImageIcon } from "lucide-react";
 import MediaPickerModal from "./MediaPickerModal";
 
 function hasPermission(user, key) {
@@ -13,7 +13,7 @@ function hasPermission(user, key) {
 export default function YachtsManagerClient({ user, initialYachts, initialCategories }) {
   const [yachts, setYachts] = useState(initialYachts || []);
   const [categories, setCategories] = useState(initialCategories || []);
-  const [mediaOpen, setMediaOpen] = useState(false);
+  const [mediaTarget, setMediaTarget] = useState(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", message: "" });
   const [categoryForm, setCategoryForm] = useState({
@@ -246,7 +246,10 @@ export default function YachtsManagerClient({ user, initialYachts, initialCatego
           <input required placeholder="Slug" value={categoryForm.slug} onChange={(e) => setCategoryForm((p) => ({ ...p, slug: e.target.value }))} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm font-mono" />
           <input placeholder="Live source URL" value={categoryForm.sourceUrl} onChange={(e) => setCategoryForm((p) => ({ ...p, sourceUrl: e.target.value }))} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
           <textarea placeholder="Description" value={categoryForm.description} onChange={(e) => setCategoryForm((p) => ({ ...p, description: e.target.value }))} rows={3} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
-          <input placeholder="Featured image URL" value={categoryForm.featuredImageUrl} onChange={(e) => setCategoryForm((p) => ({ ...p, featuredImageUrl: e.target.value }))} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
+          <div className="flex gap-2">
+            <input placeholder="Featured image URL" value={categoryForm.featuredImageUrl} onChange={(e) => setCategoryForm((p) => ({ ...p, featuredImageUrl: e.target.value }))} className="flex-1 border border-[#E5E5E5] px-3 py-2 text-sm" />
+            <button type="button" onClick={() => setMediaTarget({ type: "category" })} className="inline-flex items-center gap-1.5 border border-[#202020] px-3 py-2 text-xs uppercase tracking-wider hover:bg-[#202020] hover:text-white transition-colors flex-shrink-0"><ImageIcon className="w-3.5 h-3.5" /><span>Browse</span></button>
+          </div>
           <select value={categoryForm.status} onChange={(e) => setCategoryForm((p) => ({ ...p, status: e.target.value }))} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm">
             <option value="DRAFT">Draft</option><option value="PUBLISHED">Published</option><option value="UNPUBLISHED">Unpublished</option>
           </select>
@@ -286,9 +289,9 @@ export default function YachtsManagerClient({ user, initialYachts, initialCatego
         <textarea placeholder="Short description" value={yachtForm.shortDescription} onChange={(e) => setYachtForm((p) => ({ ...p, shortDescription: e.target.value }))} rows={2} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
         <textarea placeholder="Full description" value={yachtForm.description} onChange={(e) => setYachtForm((p) => ({ ...p, description: e.target.value }))} rows={5} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <input placeholder="Featured image URL" value={yachtForm.featuredImageUrl} onChange={(e) => setYachtForm((p) => ({ ...p, featuredImageUrl: e.target.value }))} className="w-full border border-[#E5E5E5] px-3 py-2 text-sm" />
-            <button type="button" onClick={() => setMediaOpen(true)} className="mt-2 border border-[#202020] px-3 py-2 text-xs uppercase">Choose from Media Library</button>
+          <div className="flex gap-2 items-start">
+            <input placeholder="Featured image URL" value={yachtForm.featuredImageUrl} onChange={(e) => setYachtForm((p) => ({ ...p, featuredImageUrl: e.target.value }))} className="flex-1 border border-[#E5E5E5] px-3 py-2 text-sm" />
+            <button type="button" onClick={() => setMediaTarget({ type: "yacht" })} className="inline-flex items-center gap-1.5 border border-[#202020] px-3 py-2 text-xs uppercase tracking-wider hover:bg-[#202020] hover:text-white transition-colors flex-shrink-0"><ImageIcon className="w-3.5 h-3.5" /><span>Browse</span></button>
           </div>
           <input placeholder="Brochure URL" value={yachtForm.brochureUrl} onChange={(e) => setYachtForm((p) => ({ ...p, brochureUrl: e.target.value }))} className="border border-[#E5E5E5] px-3 py-2 text-sm" />
         </div>
@@ -303,7 +306,10 @@ export default function YachtsManagerClient({ user, initialYachts, initialCatego
           <div className="flex items-center justify-between"><p className="text-[10px] uppercase tracking-wider text-[#777777]">Gallery</p><button type="button" onClick={() => setYachtForm((p) => ({ ...p, gallery: [...p.gallery, { url: "", title: "", alt: "" }] }))} className="text-xs border border-[#E5E5E5] px-3 py-1.5">Add Image</button></div>
           {yachtForm.gallery.map((item, index) => (
             <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-2">
-              <input placeholder="Image URL" value={item.url || ""} onChange={(e) => updateGallery(index, "url", e.target.value)} className="border border-[#E5E5E5] px-3 py-2 text-sm" />
+              <div className="flex gap-2">
+                <input placeholder="Image URL" value={item.url || ""} onChange={(e) => updateGallery(index, "url", e.target.value)} className="flex-1 border border-[#E5E5E5] px-3 py-2 text-sm" />
+                <button type="button" onClick={() => setMediaTarget({ type: "gallery", index })} className="inline-flex items-center gap-1 border border-[#202020] px-2.5 py-2 text-[11px] uppercase tracking-wider hover:bg-[#202020] hover:text-white transition-colors flex-shrink-0"><ImageIcon className="w-3.5 h-3.5" /><span>Browse</span></button>
+              </div>
               <input placeholder="Title" value={item.title || ""} onChange={(e) => updateGallery(index, "title", e.target.value)} className="border border-[#E5E5E5] px-3 py-2 text-sm" />
               <input placeholder="Alt text" value={item.alt || ""} onChange={(e) => updateGallery(index, "alt", e.target.value)} className="border border-[#E5E5E5] px-3 py-2 text-sm" />
               <button type="button" onClick={() => setYachtForm((p) => ({ ...p, gallery: p.gallery.filter((_, i) => i !== index) }))} className="border border-[#E5E5E5] text-[#777777]"><Trash2 className="w-4 h-4 mx-auto" /></button>
@@ -337,9 +343,18 @@ export default function YachtsManagerClient({ user, initialYachts, initialCatego
       </div>
 
       <MediaPickerModal
-        isOpen={mediaOpen}
-        onClose={() => setMediaOpen(false)}
-        onSelect={(url) => setYachtForm((p) => ({ ...p, featuredImageUrl: url }))}
+        isOpen={Boolean(mediaTarget)}
+        onClose={() => setMediaTarget(null)}
+        onSelect={(url) => {
+          if (mediaTarget?.type === "category") {
+            setCategoryForm((p) => ({ ...p, featuredImageUrl: url }));
+          } else if (mediaTarget?.type === "yacht") {
+            setYachtForm((p) => ({ ...p, featuredImageUrl: url }));
+          } else if (mediaTarget?.type === "gallery") {
+            updateGallery(mediaTarget.index, "url", url);
+          }
+          setMediaTarget(null);
+        }}
         mediaType="IMAGE"
         canUpload={hasPermission(user, "media.upload")}
       />

@@ -516,6 +516,7 @@ export default function HomepageEditorClient({
                 data={comfortableFormData}
                 onChange={setComfortableFormData}
                 disabled={!canManageSections}
+                canUploadMedia={canUploadMedia}
               />
 
               <div className="pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center gap-3">

@@ -1,13 +1,21 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Plus, Trash2, Image as ImageIcon } from "lucide-react";
+import MediaPickerModal from "./MediaPickerModal";
 
 const INPUT_CLASS =
   "w-full bg-white border border-[#E5E5E5] px-3 py-2 text-sm text-[#202020] focus:border-[#202020] focus:outline-none";
 const LABEL_CLASS =
   "block text-[10px] tracking-[0.2em] uppercase text-[#777777] font-medium mb-1";
 
-export default function ComfortableBoatsEditor({ data = {}, onChange, disabled = false }) {
+export default function ComfortableBoatsEditor({
+  data = {},
+  onChange,
+  disabled = false,
+  canUploadMedia = true,
+}) {
+  const [pickerIndex, setPickerIndex] = useState(null);
   const boats = Array.isArray(data.boats) ? data.boats : [];
 
   const updateField = (key, value) => {
@@ -187,13 +195,25 @@ export default function ComfortableBoatsEditor({ data = {}, onChange, disabled =
                 </div>
                 <div>
                   <label className={LABEL_CLASS}>Image URL</label>
-                  <input
-                    type="text"
-                    disabled={disabled}
-                    value={boat.imageUrl || ""}
-                    onChange={(e) => updateBoat(index, "imageUrl", e.target.value)}
-                    className={INPUT_CLASS}
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      disabled={disabled}
+                      value={boat.imageUrl || ""}
+                      onChange={(e) => updateBoat(index, "imageUrl", e.target.value)}
+                      className={`${INPUT_CLASS} flex-1`}
+                    />
+                    {!disabled && (
+                      <button
+                        type="button"
+                        onClick={() => setPickerIndex(index)}
+                        className="inline-flex items-center gap-1.5 border border-[#202020] px-3 py-2 text-[11px] uppercase tracking-wider text-[#202020] hover:bg-[#202020] hover:text-white transition-colors flex-shrink-0"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5" />
+                        <span>Browse</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <label className={LABEL_CLASS}>Link (href)</label>
@@ -221,6 +241,19 @@ export default function ComfortableBoatsEditor({ data = {}, onChange, disabled =
           ))}
         </div>
       </div>
+
+      <MediaPickerModal
+        isOpen={pickerIndex !== null}
+        onClose={() => setPickerIndex(null)}
+        onSelect={(url) => {
+          if (pickerIndex !== null) {
+            updateBoat(pickerIndex, "imageUrl", url);
+          }
+          setPickerIndex(null);
+        }}
+        mediaType="IMAGE"
+        canUpload={canUploadMedia}
+      />
     </div>
   );
 }

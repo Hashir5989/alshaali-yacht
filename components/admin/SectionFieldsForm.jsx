@@ -83,7 +83,7 @@ function MediaField({
           className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white text-[11px] uppercase tracking-wider transition-colors flex-shrink-0"
         >
           <ImageIcon className="w-3.5 h-3.5" />
-          <span>Library</span>
+          <span>Browse</span>
         </button>
       </div>
       <MediaPickerModal

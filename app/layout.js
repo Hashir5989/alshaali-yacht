@@ -1,5 +1,6 @@
 import "./globals.css";
 import OceanAtmosphereCanvas from "@/components/OceanAtmosphereCanvas";
+import ShipCompassCursor from "@/components/ShipCompassCursor";
 import ScrollCompass from "@/components/ScrollCompass";
 import PageTransitionManager from "@/components/PageTransitionManager";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -40,6 +41,8 @@ export default async function RootLayout({ children }) {
 
         {/* Live Navigation Widget */}
         <ScrollCompass />
+
+        <ShipCompassCursor />
 
         {/* Cinematic Luxury Page Transition Manager */}
         <LanguageProvider>

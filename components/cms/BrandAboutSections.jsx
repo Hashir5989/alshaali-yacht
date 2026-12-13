@@ -239,7 +239,7 @@ function BrandAboutHero({ sectionId, data }) {
               delay: reduceMotion ? 0 : 0.32,
               ease: LUXURY_EASE,
             }}
-            className="mt-7 max-w-xl text-sm leading-7 text-[#E6E1D8]/85 sm:text-base sm:leading-8"
+            className="mt-7 max-w-xl text-sm leading-7 text-[#E6E1D8]/85 sm:text-base sm:leading-8 text-justify hyphens-auto [text-align-last:left]"
           >
             {data.body}
           </motion.p>
@@ -362,7 +362,7 @@ function BrandAboutIntro({ sectionId, data }) {
             {paragraphs.map((paragraph, index) => (
               <p
                 key={`${index}-${paragraph.slice(0, 20)}`}
-                className="max-w-2xl text-sm leading-7 text-[#4E5A60] sm:text-base sm:leading-8"
+                className="max-w-2xl text-sm leading-7 text-[#4E5A60] sm:text-base sm:leading-8 text-justify hyphens-auto [text-align-last:left]"
               >
                 {paragraph}
               </p>
@@ -481,7 +481,7 @@ function BrandAboutFounder({ sectionId, data }) {
             {paragraphs.map((paragraph, index) => (
               <p
                 key={`${index}-${paragraph.slice(0, 20)}`}
-                className="text-sm leading-7 text-[#E6E1D8]/80 sm:text-base sm:leading-8"
+                className="text-sm leading-7 text-[#E6E1D8]/80 sm:text-base sm:leading-8 text-justify hyphens-auto [text-align-last:left]"
               >
                 {paragraph}
               </p>
@@ -599,7 +599,7 @@ function BrandAboutShipyard({ sectionId, data }) {
                     {item.label}
                   </h3>
                   {item.description ? (
-                    <p className="mt-2.5 text-sm leading-6 text-[#525E64] sm:text-base sm:leading-7">
+                    <p className="mt-2.5 text-sm leading-6 text-[#525E64] sm:text-base sm:leading-7 text-justify hyphens-auto [text-align-last:left]">
                       {item.description}
                     </p>
                   ) : null}
@@ -650,7 +650,7 @@ function BrandAboutMap({ sectionId, data }) {
           </h2>
 
           {data.body ? (
-            <p className="mt-6 max-w-md text-sm leading-7 text-[#525E64] sm:text-base sm:leading-8">
+            <p className="mt-6 max-w-md text-sm leading-7 text-[#525E64] sm:text-base sm:leading-8 text-justify hyphens-auto [text-align-last:left]">
               {data.body}
             </p>
           ) : null}
@@ -747,7 +747,7 @@ function BrandAboutClosing({ sectionId, data }) {
           </h2>
 
           {data.body ? (
-            <p className="mt-6 max-w-lg text-sm leading-7 text-[#E6E1D8]/80 sm:text-base sm:leading-8">
+            <p className="mt-6 max-w-lg text-sm leading-7 text-[#E6E1D8]/80 sm:text-base sm:leading-8 text-justify hyphens-auto [text-align-last:left]">
               {data.body}
             </p>
           ) : null}

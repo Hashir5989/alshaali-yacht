@@ -159,7 +159,7 @@ export default function ComfortableBoatsSection({ content = null }) {
                         </h3>
                       </Link>
 
-                      <p className="text-xs text-[#777777] leading-relaxed font-light line-clamp-3">
+                      <p className="text-xs text-[#777777] leading-relaxed font-light line-clamp-3 text-justify hyphens-auto [text-align-last:left]">
                         {boat.description}
                       </p>
                     </div>

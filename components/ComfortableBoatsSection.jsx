@@ -154,12 +154,12 @@ export default function ComfortableBoatsSection({ content = null }) {
                       </div>
 
                       <Link href={boat.href || `/yachts/${boat.slug}`}>
-                        <h3 className="font-serif text-xl sm:text-[22px] text-[#202020] font-light group-hover:text-black transition-colors leading-snug mb-2.5">
+                        <h3 className="font-serif text-xl sm:text-[22px] text-[#202020] font-light group-hover:text-black transition-colors leading-snug mb-2.5 sm:min-h-[3.5rem]">
                           {boat.name}
                         </h3>
                       </Link>
 
-                      <p className="text-xs text-[#777777] leading-relaxed font-light line-clamp-3 text-justify hyphens-auto [text-align-last:left]">
+                      <p className="text-xs text-[#777777] leading-relaxed font-light line-clamp-3 sm:min-h-[3.75rem] text-justify hyphens-auto [text-align-last:left]">
                         {boat.description}
                       </p>
                     </div>

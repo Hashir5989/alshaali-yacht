@@ -62,10 +62,9 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
   const featureTitle = content?.featureTitle || t("shipyard_feature_title");
   const featureDescription =
     content?.featureDescription || t("shipyard_feature_desc");
-  const capabilities =
-    Array.isArray(content?.capabilities) && content.capabilities.length > 0
-      ? content.capabilities
-      : fallbackCapabilities;
+  const capabilities = Array.isArray(content?.capabilities)
+    ? content.capabilities
+    : fallbackCapabilities;
   const primaryCtaLabel = content?.primaryCta?.label || t("shipyard_cta_explore");
   const primaryCtaHref = content?.primaryCta?.href || "/refit";
   const secondaryCtaLabel =

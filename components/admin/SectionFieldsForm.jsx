@@ -1044,30 +1044,82 @@ export default function SectionFieldsForm({
           rows={3}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {capabilities.map((cap, idx) => (
-            <div key={idx} className="p-3.5 bg-[#F4F4F2] border border-[#E5E5E5] space-y-2">
-              <TextInput
-                label={`Capability ${idx + 1} Title`}
-                value={cap.title}
-                onChange={(v) => {
-                  const next = [...capabilities];
-                  next[idx] = { ...cap, title: v };
-                  update({ capabilities: next });
-                }}
-              />
-              <TextAreaInput
-                label="Description"
-                value={cap.desc}
-                rows={2}
-                onChange={(v) => {
-                  const next = [...capabilities];
-                  next[idx] = { ...cap, desc: v };
-                  update({ capabilities: next });
-                }}
-              />
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] tracking-[0.22em] uppercase text-[#777777] font-medium">
+              Capabilities ({capabilities.length})
+            </span>
+            <div className="flex items-center gap-2">
+              {capabilities.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => update({ capabilities: [] })}
+                  className="inline-flex items-center gap-1 border border-[#E5E5E5] px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#777777] hover:border-[#202020] hover:text-[#202020]"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>Remove All</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  update({
+                    capabilities: [
+                      ...capabilities,
+                      { icon: "Anchor", title: "", desc: "" },
+                    ],
+                  })
+                }
+                className="inline-flex items-center gap-1 border border-[#202020] px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#202020] hover:bg-[#202020] hover:text-white"
+              >
+                <Plus className="w-3 h-3" />
+                <span>Add Capability</span>
+              </button>
             </div>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {capabilities.map((cap, idx) => (
+              <div key={idx} className="p-3.5 bg-[#F4F4F2] border border-[#E5E5E5] space-y-2">
+                <div className="flex items-center justify-between pb-1 border-b border-[#E5E5E5]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#777777] font-mono">
+                    Capability {idx + 1}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      update({
+                        capabilities: capabilities.filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-[#777777] hover:text-black"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Remove</span>
+                  </button>
+                </div>
+                <TextInput
+                  label={`Capability ${idx + 1} Title`}
+                  value={cap.title}
+                  onChange={(v) => {
+                    const next = [...capabilities];
+                    next[idx] = { ...cap, title: v };
+                    update({ capabilities: next });
+                  }}
+                />
+                <TextAreaInput
+                  label="Description"
+                  value={cap.desc}
+                  rows={2}
+                  onChange={(v) => {
+                    const next = [...capabilities];
+                    next[idx] = { ...cap, desc: v };
+                    update({ capabilities: next });
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

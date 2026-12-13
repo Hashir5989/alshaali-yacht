@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createContext, useContext } from "react";
 
@@ -40,7 +40,7 @@ export const translations = {
 
     // Cinematic Hero
     hero_scroll_cue: "Scroll to Explore",
-    hero_eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1979",
+    hero_eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1965",
     hero_title_line1: "Crafting Luxury,",
     hero_title_line2: "Navigating Innovation.",
     hero_body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.",
@@ -65,9 +65,9 @@ export const translations = {
     warrior_tagline: "Tactical Center Consoles",
 
     // About Us Section
-    about_tagline: "About Al Shaali Marine · Est. 1979 · Ajman, UAE",
+    about_tagline: "About Al Shaali Marine · Est. 1965 · Ajman, UAE",
     about_title: "Crafting Arabian Maritime Mastery for Over Four Decades.",
-    about_p1: "Founded in 1979 in the historic maritime Emirate of Ajman, Al Shaali Marine stands as a pioneer of Arabian composite shipbuilding. What began as an ambitious pursuit of engineering vessels capable of mastering the demanding waters of the Arabian Gulf has expanded into a world-class 45,000 sqm shipyard group.",
+    about_p1: "Founded in 1965 in the historic maritime Emirate of Ajman, Al Shaali Marine stands as a pioneer of Arabian composite shipbuilding. What began as an ambitious pursuit of engineering vessels capable of mastering the demanding waters of the Arabian Gulf has expanded into a world-class 45,000 sqm shipyard group.",
     about_p2: "From custom tri-deck superyachts to offshore high-speed cruisers and tactical patrol vessels, every hull embodies rigorous composite laminating standards, Lloyd’s-compliant naval architecture, and Emirati hospitality. With over 1,200 vessels navigating global seas, our legacy is built on unyielding integrity.",
     about_pillar1_title: "In-House Design",
     about_pillar1_desc: "Naval architecture & CFD hull modeling",
@@ -104,7 +104,7 @@ export const translations = {
     abdullah_name: "ABDULLAH AL SHAALI",
     abdullah_role: "FOUNDER & CHAIRMAN",
     abdullah_tagline: "FOUNDER’S VISION · ENDURING HERITAGE",
-    abdullah_quote: "When we laid our first keel in 1979, our ambition was to show the world the true depth of Arabian maritime mastery. We do not simply engineer yachts; we sculpt living legends that honor the sea with uncompromising elegance, daring innovation, and enduring strength.",
+    abdullah_quote: "When we laid our first keel in 1965, our ambition was to show the world the true depth of Arabian maritime mastery. We do not simply engineer yachts; we sculpt living legends that honor the sea with uncompromising elegance, daring innovation, and enduring strength.",
     abdullah_bio: "Pioneered modern luxury yacht construction in the Arabian Gulf, establishing Al Shaali Marine as a distinguished international symbol of bespoke naval craftsmanship for more than four decades.",
     mohammed_name: "MOHAMMED ALSHAALI",
     mohammed_role: "CHAIRMAN",
@@ -141,8 +141,8 @@ export const translations = {
     footer_newsletter_btn: "Subscribe",
     footer_newsletter_success: "You are subscribed to The Logbook. We welcome you aboard.",
     footer_newsletter_privacy: "Strictly private. You can unsubscribe at any time.",
-    footer_brand_desc: "Pioneers of Arabian marine mastery since 1979. Over four decades of continuous shipbuilding excellence in Ajman, United Arab Emirates.",
-    footer_est: "ESTABLISHED 1979 · AJMAN, UAE",
+    footer_brand_desc: "Pioneers of Arabian marine mastery since 1965. Over four decades of continuous shipbuilding excellence in Ajman, United Arab Emirates.",
+    footer_est: "ESTABLISHED 1965 · AJMAN, UAE",
     footer_col_nav: "Navigation",
     footer_col_brands: "Brand Divisions",
     footer_col_contact: "Contact & Atelier",
@@ -222,7 +222,7 @@ export const translations = {
 
     // Cinematic Hero
     hero_scroll_cue: "مرر للاستكشاف",
-    hero_eyebrow: "مجموعة الشعالي مارين · صانعو اليخوت في الخليج العربي · تأسست عام 1979",
+    hero_eyebrow: "مجموعة الشعالي مارين · صانعو اليخوت في الخليج العربي · تأسست عام 1965",
     hero_title_line1: "رواد مياه الخليج.",
     hero_title_line2: "أسياد الأعماق البحرية.",
     hero_body: "بناء اليخت الفاخر هو ثمرة آلاف القرارات الهندسية الدقيقة التي يصوغها كبار بناة السفن عبر سنوات من الإتقان والخبرة المشتركة. هنا في عجمان، يجسد كل هيكل أربعة عقود من الريادة الإماراتية المستمرة في صناعة السفن واليخوت المركبة.",
@@ -247,9 +247,9 @@ export const translations = {
     warrior_tagline: "زوارق تكتيكية للرحلات والصيد",
 
     // About Us Section
-    about_tagline: "عن الشعالي مارين · تأسست عام 1979 · عجمان، الإمارات",
+    about_tagline: "عن الشعالي مارين · تأسست عام 1965 · عجمان، الإمارات",
     about_title: "صناعة الريادة البحرية العربية لأكثر من أربعة عقود.",
-    about_p1: "تأسست شركة الشعالي مارين في عام 1979 في إمارة عجمان ذات التاريخ البحري العريق، لتقف اليوم كأحد أبرز رواد صناعة السفن واليخوت المركبة في العالم العربي. وما بدأ كشغف هندسي لبناء يخوت وقوارب قادرة على ترويض مياه الخليج العربي الصعبة، تحول إلى صرح صناعي متكامل يمتد على مساحة 45,000 متر مربع.",
+    about_p1: "تأسست شركة الشعالي مارين في عام 1965 في إمارة عجمان ذات التاريخ البحري العريق، لتقف اليوم كأحد أبرز رواد صناعة السفن واليخوت المركبة في العالم العربي. وما بدأ كشغف هندسي لبناء يخوت وقوارب قادرة على ترويض مياه الخليج العربي الصعبة، تحول إلى صرح صناعي متكامل يمتد على مساحة 45,000 متر مربع.",
     about_p2: "من اليخوت الفارهة ذات الطوابق الثلاثة المخصصة إلى قوارب الطليعة البحرية عالية السرعة، يجسد كل هيكل أعلى معايير تصفيح الألياف المركبة، والهندسة المعمارية المطابقة لمعايير لويدز ريجستر، بروح الضيافة الإماراتية الأصيلة. ومع إبحار أكثر من 1,200 سفينة في بحار العالم، يبقى إرثنا راسخاً على قيم النزاهة والإتقان.",
     about_pillar1_title: "تصميم هندسي داخلي",
     about_pillar1_desc: "هندسة معمارية بحرية ونمذجة هيدروديناميكية متطورة",
@@ -286,7 +286,7 @@ export const translations = {
     abdullah_name: "عبد الله الشعالي",
     abdullah_role: "المؤسس ورئيس مجلس الإدارة",
     abdullah_tagline: "رؤية المؤسس · إرث أصيل خالد",
-    abdullah_quote: "عندما وضعنا أول هيكل لسفننا في عام 1979، كان طموحنا أن نُظهر للعالم عمق الريادة البحرية العربية الأصيلة. نحن لا نبني اليخوت فحسب، بل نصيغ أساطير حية تعانق عباب البحر بأناقة متناهية، وابتكار جريء، وقوة تدوم عبر الأجيال.",
+    abdullah_quote: "عندما وضعنا أول هيكل لسفننا في عام 1965، كان طموحنا أن نُظهر للعالم عمق الريادة البحرية العربية الأصيلة. نحن لا نبني اليخوت فحسب، بل نصيغ أساطير حية تعانق عباب البحر بأناقة متناهية، وابتكار جريء، وقوة تدوم عبر الأجيال.",
     abdullah_bio: "رائد صناعة اليخوت الفاخرة الحديثة في الخليج العربي، ومؤسس الشعالي مارين كرمز دولي متميز للحرفية البحرية الراقية لأكثر من أربعة عقود.",
     mohammed_name: "محمد الشعالي",
     mohammed_role: "رئيس مجلس الإدارة",
@@ -323,8 +323,8 @@ export const translations = {
     footer_newsletter_btn: "اشتراك",
     footer_newsletter_success: "تم اشتراكك في سجل الرحلات. أهلاً بك على متن سفننا.",
     footer_newsletter_privacy: "خصوصية وسرية تامة. يمكنك إلغاء الاشتراك في أي وقت.",
-    footer_brand_desc: "رواد الريادة البحرية العربية منذ عام 1979. أكثر من أربعة عقود من التميز المستمر في بناء السفن واليخوت في عجمان، الإمارات العربية المتحدة.",
-    footer_est: "تأسست عام 1979 · عجمان، الإمارات العربية المتحدة",
+    footer_brand_desc: "رواد الريادة البحرية العربية منذ عام 1965. أكثر من أربعة عقود من التميز المستمر في بناء السفن واليخوت في عجمان، الإمارات العربية المتحدة.",
+    footer_est: "تأسست عام 1965 · عجمان، الإمارات العربية المتحدة",
     footer_col_nav: "روابط الموقع",
     footer_col_brands: "أقسام العلامات التجارية",
     footer_col_contact: "التواصل والمحترف",

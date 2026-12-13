@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import SectionFieldsForm from "./SectionFieldsForm";
+import ComfortableBoatsEditor from "./ComfortableBoatsEditor";
 
 function hasPermission(user, key) {
   if (!user) return false;
@@ -26,6 +27,7 @@ export default function HomepageEditorClient({
   initialSections,
   mediaAssets: initialMediaAssets,
   initialRevisions,
+  initialComfortableBoats,
 }) {
   const [sections, setSections] = useState(initialSections);
   const [mediaAssets, setMediaAssets] = useState(initialMediaAssets || []);
@@ -33,6 +35,12 @@ export default function HomepageEditorClient({
   const [formData, setFormData] = useState(initialSections[0]?.draftData || {});
   const [isEnabled, setIsEnabled] = useState(
     initialSections[0]?.isEnabled ?? true
+  );
+  const [comfortableBoatsState, setComfortableBoatsState] = useState(
+    initialComfortableBoats || { draftValue: {}, publishedValue: {} }
+  );
+  const [comfortableFormData, setComfortableFormData] = useState(
+    initialComfortableBoats?.draftValue || {}
   );
   const [changeNote, setChangeNote] = useState("");
   const [revisions, setRevisions] = useState(initialRevisions || []);
@@ -43,7 +51,10 @@ export default function HomepageEditorClient({
   const canPublishSections = hasPermission(user, "sections.publish");
   const canUploadMedia = hasPermission(user, "media.upload");
 
-  const activeSection = sections.find((s) => s.id === selectedId) || sections[0];
+  const isComfortableSelected = selectedId === "comfortable_boats";
+  const activeSection = isComfortableSelected
+    ? null
+    : sections.find((s) => s.id === selectedId) || sections[0];
 
   const selectSection = (section) => {
     setSelectedId(section.id);
@@ -51,6 +62,69 @@ export default function HomepageEditorClient({
     setIsEnabled(section.isEnabled);
     setChangeNote("");
     setFeedback({ type: "", message: "" });
+  };
+
+  const selectComfortableBoats = () => {
+    setSelectedId("comfortable_boats");
+    setComfortableFormData(comfortableBoatsState.draftValue || {});
+    setChangeNote("");
+    setFeedback({ type: "", message: "" });
+  };
+
+  const handleSaveComfortableDraft = async () => {
+    if (!canManageSections || busy) return;
+    setBusy(true);
+    setFeedback({ type: "", message: "" });
+    try {
+      const res = await fetch("/api/admin/homepage/comfortable-boats", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draftValue: comfortableFormData }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ type: "error", message: data.error || "Failed to save draft." });
+      } else {
+        setComfortableBoatsState({
+          draftValue: data.setting.draftValue,
+          publishedValue: data.setting.publishedValue,
+        });
+        setComfortableFormData(data.setting.draftValue);
+        setFeedback({ type: "success", message: "The Most Comfortable Boats draft saved." });
+      }
+    } catch {
+      setFeedback({ type: "error", message: "Network error saving draft." });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handlePublishComfortable = async () => {
+    if (!canPublishSections || busy) return;
+    setBusy(true);
+    setFeedback({ type: "", message: "" });
+    try {
+      const res = await fetch("/api/admin/homepage/comfortable-boats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draftValue: comfortableFormData }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ type: "error", message: data.error || "Publish failed." });
+      } else {
+        setComfortableBoatsState({
+          draftValue: data.setting.draftValue,
+          publishedValue: data.setting.publishedValue,
+        });
+        setComfortableFormData(data.setting.draftValue);
+        setFeedback({ type: "success", message: "The Most Comfortable Boats published live." });
+      }
+    } catch {
+      setFeedback({ type: "error", message: "Network error publishing." });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const refreshRevisions = async () => {
@@ -355,10 +429,123 @@ export default function HomepageEditorClient({
                 </div>
               );
             })}
+            <div
+              className={`p-4 flex items-center justify-between gap-2 transition-colors ${
+                isComfortableSelected ? "bg-[#F4F4F2]" : "hover:bg-[#F4F4F2]/60"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={selectComfortableBoats}
+                className="flex-1 text-left min-w-0"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-[#777777]">
+                    0{sections.length + 1}
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#202020] truncate">
+                    comfortable_boats
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 border bg-[#202020] text-white border-[#202020]">
+                    {comfortableFormData?.isEnabled === false ? "DISABLED" : "PUBLISHED"}
+                  </span>
+                  {JSON.stringify(comfortableBoatsState.draftValue) !==
+                    JSON.stringify(comfortableBoatsState.publishedValue) && (
+                    <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 border border-[#202020] text-[#202020] bg-white">
+                      Draft Diff
+                    </span>
+                  )}
+                </div>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Active Section Editor (8 cols) */}
+        {isComfortableSelected && (
+          <div className="lg:col-span-8 space-y-6">
+            <div className="bg-white border border-[#E5E5E5] p-6 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#777777]">
+                    SIGNATURE FLEET SELECTION
+                  </span>
+                  <h2 className="text-xl font-light text-[#202020] uppercase tracking-wide">
+                    The Most Comfortable Boats
+                  </h2>
+                </div>
+
+                <label className="inline-flex items-center gap-2 text-xs uppercase tracking-wider cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={comfortableFormData?.isEnabled !== false}
+                    disabled={!canManageSections}
+                    onChange={(e) =>
+                      setComfortableFormData({
+                        ...comfortableFormData,
+                        isEnabled: e.target.checked,
+                      })
+                    }
+                    className="w-4 h-4 accent-[#202020]"
+                  />
+                  <span>Section Enabled</span>
+                </label>
+              </div>
+
+              {feedback.message && (
+                <div
+                  role="status"
+                  className={`p-3.5 text-xs flex items-center gap-2 border ${
+                    feedback.type === "error"
+                      ? "bg-[#202020] text-white border-[#202020]"
+                      : "bg-[#F4F4F2] text-[#202020] border-[#202020]"
+                  }`}
+                >
+                  {feedback.type === "error" ? (
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  ) : (
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                  )}
+                  <span>{feedback.message}</span>
+                </div>
+              )}
+
+              <ComfortableBoatsEditor
+                data={comfortableFormData}
+                onChange={setComfortableFormData}
+                disabled={!canManageSections}
+              />
+
+              <div className="pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center gap-3">
+                {canManageSections && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handleSaveComfortableDraft}
+                    className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#F4F4F2] px-5 py-3 text-xs uppercase tracking-[0.2em] font-medium disabled:opacity-50"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save Draft</span>
+                  </button>
+                )}
+
+                {canPublishSections && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={handlePublishComfortable}
+                    className="inline-flex items-center gap-2 bg-[#202020] text-white hover:bg-black px-5 py-3 text-xs uppercase tracking-[0.2em] font-medium disabled:opacity-50"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Publish</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
         {activeSection && (
           <div className="lg:col-span-8 space-y-6">
             <div className="bg-white border border-[#E5E5E5] p-6 space-y-6">

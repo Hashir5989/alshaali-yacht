@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import {
   buildDraftSectionPatch,
   buildPublishedSectionPatch,
@@ -76,7 +76,7 @@ describe("generic page section helpers", () => {
     const publishedData = {
       layout: "TIMELINE",
       title: "Verified heritage",
-      items: [{ year: "1979", label: "Established" }],
+      items: [{ year: "1965", label: "Established" }],
     };
     const result = buildDraftSectionPatch(
       {
@@ -89,7 +89,7 @@ describe("generic page section helpers", () => {
         draftData: {
           layout: "TIMELINE",
           title: "Updated heritage draft",
-          items: [{ year: "1979", label: "Established" }],
+          items: [{ year: "1965", label: "Established" }],
         },
       }
     );

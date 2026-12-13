@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import CountingNumber from "./CountingNumber";
@@ -18,7 +18,7 @@ export default function StatementSection() {
             transition={{ duration: 0.6 }}
             className="font-sans text-[11px] tracking-[0.38em] uppercase text-[#202020] mb-6 font-bold"
           >
-            Arabian Shipbuilding Heritage &nbsp;·&nbsp; Established 1979 &nbsp;·&nbsp; Ajman, UAE
+            Arabian Shipbuilding Heritage &nbsp;·&nbsp; Established 1965 &nbsp;·&nbsp; Ajman, UAE
           </motion.p>
 
           <motion.h2
@@ -28,7 +28,7 @@ export default function StatementSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-[#F4F4F2] font-light leading-[1.22] mb-14 tracking-[-0.01em]"
           >
-            Al Shaali Marine was founded in 1979 in Ajman by visionary Emirati shipwrights. Over four decades of composite mastery, delivering over 1,200 luxury yachts and commercial vessels that sail the seas from Dubai to Monaco. We stand behind every build ourselves.
+            Al Shaali Marine was founded in 1965 in Ajman by visionary Emirati shipwrights. Over four decades of composite mastery, delivering over 1,200 luxury yachts and commercial vessels that sail the seas from Dubai to Monaco. We stand behind every build ourselves.
           </motion.h2>
 
           {/* 4 Stats Grid with Animated Counter Numbers - Light Golden Accent */}

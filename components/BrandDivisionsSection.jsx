@@ -109,7 +109,11 @@ export default function BrandDivisionsSection({ content = null }) {
                         fill
                         sizes="(max-width: 640px) 200px, 240px"
                         className={`object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)] ${
-                          brand.id === "glory" ? "scale-[1.35]" : ""
+                          brand.id === "glory" ||
+                          String(brand.name || "").toLowerCase().includes("glory") ||
+                          String(brand.logoUrl || "").toLowerCase().includes("glory")
+                            ? "scale-[1.65]"
+                            : ""
                         }`}
                       />
                     </div>

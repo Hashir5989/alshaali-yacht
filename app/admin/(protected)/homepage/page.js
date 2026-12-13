@@ -6,6 +6,7 @@ import {
   PERMISSIONS,
 } from "@/lib/auth/rbac";
 import HomepageEditorClient from "@/components/admin/HomepageEditorClient";
+import { DEFAULT_COMFORTABLE_BOATS } from "@/lib/cms/homepage";
 
 export default async function AdminHomepagePage() {
   const user = await getCurrentAdminUser();
@@ -25,7 +26,7 @@ export default async function AdminHomepagePage() {
     },
   });
 
-  const [mediaAssets, revisions] = await Promise.all([
+  const [mediaAssets, revisions, comfortableBoatsSetting] = await Promise.all([
     prisma.media.findMany({
       orderBy: { createdAt: "desc" },
       select: {
@@ -45,7 +46,24 @@ export default async function AdminHomepagePage() {
         createdBy: { select: { id: true, name: true, email: true } },
       },
     }),
+    prisma.websiteSetting.findUnique({
+      where: { key: "comfortable_boats" },
+      select: {
+        id: true,
+        draftValue: true,
+        publishedValue: true,
+      },
+    }),
   ]);
+
+  const initialComfortableBoats = {
+    draftValue:
+      comfortableBoatsSetting?.draftValue ||
+      comfortableBoatsSetting?.publishedValue ||
+      DEFAULT_COMFORTABLE_BOATS,
+    publishedValue:
+      comfortableBoatsSetting?.publishedValue || DEFAULT_COMFORTABLE_BOATS,
+  };
 
   return (
     <HomepageEditorClient
@@ -53,6 +71,7 @@ export default async function AdminHomepagePage() {
       initialSections={homepage?.sections || []}
       mediaAssets={mediaAssets}
       initialRevisions={revisions}
+      initialComfortableBoats={initialComfortableBoats}
     />
   );
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -79,7 +79,7 @@ export default function HeroSection({ onOpenEnquiry }) {
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-[#202020] animate-pulse" />
             <p className="font-sans text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#202020] font-medium">
-              Al Shaali Marine &nbsp;·&nbsp; Emirati Shipyard &nbsp;·&nbsp; Est. 1979
+              Al Shaali Marine &nbsp;·&nbsp; Emirati Shipyard &nbsp;·&nbsp; Est. 1965
             </p>
           </div>
 

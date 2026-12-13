@@ -1,4 +1,4 @@
-const fs = require("fs");
+﻿const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
 const { PrismaClient } = require("@prisma/client");
@@ -248,7 +248,7 @@ const HOMEPAGE_SECTIONS = [
     data: {
       videoUrl: "/media/hero-yacht.mp4",
       posterUrl: "/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg",
-      eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1979",
+      eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1965",
       titleLine1: "Crafting Luxury,",
       titleLine2: "Navigating Innovation.",
       body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.",
@@ -261,7 +261,7 @@ const HOMEPAGE_SECTIONS = [
         action: "ENQUIRY_MODAL",
         preselectedYacht: "Flagship Consultation",
       },
-      locationStamp: "EST. 1979 · AJMAN, UAE",
+      locationStamp: "EST. 1965 · AJMAN, UAE",
       scrollCueLabel: "Scroll to Explore",
     },
   },
@@ -312,10 +312,10 @@ const HOMEPAGE_SECTIONS = [
     sectionType: "ABOUT_US",
     sortOrder: 3,
     data: {
-      tagline: "About Al Shaali Marine · Est. 1979 · Ajman, UAE",
+      tagline: "About Al Shaali Marine · Est. 1965 · Ajman, UAE",
       title: "Crafting Arabian Maritime Mastery for Over Four Decades.",
       paragraphs: [
-        "Founded in 1979 in the historic maritime Emirate of Ajman, Al Shaali Marine stands as a pioneer of Arabian composite shipbuilding. What began as an ambitious pursuit of engineering vessels capable of mastering the demanding waters of the Arabian Gulf has expanded into a world-class 45,000 sqm shipyard group.",
+        "Founded in 1965 in the historic maritime Emirate of Ajman, Al Shaali Marine stands as a pioneer of Arabian composite shipbuilding. What began as an ambitious pursuit of engineering vessels capable of mastering the demanding waters of the Arabian Gulf has expanded into a world-class 45,000 sqm shipyard group.",
         "From custom tri-deck superyachts to offshore high-speed cruisers and tactical patrol vessels, every hull embodies rigorous composite laminating standards, Lloyd’s-compliant naval architecture, and Emirati hospitality. With over 1,200 vessels navigating global seas, our legacy is built on unyielding integrity.",
       ],
       pillars: [
@@ -343,7 +343,7 @@ const HOMEPAGE_SECTIONS = [
       featureImageUrl: "/media/yachts/about-crafting-mastery.jpg",
       featureImageAlt: "Al Shaali Marine - Crafting Arabian Maritime Mastery for Over Four Decades",
       milestoneBadge: {
-        value: "1979",
+        value: "1965",
         label: "Pioneering Est. Date",
       },
       inscriptionBox: {
@@ -419,14 +419,14 @@ const HOMEPAGE_SECTIONS = [
       title: "Words of the Founders & Chairmen.",
       headerBadge: {
         label: "Founder & Chairman",
-        year: "· 1979",
+        year: "· 1965",
       },
       leader: {
         name: "ABDULLAH AL SHAALI",
         role: "FOUNDER & CHAIRMAN",
         tagline: "FOUNDER’S VISION · ENDURING HERITAGE",
         quote:
-          "When we laid our first keel in 1979, our ambition was to show the world the true depth of Arabian maritime mastery. We do not simply engineer yachts; we sculpt living legends that honor the sea with uncompromising elegance, daring innovation, and enduring strength.",
+          "When we laid our first keel in 1965, our ambition was to show the world the true depth of Arabian maritime mastery. We do not simply engineer yachts; we sculpt living legends that honor the sea with uncompromising elegance, daring innovation, and enduring strength.",
         bio: "Pioneered modern luxury yacht construction in the Arabian Gulf, establishing Al Shaali Marine as a distinguished international symbol of bespoke naval craftsmanship for more than four decades.",
         imageUrl: "/assets/abdullah-al-shaali.webp",
         imageAlt: "ABDULLAH AL SHAALI - FOUNDER & CHAIRMAN",
@@ -603,8 +603,8 @@ const FOOTER_SETTINGS = {
     logoUrl: "/assets/al-shaali-logo.png",
     logoAlt: "Al Shaali Marine",
     description:
-      "Pioneers of Arabian marine mastery since 1979. Over four decades of continuous shipbuilding excellence in Ajman, United Arab Emirates.",
-    establishedText: "ESTABLISHED 1979 · AJMAN, UAE",
+      "Pioneers of Arabian marine mastery since 1965. Over four decades of continuous shipbuilding excellence in Ajman, United Arab Emirates.",
+    establishedText: "ESTABLISHED 1965 · AJMAN, UAE",
   },
   columns: {
     navigationTitle: "Navigation",
@@ -765,14 +765,14 @@ async function main() {
   await prisma.seoMetadata.upsert({
     where: { pageId: homepage.id },
     update: {
-      metaTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
+      metaTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1965",
       metaDescription:
-        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
+        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1965.",
       metaKeywords:
         "Al Shaali Marine, AS Marine, superyachts UAE, Dubai yacht builder, Ajman shipyard, AS 130, AS 100, luxury yachts, yacht refit UAE",
-      ogTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
+      ogTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1965",
       ogDescription:
-        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
+        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1965.",
       robotsIndex: true,
       robotsFollow: true,
       includeInSitemap: true,
@@ -780,14 +780,14 @@ async function main() {
     },
     create: {
       pageId: homepage.id,
-      metaTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
+      metaTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1965",
       metaDescription:
-        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
+        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1965.",
       metaKeywords:
         "Al Shaali Marine, AS Marine, superyachts UAE, Dubai yacht builder, Ajman shipyard, AS 130, AS 100, luxury yachts, yacht refit UAE",
-      ogTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
+      ogTitle: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1965",
       ogDescription:
-        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
+        "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1965.",
       robotsIndex: true,
       robotsFollow: true,
       includeInSitemap: true,

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -56,7 +56,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry, content = null 
   const secondaryPreselected =
     content?.secondaryCta?.preselectedYacht ||
     (isAr ? "استشارة اليخوت الرائدة" : "Flagship Consultation");
-  const locationStamp = content?.locationStamp || "EST. 1979 · AJMAN, UAE";
+  const locationStamp = content?.locationStamp || "EST. 1965 · AJMAN, UAE";
   const scrollCueLabel = content?.scrollCueLabel || t("hero_scroll_cue");
 
   return (
@@ -123,7 +123,7 @@ export default function CinematicHeroExperience({ onOpenEnquiry, content = null 
               <br />
               <motion.span
                 style={{ opacity: title2Opacity, y: title2Y }}
-                className="inline-block font-normal lg:whitespace-nowrap"
+                className="inline-block lg:whitespace-nowrap"
               >
                 {titleLine2}
               </motion.span>

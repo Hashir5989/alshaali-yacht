@@ -1,8 +1,8 @@
-export const leadershipTeam = [
+﻿export const leadershipTeam = [
   {
     name: "Dr. Tariq Al Shaali",
     role: "Founder & Chairman",
-    bio: "Pioneered modern composite boatbuilding in the United Arab Emirates in 1979, establishing Al Shaali Marine as the preeminent luxury shipyard of the Arabian Gulf.",
+    bio: "Pioneered modern composite boatbuilding in the United Arab Emirates in 1965, establishing Al Shaali Marine as the preeminent luxury shipyard of the Arabian Gulf.",
     image: "/media/yachts/an-owner-at-ease-on-the-aft-deck-mediterranean-coast-behind.png",
   },
   {

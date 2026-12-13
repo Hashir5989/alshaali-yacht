@@ -1,4 +1,4 @@
-import "./globals.css";
+﻿import "./globals.css";
 import OceanAtmosphereCanvas from "@/components/OceanAtmosphereCanvas";
 import ShipCompassCursor from "@/components/ShipCompassCursor";
 import ScrollCompass from "@/components/ScrollCompass";
@@ -16,9 +16,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1979",
+  title: "Al Shaali Marine | Luxury Superyachts & Shipyard UAE · Est. 1965",
   description:
-    "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1979.",
+    "Official Al Shaali Marine shipyard group portal. Pioneers of Arabian luxury superyachts, AS 130 tri-deck builds, offshore cruisers, and Ajman drydock refits since 1965.",
   keywords:
     "Al Shaali Marine, AS Marine, superyachts UAE, Dubai yacht builder, Ajman shipyard, AS 130, AS 100, luxury yachts, yacht refit UAE",
   icons: {

@@ -71,7 +71,7 @@ function PreviewHero({ data, onOpenEnquiry }) {
           <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl lg:text-[78px] xl:text-[84px] font-light leading-[1.06] tracking-tight text-white mb-6">
             <span className="inline-block lg:whitespace-nowrap">{data.titleLine1}</span>
             <br />
-            <span className="inline-block font-normal lg:whitespace-nowrap">
+            <span className="inline-block lg:whitespace-nowrap">
               {data.titleLine2}
             </span>
           </h1>
@@ -154,7 +154,11 @@ function PreviewBrandDivisions({ data }) {
                         fill
                         sizes="(max-width: 640px) 200px, 240px"
                         className={`object-contain ${
-                          brand.id === "glory" ? "scale-[1.35]" : ""
+                          brand.id === "glory" ||
+                          String(brand.name || "").toLowerCase().includes("glory") ||
+                          String(brand.logoUrl || "").toLowerCase().includes("glory")
+                            ? "scale-[1.65]"
+                            : ""
                         }`}
                       />
                     </div>

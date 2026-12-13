@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { SECTION_SCHEMAS } from "@/lib/validators/sections";
 import {
   getCompatibleSectionTypes,
@@ -73,7 +73,7 @@ describe("section registry completeness", () => {
     const timeline = validateRegisteredSectionData("ABOUT_EDITORIAL", {
       layout: "TIMELINE",
       title: "Heritage timeline",
-      items: [{ year: "1979", label: "Al Shaali Marine established" }],
+      items: [{ year: "1965", label: "Al Shaali Marine established" }],
     });
     const credentials = validateRegisteredSectionData("ABOUT_EDITORIAL", {
       layout: "CREDENTIALS",
@@ -93,7 +93,7 @@ describe("section registry completeness", () => {
       layout: "INTRO",
       title: "An Emirati shipyard with roots in Ajman",
       items: [
-        { label: "1979", description: "ESTABLISHED" },
+        { label: "1965", description: "ESTABLISHED" },
         { label: "Ajman, UAE", description: "HOME OF AL SHAALI MARINE" },
       ],
     });

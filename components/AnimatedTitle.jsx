@@ -60,12 +60,12 @@ export default function AnimatedTitle({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className={`font-sans text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.12] flex flex-wrap gap-x-[0.25em] gap-y-1 ${
+        className={`font-sans text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.18] flex flex-wrap gap-x-[0.25em] gap-y-1 ${
           dark ? "text-white" : "text-[#202020]"
         }`}
       >
         {words.map((word, index) => (
-          <span key={index} className="overflow-hidden inline-block py-0.5">
+          <span key={index} className="overflow-hidden inline-block pt-0.5 pb-2 -mb-2">
             <motion.span variants={wordAnimation} className="inline-block">
               {word}
             </motion.span>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -64,7 +64,7 @@ export default function CurtainPreloader() {
               transition={{ delay: 0.25, duration: 0.7 }}
               className="font-sans text-[10px] tracking-[0.35em] uppercase text-[#777777] mb-2 font-medium"
             >
-              Shipyard Group · Ajman, UAE · Est. 1979
+              Shipyard Group · Ajman, UAE · Est. 1965
             </motion.p>
 
             <motion.h2

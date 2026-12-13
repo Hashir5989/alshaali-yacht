@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -57,7 +57,7 @@ export default function AboutUsHomeSection({ content = null }) {
       ? "الشعالي مارين - صناعة الريادة البحرية لأربعة عقود"
       : "Al Shaali Marine - Crafting Arabian Maritime Mastery for Over Four Decades");
   const milestoneValue =
-    content?.milestoneBadge?.value || (isAr ? "١٩٧٩" : "1979");
+    content?.milestoneBadge?.value || (isAr ? "١٩٦٥" : "1965");
   const milestoneLabel =
     content?.milestoneBadge?.label ||
     (isAr ? "عام التأسيس والريادة" : "Pioneering Est. Date");

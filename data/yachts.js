@@ -1,9 +1,9 @@
-export const companyInfo = {
+﻿export const companyInfo = {
   name: "Al Shaali Marine",
   arabicName: "الشعالي مارين",
   slogan: "Pioneers of Arabian Marine Mastery",
-  subSlogan: "Crafting Superyachts Since 1979 · Ajman, United Arab Emirates",
-  foundingYear: "1979",
+  subSlogan: "Crafting Superyachts Since 1965 · Ajman, United Arab Emirates",
+  foundingYear: "1965",
   headquarters: "Al Rashidiya, Ajman Shipyard District, UAE",
   showrooms: ["Dubai Harbour Marina, Dubai", "Yas Marina, Abu Dhabi", "Monaco Port Hercules Representative"],
   phone: "+971 6 742 2222",
@@ -659,7 +659,7 @@ export const yachts = [
 
 export const shipyardMilestones = [
   {
-    year: "1979",
+    year: "1965",
     title: "Foundation of Al Shaali Marine",
     description: "Established in Ajman, UAE by Dr. Tariq Al Shaali, pioneering modern fiberglass boat manufacturing in the Arabian Gulf."
   },

@@ -1,4 +1,4 @@
-const fs = require("fs");
+﻿const fs = require("fs");
 const path = require("path");
 const { PrismaClient } = require("@prisma/client");
 
@@ -39,7 +39,7 @@ const sections = [
     sortOrder: 0,
     data: {
       layout: "HERO",
-      eyebrow: "UAE BOATBUILDERS SINCE 1979",
+      eyebrow: "UAE BOATBUILDERS SINCE 1965",
       title: "A story shaped by the sea.",
       body: "Rooted in Arabian boatbuilding heritage and shaped through modern design and technology, Al Shaali Marine builds luxury flybridge yachts from the UAE.",
       sourceUrl,
@@ -60,10 +60,10 @@ const sections = [
       layout: "INTRO",
       eyebrow: "01 / WHO WE ARE",
       title: "An Emirati shipyard with roots in Ajman",
-      body: "Established in 1979, Al Shaali Marine is rooted in the boatbuilding heritage of Arabian seafarers. The company describes that heritage as the foundation and mission of its boatbuilding process, translated into modern design and technology.\n\nFrom its factory complex in the United Arab Emirates, Al Shaali Marine manufactures luxury flybridge yachts for domestic and worldwide markets.",
+      body: "Established in 1965, Al Shaali Marine is rooted in the boatbuilding heritage of Arabian seafarers. The company describes that heritage as the foundation and mission of its boatbuilding process, translated into modern design and technology.\n\nFrom its factory complex in the United Arab Emirates, Al Shaali Marine manufactures luxury flybridge yachts for domestic and worldwide markets.",
       sourceUrl,
       items: [
-        { label: "1979", description: "ESTABLISHED" },
+        { label: "1965", description: "ESTABLISHED" },
         { label: "Ajman, UAE", description: "HOME OF AL SHAALI MARINE" },
         { label: "Worldwide", description: "MARKETS SERVED" },
       ],
@@ -79,7 +79,7 @@ const sections = [
       layout: "FOUNDER",
       eyebrow: "02 / OUR HERITAGE",
       title: "From Arabian craft to modern yachts",
-      body: "The official Al Shaali Marine website identifies Abdullah Al Shaali as its Founder and Chairman. It states that the company was established in 1979 and is rooted in the maritime heritage of Arabian seafarers.\n\nThat heritage is translated into modern design and technology and remains the foundation and mission of the company's boatbuilding process.",
+      body: "The official Al Shaali Marine website identifies Abdullah Al Shaali as its Founder and Chairman. It states that the company was established in 1965 and is rooted in the maritime heritage of Arabian seafarers.\n\nThat heritage is translated into modern design and technology and remains the foundation and mission of the company's boatbuilding process.",
       founderName: "Abdullah Al Shaali",
       founderRole: "Founder & Chairman",
       sourceUrl,
@@ -366,7 +366,7 @@ async function main() {
         pageId: page.id,
         metaTitle: "About Al Shaali Marine",
         metaDescription:
-          "Learn about Al Shaali Marine, established in 1979 and rooted in Arabian boatbuilding heritage.",
+          "Learn about Al Shaali Marine, established in 1965 and rooted in Arabian boatbuilding heritage.",
         canonicalUrl: "/about",
       },
     });

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -15,7 +15,7 @@ export default function ChairmanSection({ content = null }) {
   const headerBadgeLabel =
     content?.headerBadge?.label ||
     (isAr ? "المؤسس ورئيس مجلس الإدارة" : "Founder & Chairman");
-  const headerBadgeYear = content?.headerBadge?.year || "· 1979";
+  const headerBadgeYear = content?.headerBadge?.year || "· 1965";
 
   const leader = {
     name: content?.leader?.name || t("abdullah_name"),

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -10,7 +10,7 @@ export default function HeritageSection() {
   const [selectedMilestone, setSelectedMilestone] = useState(shipyardMilestones[0]);
 
   const milestoneImages = {
-    "1979": "/media/yachts/an-owner-at-ease-on-the-aft-deck-mediterranean-coast-behind.png",
+    "1965": "/media/yachts/an-owner-at-ease-on-the-aft-deck-mediterranean-coast-behind.png",
     "1992": "/media/yachts/stardom-101-m-superyacht-design.jpg",
     "2008": "/media/yachts/neon-78-m-superyacht-design.jpg",
     "2018": "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
@@ -26,7 +26,7 @@ export default function HeritageSection() {
             <div className="flex items-center gap-2 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
               <p className="font-sans text-[11px] tracking-[0.32em] uppercase text-[#202020] font-bold">
-                Shipyard Heritage &nbsp;·&nbsp; 1979 to 2026
+                Shipyard Heritage &nbsp;·&nbsp; 1965 to 2026
               </p>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#F4F4F2] font-light">
@@ -35,7 +35,7 @@ export default function HeritageSection() {
           </div>
 
           <p className="font-sans text-xs sm:text-sm text-[#F4F4F2]/85 max-w-sm leading-relaxed font-normal">
-            From handcrafted wooden dhow inspirations in 1979 to transatlantic composite superyachts today, explore the defining moments of our journey.
+            From handcrafted wooden dhow inspirations in 1965 to transatlantic composite superyachts today, explore the defining moments of our journey.
           </p>
         </div>
 

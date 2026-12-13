@@ -1,4 +1,4 @@
-import HomePageClient from "@/components/HomePageClient";
+﻿import HomePageClient from "@/components/HomePageClient";
 import { getPublishedHomepageData } from "@/lib/cms/homepage";
 import {
   getPublishedHomepageSeo,
@@ -48,7 +48,7 @@ export default async function HomePage() {
         name: "Al Shaali Marine",
         url: siteUrl,
         logo: toAbsoluteUrl("/assets/al-shaali-logo.png"),
-        foundingDate: "1979",
+        foundingDate: "1965",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Ajman",

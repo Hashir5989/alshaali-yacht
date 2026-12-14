@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -75,20 +75,26 @@ export default function AboutUsHomeSection({ content = null }) {
   return (
     <section
       id="about-us"
-      className="relative py-24 sm:py-32 bg-white border-b border-[#E5E5E5] text-[#202020] overflow-hidden"
+      className="relative py-24 sm:py-32 bg-white border-b border-[#BFA06A]/25 text-[#1A1A1A] overflow-hidden"
     >
       {/* Topographical / Nautical Contour Map Background Image */}
-      <div
-        className="absolute inset-0 pointer-events-none bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('${backgroundImageUrl}')` }}
-      />
+      <div className="absolute inset-0 pointer-events-none isolate">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('${backgroundImageUrl}')`,
+            filter: "grayscale(1) contrast(1.85)",
+          }}
+        />
+        <div className="absolute inset-0 bg-[#C5A059] mix-blend-screen" />
+      </div>
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Column: Editorial Storytelling */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            
+
             <div className="mb-6">
               <AnimatedTitle
                 key={isAr ? "ar" : "en"}
@@ -107,8 +113,8 @@ export default function AboutUsHomeSection({ content = null }) {
                 transition={{ duration: 0.6, delay: 0.1 * (idx + 1) }}
                 className={
                   idx === 0
-                    ? "text-sm sm:text-base text-[#202020] leading-relaxed font-light mb-5 text-justify"
-                    : "text-xs sm:text-sm text-[#777777] leading-relaxed font-normal mb-8 text-justify"
+                    ? "font-luxurySans text-sm sm:text-base text-[#1A1A1A] leading-relaxed font-normal mb-5 text-justify"
+                    : "font-luxurySans text-xs sm:text-sm text-[#666666] leading-relaxed font-normal mb-8 text-justify"
                 }
               >
                 {paragraph}
@@ -126,23 +132,23 @@ export default function AboutUsHomeSection({ content = null }) {
               {pillars.map((pillar) => {
                 const PillarIcon = ABOUT_ICONS[pillar.icon] || Compass;
                 return (
-                <InteractiveCard3D key={pillar.title} className="h-full rounded-none">
-                  <div
-                    className="flex items-start gap-3 p-4 h-full bg-[#F4F4F2] border border-[#E5E5E5] transition-all hover:border-[#202020] hover:shadow-md"
-                  >
-                    <div className="w-7 h-7 bg-white border border-[#E5E5E5] flex items-center justify-center flex-shrink-0 mt-0.5 text-[#202020]">
-                      <PillarIcon className="w-3.5 h-3.5" />
+                  <InteractiveCard3D key={pillar.title} className="h-full rounded-xl">
+                    <div
+                      className="flex items-start gap-3 p-4 h-full bg-[#F6F1E7] rounded-xl border border-[#E5E5E5] transition-all duration-300 ease-out hover:border-[#BFA06A] hover:shadow-[0_12px_28px_rgba(31,42,54,0.06)] hover:-translate-y-1"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-white border border-[#BFA06A]/30 flex items-center justify-center flex-shrink-0 mt-0.5 text-[#BFA06A]">
+                        <PillarIcon className="w-3.5 h-3.5 stroke-[1.5]" />
+                      </div>
+                      <div>
+                        <h4 className="font-luxurySans text-[11px] uppercase tracking-wider text-[#1A1A1A] font-semibold">
+                          {pillar.title}
+                        </h4>
+                        <p className="text-[11px] text-[#666666] mt-1 leading-snug">
+                          {pillar.desc}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-sans text-[11px] uppercase tracking-wider text-[#202020] font-semibold">
-                        {pillar.title}
-                      </h4>
-                      <p className="text-[11px] text-[#777777] mt-1 leading-snug">
-                        {pillar.desc}
-                      </p>
-                    </div>
-                  </div>
-                </InteractiveCard3D>
+                  </InteractiveCard3D>
                 );
               })}
             </motion.div>
@@ -156,7 +162,7 @@ export default function AboutUsHomeSection({ content = null }) {
             >
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-3 bg-[#202020] text-white hover:bg-black px-8 py-4 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm"
+                className="inline-flex items-center gap-3 bg-[#BFA06A] text-white hover:bg-[#A48650] hover:-translate-y-0.5 px-8 py-4 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 ease-out shadow-sm hover:shadow-md rounded-md"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${isAr ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`} />

@@ -47,8 +47,8 @@ export default function AnimatedTitle({
           transition={{ duration: 0.5 }}
           className="flex items-center gap-2.5 mb-3.5"
         >
-          <span className={`w-1 h-1 rounded-full ${dark ? "bg-white/70" : "bg-[#202020]"}`} />
-          <span className={`font-sans text-[10.5px] tracking-[0.3em] uppercase font-medium ${dark ? "text-white/80" : "text-[#777777]"}`}>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#BFA06A]" />
+          <span className={`font-luxurySans text-[10.5px] tracking-[0.34em] uppercase font-medium ${dark ? "text-[#A9B1BA]" : "text-[#666666]"}`}>
             {tagline}
           </span>
         </motion.div>
@@ -60,8 +60,8 @@ export default function AnimatedTitle({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className={`font-sans text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.18] flex flex-wrap gap-x-[0.25em] gap-y-1 ${
-          dark ? "text-white" : "text-[#202020]"
+        className={`font-luxurySerif text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-normal tracking-tight leading-[1.15] flex flex-wrap gap-x-[0.25em] gap-y-1 ${
+          dark ? "text-white" : "text-[#1A1A1A]"
         }`}
       >
         {words.map((word, index) => (
@@ -80,10 +80,10 @@ export default function AnimatedTitle({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className={`text-xs sm:text-sm mt-3.5 max-w-none w-full leading-relaxed font-normal ${
+          className={`font-luxurySans text-xs sm:text-sm mt-4 max-w-none w-full leading-relaxed font-normal ${
             align === "center" ? "!text-center" : align === "right" ? "!text-right" : "text-justify hyphens-auto [text-align-last:left]"
           } ${
-            dark ? "text-white/75" : "text-[#777777]"
+            dark ? "text-[#A9B1BA]" : "text-[#666666]"
           }`}
         >
           {subtitle}

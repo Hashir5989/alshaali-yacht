@@ -76,7 +76,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
     (isAr ? "حجز موعد بالحوض الجاف" : "Shipyard Refit Slot");
 
   return (
-    <section id="shipyard" className="py-24 sm:py-32 bg-[rgb(244,243,241)] border-b border-[#E5E5E5] text-[#202020]">
+    <section id="shipyard" className="py-24 sm:py-32 bg-[#F2F2F0] border-b border-[#BFA06A]/25 text-[#1A1A1A]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
 
         {/* Section Head */}
@@ -90,7 +90,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
             />
           </div>
 
-          <p className="font-sans text-xs sm:text-sm text-[#777777] max-w-md leading-relaxed font-normal text-justify hyphens-auto">
+          <p className="font-luxurySans text-xs sm:text-sm text-[#666666] max-w-md leading-relaxed font-normal text-justify hyphens-auto">
             {subtitle}
           </p>
         </div>
@@ -109,16 +109,16 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
                 transition={{ duration: 0.6, delay: imgIdx * 0.15 }}
                 className={imgIdx === 1 ? "sm:mt-8" : ""}
               >
-                <InteractiveCard3D className="rounded-none">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#E5E5E5] bg-[#F4F4F2] group">
+                <InteractiveCard3D className="rounded-xl">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#E5E5E5] bg-white shadow-[0_10px_30px_rgba(26,26,26,0.06)] group">
                     <Image
                       src={img.imageUrl || fallbackImages[imgIdx]?.imageUrl}
                       alt={img.alt ?? ""}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B19]/60 via-transparent to-transparent opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
                   </div>
                 </InteractiveCard3D>
               </motion.div>
@@ -126,12 +126,12 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
           </div>
 
           {/* Details & Capabilities (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6 text-[#202020]">
-            <h3 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-light text-[#202020] leading-snug">
+          <div className="lg:col-span-5 flex flex-col gap-6 text-[#1A1A1A]">
+            <h3 className="font-luxurySerif text-2xl sm:text-3xl lg:text-4xl font-normal text-[#1F1A1A] leading-snug">
               {featureTitle}
             </h3>
 
-            <p className="text-sm sm:text-base text-[#777777] leading-relaxed font-normal text-justify">
+            <p className="font-luxurySans text-sm sm:text-base text-[#666666] leading-relaxed font-normal text-justify">
               {featureDescription}
             </p>
 
@@ -140,16 +140,16 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
               {capabilities.map((item, idx) => {
                 const Icon = SHIPYARD_ICONS[item.icon] || Anchor;
                 return (
-                  <InteractiveCard3D key={idx} className="rounded-none">
+                  <InteractiveCard3D key={idx} className="rounded-xl">
                     <div
-                      className="flex gap-4 p-4 bg-[#F4F4F2] border border-[#E5E5E5] transition-all duration-200 hover:border-[#202020] hover:shadow-md"
+                      className="flex gap-4 p-4 bg-white rounded-xl border border-[#E5E5E5] transition-all duration-300 ease-out hover:border-[#BFA06A] hover:shadow-[0_12px_28px_rgba(31,42,54,0.06)] hover:-translate-y-0.5"
                     >
-                      <Icon className="w-4 h-4 text-[#202020] flex-shrink-0 mt-0.5" />
+                      <Icon className="w-4 h-4 text-[#BFA06A] stroke-[1.5] flex-shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="text-xs uppercase tracking-wider text-[#202020] font-semibold">
+                        <h4 className="text-xs uppercase tracking-wider text-[#1F1A1A] font-semibold">
                           {item.title}
                         </h4>
-                        <p className="text-xs text-[#777777] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#666666] mt-1 leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -163,7 +163,7 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href={primaryCtaHref}
-                className="inline-flex items-center gap-2.5 bg-[#202020] text-white hover:bg-black px-8 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm"
+                className="inline-flex items-center gap-2.5 bg-[#BFA06A] text-white hover:bg-[#A48650] hover:-translate-y-0.5 px-8 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 ease-out shadow-sm hover:shadow-md rounded-md"
               >
                 <span>{primaryCtaLabel}</span>
                 <ArrowUpRight className={`w-3.5 h-3.5 ${isAr ? "rotate-90" : ""}`} />
@@ -171,14 +171,14 @@ export default function ShipyardRefitSection({ onOpenEnquiry, content = null }) 
               {secondaryCtaAction === "LINK" ? (
                 <Link
                   href={secondaryCtaHref}
-                  className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300"
+                  className="inline-flex items-center gap-2 border border-[#1A1A1A] text-[#1A1A1A] hover:border-[#BFA06A] hover:bg-[#BFA06A] hover:text-white hover:-translate-y-0.5 px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 ease-out rounded-md"
                 >
                   <span>{secondaryCtaLabel}</span>
                 </Link>
               ) : (
                 <button
                   onClick={() => onOpenEnquiry && onOpenEnquiry(secondaryPreselected)}
-                  className="inline-flex items-center gap-2 border border-[#202020] text-[#202020] hover:bg-[#202020] hover:text-white px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300"
+                  className="inline-flex items-center gap-2 border border-[#1A1A1A] text-[#1A1A1A] hover:border-[#BFA06A] hover:bg-[#BFA06A] hover:text-white hover:-translate-y-0.5 px-7 py-3.5 font-sans text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 ease-out rounded-md"
                 >
                   <span>{secondaryCtaLabel}</span>
                 </button>

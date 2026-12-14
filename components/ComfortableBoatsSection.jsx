@@ -85,7 +85,7 @@ export default function ComfortableBoatsSection({ content = null }) {
   return (
     <section
       id="comfortable-boats"
-      className="py-24 sm:py-28 bg-[#F4F4F2] border-b border-[#E5E5E5] text-[#202020]"
+      className="py-24 sm:py-32 bg-[#F6F1E7] border-b border-[#BFA06A]/25 text-[#1A1A1A]"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         {/* Section Header matching Journal & Brand Divisions styling */}
@@ -102,7 +102,7 @@ export default function ComfortableBoatsSection({ content = null }) {
 
           <Link
             href={viewAllHref}
-            className="text-[11px] tracking-[0.24em] uppercase text-[#202020] hover:text-black inline-flex items-center gap-2 transition-colors self-start md:self-end font-semibold group pb-1.5 border-b border-[#202020]"
+            className="luxury-link text-[11px] tracking-[0.24em] uppercase text-[#1A1A1A] hover:text-[#BFA06A] inline-flex items-center gap-2 transition-colors duration-300 self-start md:self-end font-semibold group pb-1.5 border-b border-[#BFA06A]/50"
           >
             <span>{viewAllLabel}</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -120,8 +120,8 @@ export default function ComfortableBoatsSection({ content = null }) {
               transition={{ duration: 0.55, delay: idx * 0.09 }}
               className="h-full"
             >
-              <InteractiveCard3D className="h-full rounded-none">
-                <article className="bg-white border border-[#E5E5E5] hover:border-[#202020] flex flex-col justify-between h-full group transition-all duration-300 shadow-sm hover:shadow-xl">
+              <InteractiveCard3D className="h-full rounded-xl">
+                <article className="bg-white rounded-xl overflow-hidden border border-[#E5E5E5] hover:border-[#BFA06A] flex flex-col justify-between h-full group transition-all duration-300 ease-out shadow-[0_8px_28px_rgba(31,42,54,0.05)] hover:shadow-[0_18px_40px_rgba(31,42,54,0.1)] hover:-translate-y-1.5">
                   <div>
                     <Link
                       href={boat.href || `/yachts/${boat.slug}`}
@@ -137,29 +137,29 @@ export default function ComfortableBoatsSection({ content = null }) {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60" />
 
                       {boat.badge && (
-                        <span className="absolute top-3.5 left-3.5 text-[9px] tracking-[0.22em] uppercase font-sans px-2.5 py-1 bg-white text-[#202020] font-medium border border-[#E5E5E5]">
+                        <span className="absolute top-3.5 left-3.5 text-[9px] tracking-[0.22em] uppercase font-sans px-2.5 py-1 bg-white/95 rounded-md text-[#1A1A1A] font-medium border border-[#BFA06A]/40">
                           {boat.badge}
                         </span>
                       )}
                     </Link>
 
                     <div className="p-6 flex-grow flex flex-col">
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono tracking-widest uppercase text-[#777777] mb-2.5">
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono tracking-widest uppercase text-[#666666] mb-2.5">
                         <span>{boat.division}</span>
                         {boat.lengthLabel && (
-                          <span className="text-[#202020] font-semibold">
+                          <span className="text-[#BFA06A] font-semibold">
                             {boat.lengthLabel}
                           </span>
                         )}
                       </div>
 
                       <Link href={boat.href || `/yachts/${boat.slug}`}>
-                        <h3 className="font-serif text-xl sm:text-[22px] text-[#202020] font-light group-hover:text-black transition-colors leading-snug mb-2.5 sm:min-h-[3.5rem]">
+                        <h3 className="font-luxurySerif text-xl sm:text-[23px] text-[#1A1A1A] font-normal group-hover:text-[#BFA06A] transition-colors duration-300 leading-snug mb-2.5 sm:min-h-[3.5rem]">
                           {boat.name}
                         </h3>
                       </Link>
 
-                      <p className="text-xs text-[#777777] leading-relaxed font-light line-clamp-3 sm:min-h-[3.75rem] text-justify hyphens-auto [text-align-last:left]">
+                      <p className="font-luxurySans text-xs text-[#666666] leading-relaxed font-light line-clamp-3 sm:min-h-[3.75rem] text-justify hyphens-auto [text-align-last:left]">
                         {boat.description}
                       </p>
                     </div>
@@ -168,7 +168,7 @@ export default function ComfortableBoatsSection({ content = null }) {
                   <div className="px-6 pb-5 pt-3 border-t border-[#E5E5E5]">
                     <Link
                       href={boat.href || `/yachts/${boat.slug}`}
-                      className="inline-flex items-center justify-between w-full text-[10.5px] uppercase tracking-[0.22em] text-[#202020] hover:text-black font-semibold group/btn"
+                      className="luxury-link inline-flex items-center justify-between w-full text-[10.5px] uppercase tracking-[0.22em] text-[#1F1A1A] hover:text-[#BFA06A] font-semibold group/btn"
                     >
                       <span>View Yacht Details</span>
                       <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />

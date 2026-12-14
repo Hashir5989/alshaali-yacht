@@ -259,19 +259,25 @@ export default function Footer({
 
   return (
     <>
-      <footer className="relative bg-black border-t border-white/15 text-white pt-20 pb-12 overflow-hidden">
+      {/* Subtle SVG Wave Divider into Black Footer */}
+      <div className="relative -mt-8 sm:-mt-12 z-20 pointer-events-none w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block w-full h-8 sm:h-12 fill-[#1F2A36]">
+          <path d="M0,32 C360,0 1080,48 1440,16 L1440,48 L0,48 Z" />
+        </svg>
+      </div>
+      <footer className="relative bg-[#1F2A36] border-t border-[#BFA06A]/25 text-white pt-16 pb-12 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           {/* Newsletter Section - Minimalist Italian Design */}
           <div className="border-b border-white/15 pb-16 mb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
-                <p className="font-sans text-[10.5px] tracking-[0.3em] uppercase text-white/60 mb-2 font-medium">
+                <p className="font-sans text-[10.5px] tracking-[0.34em] uppercase text-[#BFA06A] mb-2 font-medium">
                   {newsletterTagline}
                 </p>
-                <h3 className="font-sans text-2xl sm:text-3xl lg:text-4xl text-white font-light tracking-tight mb-2">
+                <h3 className="font-luxurySerif text-2xl sm:text-3xl lg:text-4xl text-white font-normal tracking-tight mb-2">
                   {newsletterTitle}
                 </h3>
-                <p className="text-white/70 text-xs sm:text-sm max-w-md leading-relaxed font-normal">
+                <p className="text-[#A9B1BA] text-xs sm:text-sm max-w-md leading-relaxed font-normal">
                   {newsletterDesc}
                 </p>
               </div>
@@ -290,11 +296,11 @@ export default function Footer({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={newsletterPlaceholder}
-                      className="flex-grow bg-white/10 border border-white/20 px-5 py-3.5 text-sm text-white placeholder:text-white/50 focus:border-white focus:outline-none transition-colors rounded-none"
+                      className="flex-grow bg-white/10 border border-white/20 px-5 py-3.5 text-sm text-white placeholder:text-white/50 focus:border-[#BFA06A] focus:outline-none transition-colors rounded-md"
                     />
                     <button
                       type="submit"
-                      className="bg-white text-black hover:bg-white/90 flex-shrink-0 flex items-center justify-center gap-2 py-3.5 px-7 rounded-none font-sans font-medium uppercase tracking-[0.2em] text-xs transition-colors shadow-sm"
+                      className="bg-[#BFA06A] text-white hover:bg-[#A48650] flex-shrink-0 flex items-center justify-center gap-2 py-3.5 px-7 rounded-md font-sans font-medium uppercase tracking-[0.2em] text-xs transition-all duration-300 shadow-sm"
                     >
                       <span>{newsletterBtn}</span>
                       <ArrowRight className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
@@ -324,10 +330,10 @@ export default function Footer({
                   />
                 </div>
               </Link>
-              <p className="text-sm text-white/70 leading-relaxed max-w-sm font-light">
+              <p className="text-sm text-[#A9B1BA] leading-relaxed max-w-sm font-light">
                 {brandDesc}
               </p>
-              <p className="text-xs text-white font-mono tracking-widest mt-1 font-medium">
+              <p className="text-xs text-[#BFA06A] font-mono tracking-widest mt-1 font-medium">
                 {brandEst}
               </p>
             </div>
@@ -344,7 +350,7 @@ export default function Footer({
               {footerNavItems.map((item) =>
                 renderFooterItem(
                   item,
-                  "text-sm text-white/70 hover:text-white transition-colors"
+                  "text-sm text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300"
                 )
               )}
             </div>
@@ -361,7 +367,7 @@ export default function Footer({
               {footerBrandItems.map((item) =>
                 renderFooterItem(
                   item,
-                  "text-sm text-white/70 hover:text-white transition-colors"
+                  "text-sm text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300"
                 )
               )}
             </div>
@@ -377,14 +383,14 @@ export default function Footer({
               </p>
               <a
                 href={`mailto:${contactEmail}`}
-                className="text-sm text-white/70 hover:text-white transition-colors"
+                className="text-sm text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300"
                 dir="ltr"
               >
                 {contactEmail}
               </a>
               <a
                 href={`tel:${contactPhoneTel}`}
-                className="text-sm text-white/70 hover:text-white transition-colors"
+                className="text-sm text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300"
                 dir="ltr"
               >
                 {contactPhone}
@@ -392,7 +398,7 @@ export default function Footer({
               {primaryContactItems.map((item) =>
                 renderFooterItem(
                   item,
-                  "text-sm text-white/70 hover:text-white transition-colors"
+                  "text-sm text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300"
                 )
               )}
               {legalContactItems.length > 0 && (
@@ -400,7 +406,7 @@ export default function Footer({
                   {legalContactItems.map((item) =>
                     renderFooterItem(
                       item,
-                      "text-xs text-white/60 hover:text-white transition-colors text-left"
+                      "text-xs text-[#A9B1BA] hover:text-[#BFA06A] transition-colors duration-300 text-left"
                     )
                   )}
                 </div>

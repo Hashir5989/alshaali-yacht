@@ -8,6 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        goldAccent: {
+          DEFAULT: "#BFA06A",
+          hover: "#A48650",
+          soft: "rgba(191, 160, 106, 0.12)",
+        },
+        luxury: {
+          cream: "#F6F1E7",
+          gray: "#F2F2F0",
+          slate: "#1F2A36",
+          slateMuted: "#4A5866",
+          slateText: "#A9B1BA",
+          ink: "#1A1A1A",
+          muted: "#666666",
+        },
         // Azimut Yachts Italian Luxury Minimalist Palette
         azimut: {
           white: "#FFFFFF",
@@ -65,6 +79,19 @@ module.exports = {
         steel: "#777777",
       },
       fontFamily: {
+        luxurySerif: [
+          "var(--font-luxury-serif)",
+          "Cormorant Garamond",
+          "Georgia",
+          "serif",
+        ],
+        luxurySans: [
+          "var(--font-luxury-sans)",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "sans-serif",
+        ],
         sans: [
           "Inter",
           "-apple-system",

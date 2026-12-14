@@ -43,6 +43,17 @@
 
   --font-serif: 'Helvetica Neue', 'Arial', 'Inter', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  /* Scoped Luxury Marine Tokens (below banner) */
+  --soft-gold: #BFA06A;
+  --soft-gold-hover: #A48650;
+  --luxury-cream: #F6F1E7;
+  --luxury-gray: #F2F2F0;
+  --luxury-slate: #1F2A36;
+  --luxury-slate-muted: #4A5866;
+  --luxury-slate-text: #A9B1BA;
+  --luxury-text: #1A1A1A;
+  --luxury-muted: #666666;
 }
 
 * {
@@ -246,4 +257,38 @@ p {
 .btn-outline-gold:hover {
   background: #202020;
   color: #FFFFFF;
+}
+
+/* Animated Brass Gold Link Underline */
+.luxury-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.3s ease-out;
+}
+
+.luxury-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--soft-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .luxury-link::after {
+    transition: none;
+  }
 }

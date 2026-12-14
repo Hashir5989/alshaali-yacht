@@ -209,7 +209,7 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
   };
 
   return (
-    <section id="testimonials" className="py-24 sm:py-32 bg-[rgb(194,198,201)] border-b border-[#E5E5E5] text-[#202020]">
+    <section id="testimonials" className="py-24 sm:py-32 bg-[#F2F2F0] border-b border-[#BFA06A]/25 text-[#1A1A1A]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         
         {/* Section Header */}
@@ -226,30 +226,30 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
 
           {/* Navigation Controls */}
           <div className="flex items-center gap-3 self-start md:self-end">
-            <div className="flex items-center gap-2 mr-3 px-3 py-1.5 bg-white border border-[#E5E5E5] text-[10px] font-mono tracking-widest text-[#202020]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#202020]" />
-              <span className="text-[#777777]">0{safeIndex + 1} / 0{testimonials.length}</span>
+            <div className="flex items-center gap-2 mr-3 px-3 py-1.5 bg-white rounded-lg border border-[#BFA06A]/30 text-[10px] font-mono tracking-widest text-[#1A1A1A]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#BFA06A]" />
+              <span className="text-[#666666]">0{safeIndex + 1} / 0{testimonials.length}</span>
             </div>
 
             <button
               onClick={prevSlide}
               aria-label="Previous Testimonial"
-              className="w-10 h-10 border border-[#E5E5E5] bg-white text-[#202020] hover:bg-[#202020] hover:text-white transition-all flex items-center justify-center shadow-sm"
+              className="w-10 h-10 rounded-lg border border-[#E5E5E5] bg-white text-[#1A1A1A] hover:border-[#BFA06A] hover:bg-[#BFA06A] hover:text-white transition-all duration-300 flex items-center justify-center shadow-sm"
             >
               <ChevronLeft className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
             </button>
             <button
               onClick={nextSlide}
               aria-label="Next Testimonial"
-              className="w-10 h-10 border border-[#E5E5E5] bg-white text-[#202020] hover:bg-[#202020] hover:text-white transition-all flex items-center justify-center shadow-sm"
+              className="w-10 h-10 rounded-lg border border-[#E5E5E5] bg-white text-[#1A1A1A] hover:border-[#BFA06A] hover:bg-[#BFA06A] hover:text-white transition-all duration-300 flex items-center justify-center shadow-sm"
             >
               <ChevronRight className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
             </button>
           </div>
         </div>
 
-        {/* Carousel Card Presentation - Azimut Minimalist White Box */}
-        <div className="relative min-h-[360px] bg-white border border-[#E5E5E5] p-8 sm:p-12 lg:p-16 shadow-sm overflow-hidden">
+        {/* Carousel Card Presentation */}
+        <div className="relative min-h-[360px] bg-white rounded-xl border border-[#E5E5E5] p-8 sm:p-12 lg:p-16 shadow-[0_12px_36px_rgba(31,42,54,0.06)] overflow-hidden">
           
           {/* Progress Bar at Top */}
           <motion.div
@@ -257,12 +257,12 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: autoplayMs / 1000, ease: "linear" }}
-            className={`absolute top-0 ${isAr ? "right-0 origin-right" : "left-0 origin-left"} w-full h-[2px] bg-[#202020] z-20`}
+            className={`absolute top-0 ${isAr ? "right-0 origin-right" : "left-0 origin-left"} w-full h-[2px] bg-[#BFA06A] z-20`}
           />
 
           {/* Quote Icon Backdrop */}
           <div className={`absolute top-8 ${isAr ? "left-8" : "right-8"} opacity-15 pointer-events-none`}>
-            <Quote className="w-24 h-24 text-[#CCCCCC]" />
+            <Quote className="w-24 h-24 text-[#BFA06A]" />
           </div>
 
           <AnimatePresence custom={direction} mode="wait">
@@ -283,22 +283,22 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
                     {[...Array(current.rating || 5)].map((_, i) => (
                       <Star
                         key={i}
-                        className="w-3.5 h-3.5 fill-[#202020] text-[#202020]"
+                        className="w-3.5 h-3.5 fill-[#BFA06A] text-[#BFA06A]"
                       />
                     ))}
-                    <span className="mx-2 text-[10px] font-mono tracking-widest text-[#777777] font-medium">
+                    <span className="mx-2 text-[10px] font-mono tracking-widest text-[#666666] font-medium">
                       {verifiedBadgeLabel}
                     </span>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#F4F4F2] border border-[#E5E5E5] text-xs text-[#202020] font-sans">
-                    <Anchor className="w-3 h-3 text-[#202020]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#F6F1E7] rounded-md border border-[#BFA06A]/30 text-xs text-[#1A1A1A] font-sans">
+                    <Anchor className="w-3 h-3 text-[#BFA06A]" />
                     <span className="font-medium text-[11px]">{current.vessel}</span>
                   </div>
                 </div>
 
                 {/* Testimonial Quote Message */}
-                <blockquote className="font-sans text-lg sm:text-xl lg:text-2xl text-[#202020] font-light leading-relaxed tracking-tight mb-10 text-justify">
+                <blockquote className="font-luxurySerif text-xl sm:text-2xl lg:text-[26px] text-[#1A1A1A] font-normal leading-relaxed tracking-tight mb-10 text-justify">
                   “{current.message}”
                 </blockquote>
               </div>
@@ -306,19 +306,19 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
               {/* Bottom Row: Attribution & Milestone */}
               <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 border border-[#E5E5E5] bg-[#F4F4F2] flex items-center justify-center text-[#202020] flex-shrink-0">
-                    <IconComponent className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-lg border border-[#BFA06A]/30 bg-[#F6F1E7] flex items-center justify-center text-[#BFA06A] flex-shrink-0">
+                    <IconComponent className="w-4 h-4 stroke-[1.5]" />
                   </div>
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-sans text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#202020]">
+                      <span className="font-sans text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#1A1A1A]">
                         {current.clientType}
                       </span>
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#202020]" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#BFA06A]" />
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#777777] font-sans mt-0.5">
-                      <span className="font-medium text-[#202020]">{current.vessel}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#666666] font-sans mt-0.5">
+                      <span className="font-medium text-[#1A1A1A]">{current.vessel}</span>
                       <span>·</span>
                       <span>{current.location}</span>
                     </div>
@@ -327,10 +327,10 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
 
                 {/* Milestone */}
                 <div className={`hidden lg:block ${isAr ? "text-left" : "text-right"}`}>
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#777777] block font-mono">
+                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#666666] block font-mono">
                     {milestoneLabel}
                   </span>
-                  <span className="text-xs font-sans text-[#202020] font-medium">
+                  <span className="text-xs font-sans text-[#1A1A1A] font-medium">
                     {current.highlight}
                   </span>
                 </div>
@@ -349,10 +349,10 @@ export default function TestimonialCarouselSection({ content = null, items: dbIt
                 setCurrentIndex(idx);
               }}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`transition-all duration-300 ${
+              className={`rounded-full transition-all duration-300 ${
                 idx === safeIndex
-                  ? "w-7 h-1.5 bg-[#202020]"
-                  : "w-2 h-1.5 bg-[#CCCCCC] hover:bg-[#777777]"
+                  ? "w-7 h-1.5 bg-[#BFA06A]"
+                  : "w-2 h-1.5 bg-[#CCCCCC] hover:bg-[#BFA06A]/60"
               }`}
             />
           ))}

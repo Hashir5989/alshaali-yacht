@@ -298,16 +298,16 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
           isLightHeader
-            ? "bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] py-3.5 shadow-sm text-[#202020]"
+            ? "bg-white/95 backdrop-blur-md border-b border-[#BFA06A]/25 py-3 shadow-sm text-[#1A1A1A]"
             : "bg-gradient-to-b from-black/60 via-black/20 to-transparent py-5 text-white"
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center group py-0.5" aria-label="Al Shaali Marine Home">
-            <div className="relative h-9 sm:h-10 md:h-11 w-44 sm:w-52 md:w-56 transition-transform duration-300">
+            <div className={`relative w-44 sm:w-52 md:w-56 transition-all duration-300 ${isLightHeader ? "h-8 sm:h-9 md:h-10" : "h-9 sm:h-10 md:h-11"}`}>
               <Image
                 src={isLightHeader ? darkLogoUrl : lightLogoUrl}
                 alt={logoAlt}
@@ -348,14 +348,12 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                       onClick={() =>
                         setOpenDropdownId((prev) => (prev === item.id ? null : item.id))
                       }
-                      className={`font-sans text-[11px] tracking-[0.24em] uppercase flex items-center gap-1.5 transition-colors ${
+                      className={`font-sans text-[11px] tracking-[0.24em] uppercase flex items-center gap-1.5 transition-colors duration-300 ${
                         isDropdownOpen
-                          ? isLightHeader
-                            ? "text-[#202020] font-semibold"
-                            : "text-white font-semibold"
+                          ? "text-[#BFA06A] font-semibold"
                           : isLightHeader
-                          ? "text-[#202020]/75 hover:text-black"
-                          : "text-white/80 hover:text-white"
+                          ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
+                          : "text-white/85 hover:text-[#BFA06A]"
                       }`}
                     >
                       <span>{item.label}</span>
@@ -508,14 +506,12 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                   ? pathname === "/"
                   : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-              const leafClass = `font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors ${
+              const leafClass = `font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors duration-300 ${
                 isActive
-                  ? isLightHeader
-                    ? "text-[#202020] font-semibold"
-                    : "text-white font-semibold"
+                  ? "text-[#BFA06A] font-semibold"
                   : isLightHeader
-                  ? "text-[#202020]/75 hover:text-black"
-                  : "text-white/80 hover:text-white"
+                  ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
+                  : "text-white/85 hover:text-[#BFA06A]"
               }`;
 
               return (

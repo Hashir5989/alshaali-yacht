@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import AnimatedTitle from "./AnimatedTitle";
 import InteractiveCard3D from "./InteractiveCard3D";
+import Reveal from "./Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function BrandDivisionsSection({ content = null }) {
@@ -55,7 +56,7 @@ export default function BrandDivisionsSection({ content = null }) {
       : fallbackBrands;
 
   return (
-    <section className="py-20 sm:py-28 bg-[#c2c6c9] border-b border-[#E5E5E5] relative text-[#202020] overflow-hidden">
+    <section className="py-24 sm:py-32 bg-white border-b border-[#BFA06A]/25 relative text-[#1A1A1A] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
 
         {/* Section Heading with Animated Word Reveal */}
@@ -89,47 +90,49 @@ export default function BrandDivisionsSection({ content = null }) {
               transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="h-full"
             >
-              <InteractiveCard3D className="h-full rounded-none">
-                <Link
-                  href={brand.href}
-                  className="group flex flex-col items-center justify-between text-center cursor-pointer p-8 sm:p-10 h-full bg-white border border-[#AAB1B5]/60 hover:border-[#202020] transition-all duration-400 shadow-sm hover:shadow-xl relative overflow-hidden"
-                  aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
-                >
-                  {/* Division Badge */}
-                  <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#777777] group-hover:text-[#202020] transition-colors font-mono mb-4 block">
-                    {brand.badge}
+              <Link
+                href={brand.href}
+                className="group flex flex-col items-center justify-between text-center cursor-pointer px-4 py-6 h-full transition-all duration-500 ease-out relative"
+                aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
+              >
+                {/* Division Badge */}
+                <span className="text-[9.5px] uppercase tracking-[0.26em] text-[#666666] group-hover:text-[#BFA06A] transition-colors duration-300 font-mono mb-4 block">
+                  {brand.badge}
+                </span>
+
+                {/* Borderless Logo Display with Smooth Lift & Warm Copper Aura */}
+                <div className="relative w-full h-20 sm:h-24 md:h-28 flex items-center justify-center my-3">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle,rgba(191,160,106,0.14)_0%,transparent_70%)]"
+                  />
+                  <div className="relative w-full h-full max-w-[170px] sm:max-w-[190px] flex items-center justify-center transition-all duration-500 ease-out group-hover:scale-110 group-hover:-translate-y-2">
+                    <Image
+                      src={brand.logoUrl || brand.logoSvg || "/assets/brand-asmaraty.png"}
+                      alt={`${brand.name} ${brand.division}`}
+                      fill
+                      sizes="(max-width: 640px) 170px, 190px"
+                      className={`object-contain transition-all duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.05)] group-hover:drop-shadow-[0_14px_26px_rgba(191,160,106,0.22)] ${
+                        brand.id === "glory" ||
+                        String(brand.name || "").toLowerCase().includes("glory") ||
+                        String(brand.logoUrl || "").toLowerCase().includes("glory")
+                          ? "scale-[1.5]"
+                          : ""
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                {/* Slogan / Name below logo */}
+                <div className="flex flex-col items-center mt-4">
+                  <span className="font-luxurySans text-xs sm:text-[13.5px] tracking-wide text-[#666666] group-hover:text-[#1F1A1A] transition-colors duration-300 font-medium">
+                    {brand.tagline}
                   </span>
 
-                  {/* Logo Display with Smooth Scale */}
-                  <div className="relative w-full h-28 sm:h-32 md:h-36 flex items-center justify-center my-4">
-                    <div className="relative w-full h-full max-w-[220px] sm:max-w-[240px] flex items-center justify-center transition-all duration-500 ease-out group-hover:scale-110 group-hover:-translate-y-2">
-                      <Image
-                        src={brand.logoUrl || brand.logoSvg || "/assets/brand-asmaraty.png"}
-                        alt={`${brand.name} ${brand.division}`}
-                        fill
-                        sizes="(max-width: 640px) 200px, 240px"
-                        className={`object-contain transition-transform duration-500 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)] ${
-                          brand.id === "glory" ||
-                          String(brand.name || "").toLowerCase().includes("glory") ||
-                          String(brand.logoUrl || "").toLowerCase().includes("glory")
-                            ? "scale-[1.65]"
-                            : ""
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Slogan / Name below logo */}
-                  <div className="flex flex-col items-center mt-4">
-                    <span className="font-sans text-xs sm:text-[13.5px] tracking-wide text-[#777777] group-hover:text-[#202020] transition-colors duration-300 font-medium">
-                      {brand.tagline}
-                    </span>
-
-                    {/* Animated Underline Expansion */}
-                    <span className="w-6 group-hover:w-16 h-[1.5px] bg-[#202020]/30 group-hover:bg-[#202020] mt-3 transition-all duration-500 ease-out" />
-                  </div>
-                </Link>
-              </InteractiveCard3D>
+                  {/* Animated Burnished Copper Underline Expansion */}
+                  <span className="w-8 group-hover:w-20 h-[1.5px] bg-[#BFA06A]/35 group-hover:bg-[#BFA06A] mt-3.5 transition-all duration-500 ease-out" />
+                </div>
+              </Link>
             </motion.div>
           ))}
         </div>

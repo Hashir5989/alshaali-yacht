@@ -216,12 +216,7 @@
   background: var(--lp-card-blue-bg);
   backdrop-filter: blur(14px);
   border: 1px solid var(--lp-card-blue-border);
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-
-.lp-feature-card:hover {
-  border-color: rgba(232, 175, 105, 0.7);
-  transform: translateY(-3px);
+  pointer-events: none;
 }
 
 /* Sections 2, 3, 4: Pinned Journey + Reel + 3x3 Mosaic Zoom-Out */

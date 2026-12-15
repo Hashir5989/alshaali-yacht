@@ -56,7 +56,7 @@ function getMobileBrandLabel(child) {
   return child.label;
 }
 
-export default function Header({ headerItems: propItems = null, headerSettings: propSettings = null }) {
+export default function Header({ headerItems: propItems = null, headerSettings: propSettings = null, onOpenEnquiry = null }) {
   const { t } = useLanguage();
   const { navigation, headerSettings: contextSettings } = useSiteConfig();
   const settings = propSettings || contextSettings;
@@ -261,7 +261,8 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
   const brandsFooterCtaLabel = settings?.brandsFooterCtaLabel || t("nav_view_all_brands");
   const moreDropdownTitle = settings?.moreDropdownTitle || t("nav_more_title");
 
-  const isLightHeader = scrolled || pathname !== "/";
+  const isHomeExperience = pathname === "/" || pathname === "/admin/preview/homepage";
+  const isLightHeader = !isHomeExperience && (scrolled || pathname !== "/");
   const hasOpenDropdown = openDropdownId !== null;
 
   const renderLeafLink = (item, className, content) => {
@@ -299,28 +300,36 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-          isLightHeader
+          isHomeExperience
+            ? "bg-transparent py-4 sm:py-5 text-white pointer-events-none"
+            : isLightHeader
             ? "bg-white/95 backdrop-blur-md border-b border-[#BFA06A]/25 py-3 shadow-sm text-[#1A1A1A]"
             : "bg-gradient-to-b from-black/60 via-black/20 to-transparent py-5 text-white"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 flex items-center justify-between pointer-events-auto">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center group py-0.5" aria-label="Al Shaali Marine Home">
-            <div className={`relative w-44 sm:w-52 md:w-56 transition-all duration-300 ${isLightHeader ? "h-8 sm:h-9 md:h-10" : "h-9 sm:h-10 md:h-11"}`}>
+            <div className={`relative w-40 sm:w-48 md:w-52 transition-all duration-300 ${isLightHeader ? "h-8 sm:h-9 md:h-10" : "h-9 sm:h-10 md:h-11"}`}>
               <Image
                 src={isLightHeader ? darkLogoUrl : lightLogoUrl}
                 alt={logoAlt}
                 fill
                 priority
-                sizes="(max-width: 640px) 176px, 224px"
+                sizes="(max-width: 640px) 160px, 208px"
                 className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Desktop Navigation Links - Minimalist Azimut Style */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+          {/* Desktop Navigation Links - Floating Frosted-Glass Pill on Homepage */}
+          <nav
+            className={
+              isHomeExperience
+                ? "hidden lg:flex items-center gap-6 xl:gap-8 rounded-full bg-white/[0.14] backdrop-blur-xl border border-white/25 px-7 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+                : "hidden lg:flex items-center gap-7 xl:gap-9"
+            }
+          >
             {desktopItems.map((item) => {
               const hasChildren = Array.isArray(item.children) && item.children.length > 0;
               const isDropdownOpen = openDropdownId === item.id;
@@ -348,12 +357,16 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                       onClick={() =>
                         setOpenDropdownId((prev) => (prev === item.id ? null : item.id))
                       }
-                      className={`font-sans text-[11px] tracking-[0.24em] uppercase flex items-center gap-1.5 transition-colors duration-300 ${
+                      className={`${
+                        isHomeExperience
+                          ? "font-sans text-[12px] tracking-[0.06em] py-1"
+                          : "font-sans text-[11px] tracking-[0.24em] uppercase"
+                      } flex items-center gap-1.5 transition-colors duration-300 ${
                         isDropdownOpen
-                          ? "text-[#BFA06A] font-semibold"
+                          ? "text-[#e8af69] font-semibold"
                           : isLightHeader
                           ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
-                          : "text-white/85 hover:text-[#BFA06A]"
+                          : "text-white/90 hover:text-white"
                       }`}
                     >
                       <span>{item.label}</span>
@@ -506,12 +519,18 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                   ? pathname === "/"
                   : pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-              const leafClass = `font-sans text-[11px] tracking-[0.24em] uppercase py-2 relative transition-colors duration-300 ${
+              const leafClass = `${
+                isHomeExperience
+                  ? "font-sans text-[12px] tracking-[0.06em] py-1"
+                  : "font-sans text-[11px] tracking-[0.24em] uppercase py-2"
+              } relative transition-colors duration-300 ${
                 isActive
-                  ? "text-[#BFA06A] font-semibold"
+                  ? isHomeExperience
+                    ? "text-white font-semibold"
+                    : "text-[#BFA06A] font-semibold"
                   : isLightHeader
                   ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
-                  : "text-white/85 hover:text-[#BFA06A]"
+                  : "text-white/85 hover:text-white"
               }`;
 
               return (
@@ -522,8 +541,21 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
             })}
           </nav>
 
-          {/* Right Action: Sound Ambience */}
+          {/* Right Action: Enquire Pill + Sound Ambience */}
           <div className="hidden sm:flex items-center gap-3">
+            {isHomeExperience && (
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenEnquiry
+                    ? onOpenEnquiry("Private Yacht Consultation")
+                    : (window.location.href = "/contact")
+                }
+                className="px-5 py-2 rounded-full bg-white/[0.14] backdrop-blur-xl border border-white/25 text-white hover:bg-white hover:text-[#001a2f] text-[12px] font-medium tracking-[0.06em] transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+              >
+                Enquire
+              </button>
+            )}
             <SoundAmbience />
           </div>
 

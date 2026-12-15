@@ -107,6 +107,8 @@ export default function LaPausaHomeExperience({
   const posterUrl =
     heroData?.posterUrl ||
     "/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg";
+  const journeyVideoUrl = "/media/alshaali-showcase/showcase-video.mp4";
+  const journeyPosterUrl = "/media/alshaali-showcase/gallery-10.jpg";
   const heroEyebrow = heroData?.eyebrow || "Al Shaali Marine";
   const heroLocationStamp = heroData?.locationStamp || "EST. 1965 · AJMAN, UAE";
   const heroScrollCue = heroData?.scrollCueLabel || "Scroll For Experience";
@@ -269,7 +271,7 @@ export default function LaPausaHomeExperience({
       eyebrow: `${aboutMilestoneVal} · ${aboutTagline}`,
       heading: aboutTitle,
       copy: aboutParagraphs[0],
-      image: aboutImage,
+      image: "/media/alshaali-showcase/gallery-05.jpg",
       specs: [
         { label: "Heritage", value: `Since ${aboutMilestoneVal}` },
         { label: "Shipyard", value: aboutInscriptionStat },
@@ -284,10 +286,7 @@ export default function LaPausaHomeExperience({
       eyebrow: shipyardData?.tagline || "Shipyard Engineering",
       heading: shipyardCaps[0]?.title || shipyardData?.title || "Custom New Build",
       copy: shipyardCaps[0]?.desc || shipyardData?.subtitle || t("shipyard_cap1_desc"),
-      image:
-        shipyardImgs[1]?.imageUrl ||
-        shipyardImgs[0]?.imageUrl ||
-        "/media/yachts/5th-element-105-m-superyacht-design.jpg",
+      image: "/media/alshaali-showcase/gallery-03.jpg",
       specs: [
         { label: "Hull", value: "Deep-V GRP" },
         { label: "Build", value: "Custom Superyacht" },
@@ -298,16 +297,14 @@ export default function LaPausaHomeExperience({
       cta: shipyardPrimaryLabel,
     },
     {
-      title: "Shipyard Refit & Dry Dock",
+      title: "Precision Helm & Refit",
       eyebrow: shipyardData?.featureTitle || "Refit & Restoration",
       heading: shipyardCaps[1]?.title || "Dry Dock Modernization",
       copy:
         shipyardCaps[1]?.desc ||
         shipyardData?.featureDescription ||
         t("shipyard_cap2_desc"),
-      image:
-        shipyardImgs[0]?.imageUrl ||
-        "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
+      image: "/media/alshaali-showcase/gallery-09.jpg",
       specs: [
         { label: "Dry Dock", value: "Full Haul-Out" },
         { label: "Interiors", value: "Tailored Wood" },
@@ -318,14 +315,14 @@ export default function LaPausaHomeExperience({
       cta: shipyardSecondaryLabel,
     },
     {
-      title: "Offshore & Tactical Craft",
+      title: "Offshore & Twilight Cruising",
       eyebrow: boats[1]?.division || "Performance & Stability",
       heading: boats[1]?.name || "Dolphin 40 (Center Console)",
       copy:
         boats[1]?.description ||
         shipyardCaps[2]?.desc ||
         t("shipyard_cap3_desc"),
-      image: boats[1]?.imageUrl || "/media/yachts/dolphin-40-w.jpg",
+      image: "/media/alshaali-showcase/gallery-02.jpg",
       specs: [
         { label: "Length", value: boats[1]?.lengthLabel || "40 FT" },
         { label: "Category", value: boats[1]?.badge || "Offshore" },
@@ -353,14 +350,14 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    boats[0]?.imageUrl || "/media/yachts/asmaraty-77.jpg",
-    shipyardImgs[0]?.imageUrl || "/media/yachts/sweet-maryi-52m-yacht-refit-athens.png",
-    boats[1]?.imageUrl || "/media/yachts/dolphin-40-w.jpg",
-    shipyardImgs[1]?.imageUrl || "/media/yachts/5th-element-105-m-superyacht-design.jpg",
-    boats[2]?.imageUrl || "/media/yachts/as-47-passenger.jpg",
-    boats[3]?.imageUrl || "/media/yachts/glory-series-40.jpg",
-    aboutImage,
-    chairImg,
+    "/media/alshaali-showcase/gallery-01.jpg",
+    "/media/alshaali-showcase/gallery-02.jpg",
+    "/media/alshaali-showcase/gallery-03.jpg",
+    "/media/alshaali-showcase/gallery-04.jpg",
+    "/media/alshaali-showcase/gallery-05.jpg",
+    "/media/alshaali-showcase/gallery-06.jpg",
+    "/media/alshaali-showcase/gallery-07.jpg",
+    "/media/alshaali-showcase/gallery-10.jpg",
   ];
 
   const activeReel = reelItems[activeReelIdx % reelItems.length];
@@ -459,12 +456,8 @@ export default function LaPausaHomeExperience({
               >
                 <div className="relative w-full h-24 rounded-lg overflow-hidden">
                   <Image
-                    src={
-                      shipyardImgs[1]?.imageUrl ||
-                      shipyardImgs[0]?.imageUrl ||
-                      "/media/yachts/5th-element-105-m-superyacht-design.jpg"
-                    }
-                    alt="Custom New Build & Commissions"
+                    src="/media/alshaali-showcase/gallery-05.jpg"
+                    alt="AS Magellan 40 Custom Commission"
                     fill
                     sizes="220px"
                     className="object-cover"
@@ -528,10 +521,10 @@ export default function LaPausaHomeExperience({
                 muted
                 loop
                 playsInline
-                poster={posterUrl}
+                poster={journeyPosterUrl}
                 className="lp-journey__video"
               >
-                <source src={videoUrl} type="video/mp4" />
+                <source src={journeyVideoUrl} type="video/mp4" />
               </video>
               <div className="lp-journey__scrim" />
             </div>

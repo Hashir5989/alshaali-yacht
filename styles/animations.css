@@ -1,0 +1,455 @@
+/* ==========================================================================
+   La Pausa 6-Section Scroll-Choreographed Experience
+   Modular styles scoped to .lp-experience (no conflicts with other pages)
+   ========================================================================== */
+
+.lp-experience {
+  --lp-navy-950: #000c18;
+  --lp-navy-900: #001a2f;
+  --lp-gold: #e8af69;
+  --lp-gold-light: #ffc261;
+  --lp-panel: #ebebeb;
+  --lp-card-blue-bg: rgba(28, 90, 141, 0.2);
+  --lp-card-blue-border: rgba(146, 146, 146, 0.35);
+  --lp-text-dark: rgba(0, 26, 47, 0.88);
+  background: var(--lp-navy-950);
+  color: #ffffff;
+}
+
+/* 1. Loading Curtain */
+.lp-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--lp-navy-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.lp-loader.is-done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.lp-loader__track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+
+.lp-loader__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--lp-gold);
+  transition: width 0.12s linear;
+}
+
+/* Floating Cursor Hint */
+.lp-cursor-hint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 26, 47, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lp-cursor-hint.is-visible {
+  opacity: 1;
+}
+
+.lp-cursor-hint__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lp-gold);
+  animation: lpPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes lpPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Section 1: 400vh Scroll-Scrubbed Hero */
+.lp-hero-scroll {
+  position: relative;
+  height: 400vh;
+  width: 100%;
+  background: var(--lp-navy-950);
+}
+
+.lp-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px clamp(20px, 5vw, 72px) clamp(28px, 4vw, 48px);
+}
+
+.lp-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.lp-hero__canvas,
+.lp-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 12, 24, 0.88) 0%,
+    rgba(0, 12, 24, 0.28) 50%,
+    rgba(0, 12, 24, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.lp-hero__specs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  will-change: opacity, transform;
+}
+
+.lp-hero__specs-value {
+  font-family: var(--font-luxury-serif), Georgia, serif;
+  font-size: clamp(54px, 7.5vw, 108px);
+  line-height: 1;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+}
+
+.lp-hero__specs-rule {
+  width: 82px;
+  height: 1px;
+  background: var(--lp-gold);
+  margin: 14px auto;
+}
+
+.lp-hero__specs-label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--lp-gold);
+}
+
+.lp-hero__bottom {
+  position: relative;
+  z-index: 15;
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .lp-hero__bottom {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.lp-feature-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  will-change: opacity;
+}
+
+@media (min-width: 640px) {
+  .lp-feature-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lp-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--lp-card-blue-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--lp-card-blue-border);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.lp-feature-card:hover {
+  border-color: rgba(232, 175, 105, 0.7);
+  transform: translateY(-3px);
+}
+
+/* Sections 2, 3, 4: Pinned Journey + Reel + 3x3 Mosaic Zoom-Out */
+.lp-journey-scroll {
+  position: relative;
+  height: 820vh;
+  width: 100%;
+  background: var(--lp-navy-950);
+}
+
+.lp-journey {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-mosaic-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.lp-mosaic-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0.72;
+}
+
+.lp-journey-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 5vw, 72px);
+  background: var(--lp-navy-950);
+  will-change: transform, border-radius;
+}
+
+.lp-journey__video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.lp-journey__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px);
+  transform: scale(1.06);
+  will-change: filter, transform;
+}
+
+.lp-journey__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 18, 30, 0.42);
+}
+
+.lp-journey__lines {
+  position: relative;
+  z-index: 10;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lp-journey__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateY(20px);
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.lp-journey__line.is-active {
+  opacity: 1;
+  transform: translateY(-50%) translateY(0);
+}
+
+/* Accordion Reel */
+.lp-reel {
+  position: relative;
+  z-index: 15;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.lp-reel.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lp-reel-item__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.lp-reel-item__body.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.lp-reel-item__inner {
+  overflow: hidden;
+}
+
+@keyframes lpSlideFromUp {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lpSlideFromDown {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lp-reel-panel--down {
+  animation: lpSlideFromUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lp-reel-panel--up {
+  animation: lpSlideFromDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lp-mosaic-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42px;
+  z-index: 25;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.lp-mosaic-caption.is-active {
+  opacity: 1;
+}
+
+/* Section 5: Interactive Destination / Anchorage Split Switcher */
+.lp-anchor-scroll {
+  position: relative;
+  height: 360vh;
+  width: 100%;
+  background: var(--lp-panel);
+  color: var(--lp-text-dark);
+}
+
+.lp-anchor {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.lp-anchor__img-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lp-anchor__img-layer.is-active {
+  clip-path: inset(0% 0 0 0);
+  z-index: 2;
+}
+
+.lp-anchor__img-layer.is-prev {
+  clip-path: inset(0% 0 0 0);
+  z-index: 1;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lp-loader,
+  .lp-journey__line,
+  .lp-reel,
+  .lp-anchor__img-layer {
+    transition: none;
+  }
+  .lp-cursor-hint__dot {
+    animation: none;
+  }
+}

@@ -261,11 +261,11 @@ export default function Footer({
     <>
       {/* Subtle SVG Wave Divider into Black Footer */}
       <div className="relative -mt-8 sm:-mt-12 z-20 pointer-events-none w-full overflow-hidden leading-none" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block w-full h-8 sm:h-12 fill-[#1F2A36]">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none" className="block w-full h-8 sm:h-12 fill-[#000000]">
           <path d="M0,32 C360,0 1080,48 1440,16 L1440,48 L0,48 Z" />
         </svg>
       </div>
-      <footer className="relative bg-[#1F2A36] border-t border-[#BFA06A]/25 text-white pt-16 pb-12 overflow-hidden">
+      <footer className="relative bg-[#000000] border-t border-[#BFA06A]/25 text-white pt-16 pb-12 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           {/* Newsletter Section - Minimalist Italian Design */}
           <div className="border-b border-white/15 pb-16 mb-16">

@@ -28,6 +28,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VipEnquiryModal from "@/components/VipEnquiryModal";
 import AboutEditorialSection from "@/components/cms/AboutEditorialSection";
+import LaPausaHomeExperience from "@/components/LaPausaHomeExperience";
 
 const ICON_MAP = {
   Compass,
@@ -702,6 +703,8 @@ export default function HomepageDraftPreview({
   sections = [],
   articles = [],
   testimonials = [],
+  comfortableBoats = null,
+  isHomepagePreview = false,
   pageTitle = null,
   pageSlug = null,
   backHref = "/admin/homepage",
@@ -740,80 +743,93 @@ export default function HomepageDraftPreview({
 
       <div className="relative">
         <Header onOpenEnquiry={handleOpenEnquiry} />
-        <main className="flex-grow">
-          {sections.length === 0 && pageTitle ? (
-            <section className="pt-36 pb-24 bg-white text-[#202020]">
-              <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-                <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#777777] mb-3 font-medium">
-                  Al Shaali Marine · Draft Preview
-                </p>
-                <h1 className="font-sans text-4xl sm:text-5xl font-light text-[#202020] tracking-tight">
-                  {pageTitle}
-                </h1>
-              </div>
-            </section>
-          ) : null}
-          {sections.map((section) => {
-            const data = section.draftData || {};
-            switch (section.sectionType) {
-              case "ABOUT_EDITORIAL":
-                return (
-                  <AboutEditorialSection
-                    key={section.id}
-                    sectionKey={section.sectionKey}
-                    content={data}
-                  />
-                );
-              case "HERO":
-                return (
-                  <PreviewHero
-                    key={section.id}
-                    data={data}
-                    onOpenEnquiry={handleOpenEnquiry}
-                  />
-                );
-              case "BRAND_DIVISIONS":
-                return <PreviewBrandDivisions key={section.id} data={data} />;
-              case "ABOUT_US":
-                return <PreviewAboutUs key={section.id} data={data} />;
-              case "SHIPYARD_REFIT":
-                return (
-                  <PreviewShipyardRefit
-                    key={section.id}
-                    data={data}
-                    onOpenEnquiry={handleOpenEnquiry}
-                  />
-                );
-              case "CHAIRMAN":
-                return <PreviewChairman key={section.id} data={data} />;
-              case "JOURNAL_HIGHLIGHTS":
-                return (
-                  <PreviewJournal
-                    key={section.id}
-                    data={data}
-                    articles={articles}
-                  />
-                );
-              case "TESTIMONIALS":
-                return (
-                  <PreviewTestimonials
-                    key={section.id}
-                    data={data}
-                    items={testimonials}
-                  />
-                );
-              case "CTA_VIDEO":
-                return (
-                  <PreviewCtaVideo
-                    key={section.id}
-                    data={data}
-                    onOpenEnquiry={handleOpenEnquiry}
-                  />
-                );
-              default:
-                return null;
-            }
-          })}
+        <main className={isHomepagePreview ? "flex-grow bg-[#000c18]" : "flex-grow"}>
+          {isHomepagePreview ? (
+            <LaPausaHomeExperience
+              sections={sections.map((s) => ({
+                ...s,
+                publishedData: s.draftData || s.publishedData || null,
+              }))}
+              comfortableBoats={comfortableBoats}
+              onOpenEnquiry={handleOpenEnquiry}
+            />
+          ) : (
+            <>
+              {pageTitle ? (
+                <section className="pt-36 pb-24 bg-white text-[#202020]">
+                  <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+                    <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-[#777777] mb-3 font-medium">
+                      Al Shaali Marine · Draft Preview
+                    </p>
+                    <h1 className="font-sans text-4xl sm:text-5xl font-light text-[#202020] tracking-tight">
+                      {pageTitle}
+                    </h1>
+                  </div>
+                </section>
+              ) : null}
+              {sections.map((section) => {
+                const data = section.draftData || {};
+                switch (section.sectionType) {
+                  case "ABOUT_EDITORIAL":
+                    return (
+                      <AboutEditorialSection
+                        key={section.id}
+                        sectionKey={section.sectionKey}
+                        content={data}
+                      />
+                    );
+                  case "HERO":
+                    return (
+                      <PreviewHero
+                        key={section.id}
+                        data={data}
+                        onOpenEnquiry={handleOpenEnquiry}
+                      />
+                    );
+                  case "BRAND_DIVISIONS":
+                    return <PreviewBrandDivisions key={section.id} data={data} />;
+                  case "ABOUT_US":
+                    return <PreviewAboutUs key={section.id} data={data} />;
+                  case "SHIPYARD_REFIT":
+                    return (
+                      <PreviewShipyardRefit
+                        key={section.id}
+                        data={data}
+                        onOpenEnquiry={handleOpenEnquiry}
+                      />
+                    );
+                  case "CHAIRMAN":
+                    return <PreviewChairman key={section.id} data={data} />;
+                  case "JOURNAL_HIGHLIGHTS":
+                    return (
+                      <PreviewJournal
+                        key={section.id}
+                        data={data}
+                        articles={articles}
+                      />
+                    );
+                  case "TESTIMONIALS":
+                    return (
+                      <PreviewTestimonials
+                        key={section.id}
+                        data={data}
+                        items={testimonials}
+                      />
+                    );
+                  case "CTA_VIDEO":
+                    return (
+                      <PreviewCtaVideo
+                        key={section.id}
+                        data={data}
+                        onOpenEnquiry={handleOpenEnquiry}
+                      />
+                    );
+                  default:
+                    return null;
+                }
+              })}
+            </>
+          )}
         </main>
         <Footer onOpenEnquiry={handleOpenEnquiry} />
         <VipEnquiryModal

@@ -9,18 +9,22 @@ module.exports = {
     extend: {
       colors: {
         goldAccent: {
-          DEFAULT: "#BFA06A",
-          hover: "#A48650",
-          soft: "rgba(191, 160, 106, 0.12)",
+          DEFAULT: "#B99A61",
+          hover: "#A68B65",
+          soft: "rgba(185, 154, 97, 0.12)",
         },
         luxury: {
-          cream: "#F6F1E7",
-          gray: "#F2F2F0",
-          slate: "#1F2A36",
-          slateMuted: "#4A5866",
+          ivory: "#F4F3F1",
+          sand: "#E5E2DC",
+          cream: "#F4F3F1",
+          gray: "#E5E2DC",
+          slate: "#172B3A",
+          footer: "#171B1B",
+          slateMuted: "#686A67",
           slateText: "#A9B1BA",
-          ink: "#1A1A1A",
-          muted: "#666666",
+          ink: "#252827",
+          muted: "#686A67",
+          border: "#D8D5CE",
         },
         // Azimut Yachts Italian Luxury Minimalist Palette
         azimut: {

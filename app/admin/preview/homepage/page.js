@@ -28,7 +28,7 @@ export default async function AdminHomepagePreviewPage() {
     },
   });
 
-  const [articles, testimonials] = await Promise.all([
+  const [articles, testimonials, comfortableBoatsSetting] = await Promise.all([
     prisma.journalArticle.findMany({
       where: { status: "PUBLISHED" },
       orderBy: { sortOrder: "asc" },
@@ -40,13 +40,24 @@ export default async function AdminHomepagePreviewPage() {
       where: { status: "PUBLISHED" },
       orderBy: { sortOrder: "asc" },
     }),
+    prisma.websiteSetting.findUnique({
+      where: { key: "comfortable_boats" },
+      select: { draftValue: true, publishedValue: true },
+    }),
   ]);
+
+  const comfortableBoats =
+    comfortableBoatsSetting?.draftValue ||
+    comfortableBoatsSetting?.publishedValue ||
+    null;
 
   return (
     <HomepageDraftPreview
       sections={homepage?.sections || []}
       articles={articles}
       testimonials={testimonials}
+      comfortableBoats={comfortableBoats}
+      isHomepagePreview={true}
     />
   );
 }

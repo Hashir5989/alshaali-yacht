@@ -1,19 +1,4 @@
-import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
-
-const luxurySerif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-luxury-serif",
-  display: "swap",
-});
-
-const luxurySans = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-luxury-sans",
-  display: "swap",
-});
 import OceanAtmosphereCanvas from "@/components/OceanAtmosphereCanvas";
 import ShipCompassCursor from "@/components/ShipCompassCursor";
 import ScrollCompass from "@/components/ScrollCompass";
@@ -49,7 +34,7 @@ export default async function RootLayout({ children }) {
   const siteChrome = await getPublishedSiteChromeData();
 
   return (
-    <html lang="en" className={`scroll-smooth ${luxurySerif.variable} ${luxurySans.variable}`}>
+    <html lang="en" className="scroll-smooth">
       <body className="bg-white text-[#202020] antialiased selection:bg-[#202020] selection:text-white flex flex-col min-h-screen relative font-sans">
         {/* Minimal Subtle Atmosphere Canvas */}
         <OceanAtmosphereCanvas />

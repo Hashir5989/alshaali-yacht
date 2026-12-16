@@ -322,11 +322,11 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
             </div>
           </Link>
 
-          {/* Desktop Navigation Links - Floating Frosted-Glass Pill on Homepage */}
+          {/* Desktop Navigation Links - Floating Frosted-Glass Pill (Reference Style) */}
           <nav
             className={
               isHomeExperience
-                ? "hidden lg:flex items-center gap-6 xl:gap-8 rounded-full bg-white/[0.14] backdrop-blur-xl border border-white/25 px-7 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+                ? "hidden lg:flex items-center gap-6 xl:gap-8 rounded-full bg-[rgba(217,217,217,0.3)] backdrop-blur-[6px] px-7 py-[11px]"
                 : "hidden lg:flex items-center gap-7 xl:gap-9"
             }
           >
@@ -359,11 +359,11 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                       }
                       className={`${
                         isHomeExperience
-                          ? "font-sans text-[12px] tracking-[0.06em] py-1"
+                          ? "font-luxurySans text-[14px] font-normal py-0.5"
                           : "font-sans text-[11px] tracking-[0.24em] uppercase"
                       } flex items-center gap-1.5 transition-colors duration-300 ${
                         isDropdownOpen
-                          ? "text-[#e8af69] font-semibold"
+                          ? "text-[#ffc261] font-medium"
                           : isLightHeader
                           ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
                           : "text-white/90 hover:text-white"
@@ -521,16 +521,16 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
 
               const leafClass = `${
                 isHomeExperience
-                  ? "font-sans text-[12px] tracking-[0.06em] py-1"
+                  ? "font-luxurySans text-[14px] font-normal py-0.5"
                   : "font-sans text-[11px] tracking-[0.24em] uppercase py-2"
               } relative transition-colors duration-300 ${
                 isActive
                   ? isHomeExperience
-                    ? "text-white font-semibold"
+                    ? "text-white font-medium opacity-100"
                     : "text-[#BFA06A] font-semibold"
                   : isLightHeader
                   ? "text-[#1A1A1A]/80 hover:text-[#BFA06A]"
-                  : "text-white/85 hover:text-white"
+                  : "text-white/90 hover:text-white"
               }`;
 
               return (
@@ -551,7 +551,7 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
                     ? onOpenEnquiry("Private Yacht Consultation")
                     : (window.location.href = "/contact")
                 }
-                className="px-5 py-2 rounded-full bg-white/[0.14] backdrop-blur-xl border border-white/25 text-white hover:bg-white hover:text-[#001a2f] text-[12px] font-medium tracking-[0.06em] transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
+                className="px-[26px] py-[11px] rounded-full bg-[rgba(0,26,47,0.35)] backdrop-blur-[6px] text-white hover:bg-[#001a2f] text-[14px] font-normal transition-all duration-300"
               >
                 Enquire
               </button>

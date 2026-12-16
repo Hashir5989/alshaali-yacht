@@ -107,8 +107,8 @@ export default function LaPausaHomeExperience({
   const posterUrl =
     heroData?.posterUrl ||
     "/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg";
-  const journeyVideoUrl = "/media/alshaali-showcase/showcase-video.mp4";
-  const journeyPosterUrl = "/media/alshaali-showcase/gallery-10.jpg";
+  const journeyVideoUrl = "/media/alshaali-showcase/as77-clip-2.mp4";
+  const journeyPosterUrl = "/media/alshaali-showcase/as77-clip-2-poster.jpg";
   const heroEyebrow = heroData?.eyebrow || "Al Shaali Marine";
   const heroLocationStamp = heroData?.locationStamp || "EST. 1965 · AJMAN, UAE";
   const heroScrollCue = heroData?.scrollCueLabel || "Scroll For Experience";
@@ -220,7 +220,7 @@ export default function LaPausaHomeExperience({
       mosaicGridEl: mosaicGridRef.current,
       mosaicCaptionEl: mosaicCaptionRef.current,
       anchorScrollEl: anchorScrollRef.current,
-      frameCount: 180,
+      frameCount: 270,
       framePath: (n) => `/assets/frames/frame_${String(n).padStart(4, "0")}.webp`,
       onFramesProgress: (pct) => setLoadPct(pct),
       onFramesReady: () => setLoaderDone(true),
@@ -350,14 +350,14 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    "/media/alshaali-showcase/gallery-01.jpg",
-    "/media/alshaali-showcase/gallery-02.jpg",
-    "/media/alshaali-showcase/gallery-03.jpg",
-    "/media/alshaali-showcase/gallery-04.jpg",
-    "/media/alshaali-showcase/gallery-05.jpg",
-    "/media/alshaali-showcase/gallery-06.jpg",
-    "/media/alshaali-showcase/gallery-07.jpg",
-    "/media/alshaali-showcase/gallery-10.jpg",
+    "/media/alshaali-showcase/collage-01.webp",
+    "/media/alshaali-showcase/collage-02.webp",
+    "/media/alshaali-showcase/collage-03.webp",
+    "/media/alshaali-showcase/collage-04.webp",
+    "/media/alshaali-showcase/collage-05.webp",
+    "/media/alshaali-showcase/collage-06.webp",
+    "/media/alshaali-showcase/collage-07.webp",
+    "/media/alshaali-showcase/collage-08.webp",
   ];
 
   const activeReel = reelItems[activeReelIdx % reelItems.length];
@@ -427,34 +427,34 @@ export default function LaPausaHomeExperience({
           {/* Bottom 3 Glassmorphic Feature Cards + Editorial Headline */}
           <div className="lp-hero__bottom">
             <div ref={featureStripRef} className="lp-feature-strip">
-                  {[
-                    {
-                      image: "/media/alshaali-showcase/hero-ain-dubai.jpg",
-                      alt: "Panoramic yacht salon view of Ain Dubai at sunset",
-                      eyebrow: "Panoramic Interiors",
-                      title: "Sunset Salon Views",
-                      desc: "Framed ocean horizons from bespoke Al Shaali Marine lounges.",
-                    },
-                    {
-                      image: "/media/alshaali-showcase/hero-atlantis-royal.jpg",
-                      alt: "Luxury yacht cruising past Atlantis The Royal, Dubai",
-                      eyebrow: "Dubai & UAE",
-                      title: "Arabian Gulf Cruising",
-                      desc: "Effortless coastal passages past iconic Dubai landmarks.",
-                    },
-                    {
-                      image: "/media/alshaali-showcase/gallery-05.jpg",
-                      alt: "AS Magellan 40 aerial deck view",
-                      eyebrow: "Since 1965 · Ajman",
-                      title: "Bespoke UAE Craft",
-                      desc: "Handbuilt luxury yachts, offshore consoles, and custom refits.",
-                    },
-                  ].map((card, idx) => (
+              {[
+                {
+                  image: "/media/alshaali-showcase/hero-ain-dubai.jpg",
+                  alt: "Panoramic yacht salon view of Ain Dubai at sunset",
+                  eyebrow: "Panoramic Interiors",
+                  title: "Sunset Salon Views",
+                  desc: "Framed ocean horizons from bespoke Al Shaali Marine lounges.",
+                },
+                {
+                  image: "/media/alshaali-showcase/hero-atlantis-royal.jpg",
+                  alt: "Luxury yacht cruising past Atlantis The Royal, Dubai",
+                  eyebrow: "Dubai & UAE",
+                  title: "Arabian Gulf Cruising",
+                  desc: "Effortless coastal passages past iconic Dubai landmarks.",
+                },
+                {
+                  image: "/media/alshaali-showcase/gallery-05.jpg",
+                  alt: "AS Magellan 40 aerial deck view",
+                  eyebrow: "Since 1965 · Ajman",
+                  title: "Bespoke UAE Craft",
+                  desc: "Handbuilt luxury yachts, offshore consoles, and custom refits.",
+                },
+              ].map((card, idx) => (
                 <div
                   key={idx}
                   className="lp-feature-card cursor-default select-none"
                 >
-                  <div className="relative w-full h-24 rounded-lg overflow-hidden">
+                  <div className="relative w-full h-24 rounded-[14px] overflow-hidden">
                     <Image
                       src={card.image}
                       alt={card.alt}
@@ -464,335 +464,341 @@ export default function LaPausaHomeExperience({
                     />
                   </div>
                   <div>
-                    <p className="text-[9.5px] uppercase tracking-[0.22em] text-[#e8af69] font-semibold">
+                    <p className="font-luxurySans text-[10px] uppercase tracking-[0.18em] text-[#ffc261] font-medium">
                       {card.eyebrow}
                     </p>
-                    <p className="font-luxurySerif text-base text-white leading-tight mt-0.5">
+                    <p className="font-luxurySans text-[13px] font-normal text-white leading-tight mt-0.5">
                       {card.title}
                     </p>
-                    <p className="font-luxurySans text-[11px] text-white/75 leading-snug mt-1 line-clamp-2">
+                    <p className="font-luxurySans font-light text-[10.5px] text-white/90 leading-[1.35] mt-1 line-clamp-2">
                       {card.desc}
                     </p>
                   </div>
                 </div>
               ))}
-          </div>
+            </div>
 
-          <div className="lg:text-right">
-            <h1 className="font-luxurySerif text-4xl sm:text-5xl xl:text-[58px] font-normal leading-[1.06] text-white mb-4">
-              <span className="block">{heroTitle1}</span>
-              <span className="block italic text-[#e8af69]">{heroTitle2}</span>
-            </h1>
-            <p className="font-luxurySans text-xs sm:text-sm text-white/80 leading-relaxed max-w-md lg:ms-auto mb-5">
-              {heroBody}
-            </p>
-            <a
-              href={heroPrimaryHref}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#001a2f] hover:bg-[#e8af69] hover:text-[#000c18] text-xs font-medium tracking-[0.16em] uppercase transition-colors"
-            >
-              <span>{heroPrimaryLabel}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            <div className="lg:text-right">
+              <h1 className="font-luxurySerif italic font-medium text-[28px] sm:text-[34px] xl:text-[40px] leading-[1.15] text-white mb-[18px]">
+                <span className="block">{heroTitle1}</span>
+                <span className="block">{heroTitle2}</span>
+              </h1>
+              <p className="font-luxurySans font-light text-[15px] sm:text-[18px] xl:text-[20px] text-white leading-[1.5] max-w-[490px] lg:ms-auto mb-5">
+                {heroBody}
+              </p>
+              <a
+                href={heroPrimaryHref}
+                className="inline-flex items-center gap-2 px-[34px] py-[13px] rounded-full bg-white text-[rgba(0,26,47,0.88)] hover:opacity-90 text-[15px] font-medium transition-all"
+              >
+                <span>{heroPrimaryLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
-      </div>
-    </section>
+        </section>
       </div >
 
-    {/* ============ 2, 3, 4. BLURRED QUOTE LINES -> STICKY ACCORDION -> 3x3 MOSAIC ZOOM-OUT ============ */ }
-    < div ref = { journeyScrollRef } className = "lp-journey-scroll" >
-      <section className="lp-journey">
-        {/* Surrounding 3x3 Mosaic Grid */}
-        <div ref={mosaicGridRef} className="lp-mosaic-grid">
-          {mosaicTiles.slice(0, 4).map((src, i) => (
-            <div key={i} className="lp-mosaic-tile">
-              <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
-            </div>
-          ))}
-          <div />
-          {mosaicTiles.slice(4, 8).map((src, i) => (
-            <div key={`b-${i}`} className="lp-mosaic-tile">
-              <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-
-        {/* Scaling Center Stage */}
-        <div ref={journeyStageRef} className="lp-journey-stage">
-          <div className="lp-journey__video-wrap">
-            <video
-              ref={journeyVideoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={journeyPosterUrl}
-              className="lp-journey__video"
-            >
-              <source src={journeyVideoUrl} type="video/mp4" />
-            </video>
-            <div className="lp-journey__scrim" />
+      {/* ============ 2, 3, 4. BLURRED QUOTE LINES -> STICKY ACCORDION -> 3x3 MOSAIC ZOOM-OUT ============ */}
+      < div ref={journeyScrollRef} className="lp-journey-scroll" >
+        <section className="lp-journey">
+          {/* Surrounding 3x3 Mosaic Grid */}
+          <div ref={mosaicGridRef} className="lp-mosaic-grid">
+            {mosaicTiles.slice(0, 4).map((src, i) => (
+              <div key={i} className="lp-mosaic-tile">
+                <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
+              </div>
+            ))}
+            <div />
+            {mosaicTiles.slice(4, 8).map((src, i) => (
+              <div key={`b-${i}`} className="lp-mosaic-tile">
+                <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
+              </div>
+            ))}
           </div>
 
-          {/* Section 2: Sequential Line-by-Line Italic Quote Reveal */}
-          {journeyPhase < 3 && (
-            <div className="lp-journey__lines w-full h-40">
-              <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white ${journeyPhase === 0 ? "is-active" : ""}`}>
-                “Crafted in the Arabian Gulf since 1965.”
-              </p>
-              <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white ${journeyPhase === 1 ? "is-active" : ""}`}>
-                “Some voyages are about reaching a harbour.”
-              </p>
-              <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-[#e8af69] ${journeyPhase === 2 ? "is-active" : ""}`}>
-                “Others are about commanding the horizon.”
-              </p>
+          {/* Scaling Center Stage */}
+          <div ref={journeyStageRef} className="lp-journey-stage">
+            <div className="lp-journey__video-wrap">
+              <video
+                ref={journeyVideoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster={journeyPosterUrl}
+                className="lp-journey__video"
+              >
+                <source src={journeyVideoUrl} type="video/mp4" />
+              </video>
+              <div className={`lp-journey__scrim ${journeyPhase === 3 ? "is-glassy" : ""}`} />
             </div>
-          )}
 
-          {/* Section 3: Sticky Interactive 5-Item Accordion Showcase */}
-          <div className={`lp-reel ${journeyPhase === 3 ? "is-active" : ""}`}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-5 rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/15 px-6 py-2 shadow-2xl">
-                {reelItems.map((item, idx) => {
-                  const isOpen = idx === activeReelIdx;
-                  const isLast = idx === reelItems.length - 1;
-                  return (
-                    <div
-                      key={idx}
-                      className={`${!isLast ? "border-b border-white/15" : ""
-                        } transition-colors ${isOpen ? "border-[#e8af69]/60" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => selectReel(idx)}
-                        className="w-full py-3.5 flex items-center justify-between text-left group"
+            {/* Section 2: Sequential Line-by-Line Italic Quote Reveal */}
+            {journeyPhase < 3 && (
+              <div className="lp-journey__lines w-full h-40">
+                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 0 ? "is-active" : ""}`}>
+                  “Crafted in the Arabian Gulf since 1965.”
+                </p>
+                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 1 ? "is-active" : ""}`}>
+                  “Some voyages are about reaching a harbour.”
+                </p>
+                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 2 ? "is-active" : ""}`}>
+                  “Others are about commanding the horizon.”
+                </p>
+              </div>
+            )}
+
+            {/* Section 3: Sticky Interactive 5-Item Accordion Showcase */}
+            <div className={`lp-reel ${journeyPhase === 3 ? "is-active" : ""}`}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div className="lg:col-span-5 rounded-[18px] bg-white/[0.10] backdrop-blur-[22px] border border-white/[0.24] overflow-hidden shadow-2xl">
+                  {reelItems.map((item, idx) => {
+                    const isOpen = idx === activeReelIdx;
+                    const isLast = idx === reelItems.length - 1;
+                    return (
+                      <div
+                        key={idx}
+                        className={!isLast ? "border-b border-white/[0.15]" : ""}
                       >
-                        <span
-                          className={`font-luxurySans text-base sm:text-lg font-medium transition-colors ${isOpen ? "text-white" : "text-white/75 group-hover:text-white"
-                            }`}
+                        <button
+                          type="button"
+                          onClick={() => selectReel(idx)}
+                          className="w-full py-3.5 px-5 flex items-center justify-between text-left group hover:bg-white/[0.08] transition-colors"
                         >
-                          {item.title}
-                        </span>
-                        <span
-                          className={`w-2 h-2 rounded-full transition-colors ${isOpen ? "bg-[#e8af69]" : "bg-white/30"
-                            }`}
-                        />
-                      </button>
-                      <div className={`lp-reel-item__body ${isOpen ? "is-open" : ""}`}>
-                        <div className="lp-reel-item__inner">
-                          <div className="pb-4">
-                            <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/15">
-                              <Image
-                                src={item.image}
-                                alt={item.title}
-                                fill
-                                sizes="400px"
-                                className="object-cover"
-                              />
+                          <span className="font-luxurySans font-semibold text-[14px] sm:text-[17px] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
+                            {item.title}
+                          </span>
+                          <span
+                            className={`w-2 h-2 rounded-full transition-all duration-300 ${isOpen ? "bg-white scale-[1.6]" : "bg-white/50"
+                              }`}
+                          />
+                        </button>
+                        <div className={`lp-reel-item__body ${isOpen ? "is-open" : ""}`}>
+                          <div className="lp-reel-item__inner">
+                            <div className="px-5 pb-4">
+                              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/20">
+                                <Image
+                                  src={item.image}
+                                  alt={item.title}
+                                  fill
+                                  sizes="400px"
+                                  className="object-cover"
+                                />
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Right Detail Panel with 2x2 Spec Grid */}
-              <div className="lg:col-span-7 lg:pl-6 overflow-hidden">
-                <div
-                  key={`${activeReelIdx}-${reelDir}`}
-                  className={
-                    reelDir === "up"
-                      ? "lp-reel-panel--up"
-                      : "lp-reel-panel--down"
-                  }
-                >
-                  <p className="font-luxurySans text-[10.5px] uppercase tracking-[0.26em] text-[#e8af69] mb-2">
-                    {activeReel.eyebrow}
-                  </p>
-                  <h2 className="font-luxurySerif italic text-3xl sm:text-5xl text-white leading-tight mb-4">
-                    {activeReel.heading}
-                  </h2>
-                  <p className="font-luxurySans text-sm sm:text-base text-white/85 leading-relaxed mb-7 max-w-xl">
-                    {activeReel.copy}
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-5 border-y border-white/15 py-5 mb-7 max-w-lg">
-                    {activeReel.specs.map((sp, i) => (
-                      <div key={i}>
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-white/60 block">
-                          {sp.label}
-                        </span>
-                        <span className="font-luxurySerif text-xl text-white mt-0.5 block">
-                          {sp.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    href={activeReel.href}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e8af69] text-[#000c18] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#ffc261] transition-colors"
-                  >
-                    <span>{activeReel.cta}</span>
-                    <ArrowRight className={`w-3.5 h-3.5 ${isAr ? "rotate-180" : ""}`} />
-                  </Link>
+                    );
+                  })}
                 </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Section 4: Blur-to-Focus Headline + Full view / Overview Toggle */}
-          {journeyPhase === 4 && (
-            <div className="relative z-20 text-center max-w-3xl mx-auto">
-              <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white mb-6">
-                Every corner of her, considered.
-              </p>
-              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                <button
-                  type="button"
-                  onClick={() => setMosaicView("full")}
-                  className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "full" ? "bg-white text-[#000c18] font-semibold" : "text-white/80"
-                    }`}
-                >
-                  Full view
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMosaicView("over")}
-                  className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "over" ? "bg-white text-[#000c18] font-semibold" : "text-white/80"
-                    }`}
-                >
-                  Overview
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div ref={mosaicCaptionRef} className="lp-mosaic-caption px-6">
-          <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-lg">
-            A whole horizon, one vessel at a time.
-          </p>
-        </div>
-      </section>
-      </div >
-
-    {/* ============ 5. INTERACTIVE DESTINATION / FLEET SPLIT SWITCHER ============ */ }
-    < div ref = { anchorScrollRef } id = "anchorages" className = "lp-anchor-scroll" >
-      <section className="lp-anchor">
-        <div className="max-w-[1500px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5 space-y-8">
-            <div>
-              <p className="font-luxurySans text-[11px] uppercase tracking-[0.24em] text-[#001a2f]/60 mb-2">
-                {comfortableBoats?.tagline || "Signature Fleet Selection"}
-              </p>
-              <h2 className="font-luxurySerif text-3xl sm:text-4xl text-[#001a2f] leading-tight mb-3">
-                {comfortableBoats?.title || "The Most Comfortable Boats."}
-              </h2>
-              <p className="font-luxurySans text-sm text-[#001a2f]/80 leading-relaxed max-w-md">
-                {comfortableBoats?.subtitle ||
-                  "Handcrafted in Ajman across luxury flybridge yachts, tactical center consoles, and passenger cruisers."}
-              </p>
-            </div>
-
-            <ul className="space-y-3 border-l-2 border-[#001a2f]/15 pl-6">
-              {boats.map((boat, idx) => {
-                const isActive = idx === activeBoatIdx % boats.length;
-                return (
-                  <li key={boat.id || idx}>
-                    <button
-                      type="button"
-                      onClick={() => selectBoat(idx)}
-                      className={`text-left font-luxurySerif text-2xl sm:text-3xl transition-all duration-300 ${isActive
-                          ? "text-[#001a2f] font-medium scale-[1.03] origin-left"
-                          : "text-[#001a2f]/30 hover:text-[#001a2f]/65"
-                        }`}
-                    >
-                      {boat.name}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {boats.map((boat, idx) => (
-                <button
-                  key={boat.id || idx}
-                  type="button"
-                  onClick={() => selectBoat(idx)}
-                  className={`px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] transition-colors ${idx === activeBoatIdx % boats.length
-                      ? "bg-[#001a2f] text-white"
-                      : "bg-white/75 text-[#001a2f]/75 hover:bg-white"
-                    }`}
-                >
-                  {boat.lengthLabel || boat.badge}
-                </button>
-              ))}
-              {comfortableBoats?.viewAllHref && (
-                <Link
-                  href={comfortableBoats.viewAllHref}
-                  className="ml-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#001a2f] hover:text-[#e8af69] transition-colors"
-                >
-                  <span>{comfortableBoats?.viewAllLabel || "Explore Full Fleet"}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden shadow-2xl bg-[#001a2f]">
-              {boats.map((boat, idx) => {
-                const isActive = idx === activeBoatIdx % boats.length;
-                const isPrev = idx === prevBoatIdx % boats.length && !isActive;
-                return (
+                {/* Right Detail Panel with 2x2 Spec Grid */}
+                <div className="lg:col-span-7 overflow-hidden rounded-[18px] bg-white/[0.10] backdrop-blur-[22px] border border-white/[0.24] p-7 sm:p-10 shadow-2xl">
                   <div
-                    key={boat.id || idx}
-                    className={`lp-anchor__img-layer ${isActive ? "is-active" : isPrev ? "is-prev" : ""
-                      }`}
+                    key={`${activeReelIdx}-${reelDir}`}
+                    className={
+                      reelDir === "up"
+                        ? "lp-reel-panel--up"
+                        : "lp-reel-panel--down"
+                    }
                   >
-                    <Image
-                      src={boat.imageUrl || "/media/yachts/asmaraty-77.jpg"}
-                      alt={boat.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#000c18]/80 via-transparent to-transparent" />
-                  </div>
-                );
-              })}
-
-              <div className="relative z-10 h-full flex items-end justify-end p-5 sm:p-8 pointer-events-none">
-                <div className="pointer-events-auto max-w-md bg-white/90 backdrop-blur-md text-[#001a2f] p-5 rounded-xl shadow-lg flex items-start gap-4">
-                  <Anchor className="w-5 h-5 text-[#e8af69] flex-shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#001a2f]/60 block">
-                      {activeBoat.division} · {activeBoat.lengthLabel}
-                    </span>
-                    <p className="font-luxurySans text-xs text-[#001a2f]/85 mt-1 leading-relaxed">
-                      {activeBoat.description}
+                    <p className="font-luxurySans text-[11px] font-semibold uppercase tracking-[0.24em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] mb-[14px]">
+                      {activeReel.eyebrow}
                     </p>
+                    <h2 className="font-luxurySerif italic font-medium text-[26px] sm:text-[34px] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)] leading-[1.25] mb-[14px]">
+                      {activeReel.heading}
+                    </h2>
+                    <p className="font-luxurySans font-normal text-[14px] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] leading-[1.7] mb-6 max-w-[46ch]">
+                      {activeReel.copy}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-x-9 gap-y-4 border-y border-white/25 py-5 mb-7 max-w-[46ch]">
+                      {activeReel.specs.map((sp, i) => (
+                        <div key={i}>
+                          <span className="font-luxurySans text-[10px] font-medium uppercase tracking-[0.2em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] block">
+                            {sp.label}
+                          </span>
+                          <span className="font-luxurySans text-[15px] font-semibold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] mt-1 block">
+                            {sp.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
                     <Link
-                      href={activeBoat.href || `/yachts/${activeBoat.slug}`}
-                      className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#001a2f] hover:text-[#e8af69] mt-3"
+                      href={activeReel.href}
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#000c18] text-[13px] font-semibold hover:bg-[#e8af69] transition-colors shadow-lg"
                     >
-                      <span>Explore Yacht</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span>{activeReel.cta}</span>
+                      <ArrowRight className={`w-3.5 h-3.5 ${isAr ? "rotate-180" : ""}`} />
                     </Link>
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Section 4: Blur-to-Focus Headline + Full view / Overview Toggle */}
+            {journeyPhase === 4 && (
+              <div className="relative z-20 text-center max-w-3xl mx-auto">
+                <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] mb-6">
+                  Every corner of her, considered.
+                </p>
+                <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25">
+                  <button
+                    type="button"
+                    onClick={() => setMosaicView("full")}
+                    className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "full" ? "bg-white text-[#000c18] font-semibold" : "text-white"
+                      }`}
+                  >
+                    Full view
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMosaicView("over")}
+                    className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "over" ? "bg-white text-[#000c18] font-semibold" : "text-white"
+                      }`}
+                  >
+                    Overview
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-        </div>
-      </section>
+
+          <div ref={mosaicCaptionRef} className="lp-mosaic-caption px-6">
+            <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-lg">
+              A whole horizon, one vessel at a time.
+            </p>
+          </div>
+        </section>
       </div >
 
-    {/* ============ 6. AERIAL CLOSING CTA ============ */ }
-    < section id = "contact" className = "relative py-28 lg:py-36 bg-[#000c18] text-white overflow-hidden text-center" >
+      {/* ============ 5. INTERACTIVE DESTINATION / FLEET SPLIT SWITCHER ============ */}
+      <div ref={anchorScrollRef} id="anchorages" className="lp-anchor-scroll">
+        <section className="lp-anchor">
+          <div className="max-w-[1500px] mx-auto w-full flex flex-col lg:flex-row gap-[clamp(12px,1.4vw,22px)] lg:h-[min(80vh,720px)]">
+            {/* Left Cream Info Card (#efeae1) */}
+            <div className="w-full lg:w-[42%] lg:flex-[0_0_42%] rounded-[22px] bg-[#efeae1] text-[rgba(0,26,47,0.88)] relative flex flex-col justify-between p-7 sm:p-10 min-h-[380px] lg:min-h-0 overflow-hidden">
+              {/* Top Centered Eyebrow & Intro */}
+              <div className="text-center max-w-[440px] mx-auto pt-1 sm:pt-2">
+                <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[rgba(0,26,47,0.55)]">
+                  {comfortableBoats?.tagline || "Signature Fleet Selection"}
+                </p>
+                <p className="font-luxurySans font-light text-[12px] sm:text-[13.5px] text-[rgba(0,26,47,0.55)] leading-[1.6] mt-3.5">
+                  {comfortableBoats?.subtitle ||
+                    "Handcrafted in Ajman across luxury flybridge yachts, tactical center consoles, and passenger cruisers."}
+                </p>
+              </div>
+
+              {/* Center 3-Row Vertical Wheel */}
+              <div className="lp-anchor__wheel my-6 lg:my-0">
+                <ul
+                  className="lp-anchor__names"
+                  style={{
+                    transform: `translateY(calc(${1 - (activeBoatIdx % boats.length)} * var(--anchor-row)))`,
+                  }}
+                >
+                  {boats.map((boat, idx) => {
+                    const activeIdx = activeBoatIdx % boats.length;
+                    const isActive = idx === activeIdx;
+                    const isNear = Math.abs(idx - activeIdx) === 1;
+                    return (
+                      <li
+                        key={boat.id || idx}
+                        className="lp-anchor__name text-center"
+                        style={{
+                          opacity: isActive ? 1 : isNear ? 0.22 : 0,
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => selectBoat(idx)}
+                          className="font-luxurySerif font-medium text-[24px] sm:text-[34px] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
+                        >
+                          {boat.name}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              {/* Bottom Flat Uppercase Tabs */}
+              <div className="flex items-center justify-between gap-2 pt-2">
+                {boats.map((boat, idx) => {
+                  const isActive = idx === activeBoatIdx % boats.length;
+                  return (
+                    <button
+                      key={boat.id || idx}
+                      type="button"
+                      onClick={() => selectBoat(idx)}
+                      className={`font-luxurySans text-[9px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] whitespace-nowrap transition-opacity duration-300 ${isActive
+                        ? "text-[rgba(0,26,47,0.9)] opacity-100"
+                        : "text-[rgba(0,26,47,0.88)] opacity-40 hover:opacity-75"
+                        }`}
+                    >
+                      {boat.badge || boat.lengthLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Full-Height Yacht Image Card */}
+            <div className="w-full lg:flex-1 h-[420px] lg:h-full">
+              <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#001a2f]">
+                {boats.map((boat, idx) => {
+                  const isActive = idx === activeBoatIdx % boats.length;
+                  const isPrev = idx === prevBoatIdx % boats.length && !isActive;
+                  return (
+                    <div
+                      key={boat.id || idx}
+                      className={`lp-anchor__img-layer ${isActive ? "is-active" : isPrev ? "is-prev" : ""}`}
+                    >
+                      <Image
+                        src={boat.imageUrl || "/media/yachts/asmaraty-77.jpg"}
+                        alt={boat.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#000c18]/55 via-transparent to-transparent" />
+                    </div>
+                  );
+                })}
+
+                {/* Frosted-Glass Bottom-Right Overlay Box */}
+                <div className="relative z-10 h-full flex items-end justify-end p-5 sm:p-7 pointer-events-none">
+                  <div className="pointer-events-auto w-full max-w-[360px] min-h-[168px] rounded-[18px] bg-white/[0.14] backdrop-blur-xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+                    <div className="flex items-center justify-between">
+                      <Anchor className="w-5 h-5 text-white/90" />
+                      <span className="font-luxurySans text-[10px] uppercase tracking-[0.2em] text-white/75">
+                        {activeBoat.division} · {activeBoat.lengthLabel}
+                      </span>
+                    </div>
+                    <div className="mt-5">
+                      <p className="font-luxurySans font-light text-[12.5px] sm:text-[13.5px] text-white/95 leading-[1.55]">
+                        {activeBoat.description}
+                      </p>
+                      <Link
+                        href={activeBoat.href || `/yachts/${activeBoat.slug}`}
+                        className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-[#ffc261] hover:text-white mt-3 transition-colors"
+                      >
+                        <span>Explore Yacht</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ============ 6. AERIAL CLOSING CTA ============ */}
+      < section id="contact" className="relative py-28 lg:py-36 bg-[#000c18] text-white overflow-hidden text-center" >
         <video
           key={ctaVideo}
           autoPlay

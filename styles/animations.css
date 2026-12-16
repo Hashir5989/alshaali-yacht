@@ -90,10 +90,11 @@
   50% { opacity: 1; transform: scale(1.15); }
 }
 
-/* Section 1: 400vh Scroll-Scrubbed Hero */
+/* Section 1: 480vh Scroll-Scrubbed Hero (last 100vh stays pinned under rising Section 2 shutter) */
 .lp-hero-scroll {
   position: relative;
-  height: 400vh;
+  z-index: 1;
+  height: 480vh;
   width: 100%;
   background: var(--lp-navy-950);
 }
@@ -224,9 +225,12 @@
 /* Sections 2, 3, 4: Pinned Journey + Reel + 3x3 Mosaic Zoom-Out */
 .lp-journey-scroll {
   position: relative;
-  height: 820vh;
+  z-index: 5;
+  height: 900vh;
   width: 100%;
+  margin-top: -100vh;
   background: var(--lp-navy-950);
+  box-shadow: 0 -24px 60px rgba(0, 12, 24, 0.55);
 }
 
 .lp-journey {
@@ -414,10 +418,13 @@
 /* Section 5: Interactive Destination / Anchorage Split Switcher */
 .lp-anchor-scroll {
   position: relative;
-  height: 360vh;
+  z-index: 10;
+  height: 380vh;
   width: 100%;
+  margin-top: -100vh;
   background: var(--lp-navy-950);
   color: var(--lp-text-dark);
+  box-shadow: 0 -24px 60px rgba(0, 12, 24, 0.55);
 }
 
 .lp-anchor {

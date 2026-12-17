@@ -132,12 +132,7 @@
 .lp-hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 12, 24, 0.15) 0%,
-    rgba(0, 12, 24, 0.04) 45%,
-    rgba(0, 12, 24, 0.55) 100%
-  );
+  background: transparent;
   pointer-events: none;
 }
 

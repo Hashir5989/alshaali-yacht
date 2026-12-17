@@ -98,10 +98,113 @@ export default function LaPausaHomeExperience({
     sections.find((s) => s.sectionType === type)?.publishedData || null;
 
   const heroData = getSection("HERO");
+  const brandsData = getSection("BRAND_DIVISIONS");
   const aboutData = getSection("ABOUT_US");
   const shipyardData = getSection("SHIPYARD_REFIT");
   const chairmanData = getSection("CHAIRMAN");
   const ctaData = getSection("CTA_VIDEO");
+
+  const BRAND_DESCRIPTION_MAP = {
+    asmaraty:
+      "Flagship luxury superyachts crafted in Ajman from 50 to 130 feet, uniting sweeping flybridge decks, panoramic salons, and bespoke royal interiors.",
+    glory:
+      "Agile sport cruisers and coastal motor yachts engineered for effortless handling, sunlit social cockpits, and refined Arabian Gulf voyages.",
+    warrior:
+      "Deep-V tactical center consoles engineered for tournament offshore performance, stability, and confident open-water range.",
+    sysc:
+      "Full-service shipyard engineering, custom marine architecture, dry-dock modernization, and lifetime fleet support in Ajman, UAE.",
+  };
+
+  const DEFAULT_BRANDS = [
+    {
+      id: "asmaraty",
+      name: t("asmaraty_title") || "Asmaraty",
+      division: "Superyachts",
+      badge: t("asmaraty_badge") || "Superyachts & Custom Builds",
+      tagline: t("asmaraty_tagline") || "Life of Superyacht Luxury",
+      description: BRAND_DESCRIPTION_MAP.asmaraty,
+      logoUrl: "/assets/brand-asmaraty.png",
+      href: "/asmaraty",
+    },
+    {
+      id: "glory",
+      name: t("glory_title") || "Glory",
+      division: "Power Boats",
+      badge: t("glory_badge") || "High-Performance Cruisers",
+      tagline: t("glory_tagline") || "Power & Offshore Performance",
+      description: BRAND_DESCRIPTION_MAP.glory,
+      logoUrl: "/assets/brand-glory.png",
+      href: "/glory",
+    },
+    {
+      id: "warrior",
+      name: t("warrior_title") || "Warrior",
+      division: "Center Console",
+      badge: t("warrior_badge") || "Tournament Center Consoles",
+      tagline: t("warrior_tagline") || "Tactical Center Consoles",
+      description: BRAND_DESCRIPTION_MAP.warrior,
+      logoUrl: "/assets/brand-warrior.svg",
+      href: "/yachts",
+    },
+  ];
+
+  const BRAND_SHOWCASE_IMAGES = {
+    asmaraty: "/media/yachts/calm-sea.png",
+    glory: "/media/yachts/calm-sea.png",
+    warrior: "/media/yachts/calm-sea.png",
+    sysc: "/media/yachts/calm-sea.png",
+  };
+
+  const BRAND_SUBLABELS = {
+    asmaraty: "YACHTS",
+    glory: "POWER BOATS",
+    warrior: "CENTER CONSOLE",
+    sysc: "SHIPYARD & REFIT",
+  };
+
+  const brandItems = (
+    Array.isArray(brandsData?.items) && brandsData.items.length > 0
+      ? brandsData.items
+      : DEFAULT_BRANDS
+  ).map((b) => {
+    const key = String(b.id || b.name || "").toLowerCase();
+    const matchKey = key.includes("glory")
+      ? "glory"
+      : key.includes("warrior")
+      ? "warrior"
+      : key.includes("sysc")
+      ? "sysc"
+      : "asmaraty";
+    return {
+      ...b,
+      sublabel: b.division?.toUpperCase() || BRAND_SUBLABELS[matchKey],
+      logoUrl:
+        matchKey === "glory"
+          ? "/assets/brand-glory.svg"
+          : matchKey === "warrior"
+          ? "/assets/brand-warrior.svg"
+          : matchKey === "sysc"
+          ? "/assets/brand-sysc.webp"
+          : "/assets/brand-asmaraty.svg",
+      showcaseImageUrl:
+        b.imageUrl ||
+        BRAND_SHOWCASE_IMAGES[matchKey] ||
+        "/media/yachts/calm-sea.png",
+      description:
+        b.description ||
+        BRAND_DESCRIPTION_MAP[matchKey] ||
+        b.tagline ||
+        "Crafted in Ajman since 1965 with precision Arabian maritime engineering.",
+      href:
+        b.href && b.href !== "/#fleet"
+          ? b.href
+          : matchKey === "asmaraty"
+          ? "/asmaraty"
+          : matchKey === "glory"
+          ? "/glory"
+          : "/yachts",
+    };
+  });
 
   const videoUrl = heroData?.videoUrl || "/media/hero-yacht.mp4";
   const posterUrl =
@@ -220,7 +323,7 @@ export default function LaPausaHomeExperience({
       mosaicGridEl: mosaicGridRef.current,
       mosaicCaptionEl: mosaicCaptionRef.current,
       anchorScrollEl: anchorScrollRef.current,
-      frameCount: 270,
+      frameCount: 226,
       framePath: (n) => `/assets/frames/frame_${String(n).padStart(4, "0")}.webp`,
       onFramesProgress: (pct) => setLoadPct(pct),
       onFramesReady: () => setLoaderDone(true),
@@ -245,10 +348,10 @@ export default function LaPausaHomeExperience({
           return nextIdx;
         });
       },
-      anchorCount: boats.length,
+      anchorCount: brandItems.length,
     });
     return cleanup;
-  }, [aboutMilestoneVal, aboutMilestoneLbl, boats.length]);
+  }, [aboutMilestoneVal, aboutMilestoneLbl, brandItems.length]);
 
   const selectReel = (nextIdx) => {
     if (nextIdx !== activeReelIdx) {
@@ -361,7 +464,7 @@ export default function LaPausaHomeExperience({
   ];
 
   const activeReel = reelItems[activeReelIdx % reelItems.length];
-  const activeBoat = boats[activeBoatIdx % boats.length];
+  const activeBrand = brandItems[activeBoatIdx % brandItems.length] || brandItems[0];
 
   return (
     <div
@@ -674,7 +777,7 @@ export default function LaPausaHomeExperience({
         </section>
       </div >
 
-      {/* ============ 5. INTERACTIVE DESTINATION / FLEET SPLIT SWITCHER ============ */}
+      {/* ============ 5. INTERACTIVE BRAND DIVISIONS SPLIT SWITCHER ============ */}
       <div ref={anchorScrollRef} id="anchorages" className="lp-anchor-scroll">
         <section className="lp-anchor">
           <div className="max-w-[1500px] mx-auto w-full flex flex-col lg:flex-row gap-[clamp(12px,1.4vw,22px)] lg:h-[min(80vh,720px)]">
@@ -683,11 +786,12 @@ export default function LaPausaHomeExperience({
               {/* Top Centered Eyebrow & Intro */}
               <div className="text-center max-w-[440px] mx-auto pt-1 sm:pt-2">
                 <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[rgba(0,26,47,0.55)]">
-                  {comfortableBoats?.tagline || "Signature Fleet Selection"}
+                  {brandsData?.tagline || "Al Shaali Marine Group Divisions"}
                 </p>
                 <p className="font-luxurySans font-light text-[12px] sm:text-[13.5px] text-[rgba(0,26,47,0.55)] leading-[1.6] mt-3.5">
-                  {comfortableBoats?.subtitle ||
-                    "Handcrafted in Ajman across luxury flybridge yachts, tactical center consoles, and passenger cruisers."}
+                  {Array.isArray(brandsData?.subtitleLines) && brandsData.subtitleLines.length > 0
+                    ? brandsData.subtitleLines.join(" ")
+                    : "Our fleet encompasses specialized, world-class brands engineered for every maritime calling — superyachts, offshore cruisers, and tactical consoles."}
                 </p>
               </div>
 
@@ -696,16 +800,16 @@ export default function LaPausaHomeExperience({
                 <ul
                   className="lp-anchor__names"
                   style={{
-                    transform: `translateY(calc(${1 - (activeBoatIdx % boats.length)} * var(--anchor-row)))`,
+                    transform: `translateY(calc(${1 - (activeBoatIdx % brandItems.length)} * var(--anchor-row)))`,
                   }}
                 >
-                  {boats.map((boat, idx) => {
-                    const activeIdx = activeBoatIdx % boats.length;
+                  {brandItems.map((brand, idx) => {
+                    const activeIdx = activeBoatIdx % brandItems.length;
                     const isActive = idx === activeIdx;
                     const isNear = Math.abs(idx - activeIdx) === 1;
                     return (
                       <li
-                        key={boat.id || idx}
+                        key={brand.id || idx}
                         className="lp-anchor__name text-center"
                         style={{
                           opacity: isActive ? 1 : isNear ? 0.22 : 0,
@@ -714,9 +818,9 @@ export default function LaPausaHomeExperience({
                         <button
                           type="button"
                           onClick={() => selectBoat(idx)}
-                          className="font-luxurySerif font-medium text-[24px] sm:text-[34px] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
+                          className="font-luxurySerif font-medium text-[24px] sm:text-[36px] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
                         >
-                          {boat.name}
+                          {brand.name}
                         </button>
                       </li>
                     );
@@ -726,11 +830,11 @@ export default function LaPausaHomeExperience({
 
               {/* Bottom Flat Uppercase Tabs */}
               <div className="flex items-center justify-between gap-2 pt-2">
-                {boats.map((boat, idx) => {
-                  const isActive = idx === activeBoatIdx % boats.length;
+                {brandItems.map((brand, idx) => {
+                  const isActive = idx === activeBoatIdx % brandItems.length;
                   return (
                     <button
-                      key={boat.id || idx}
+                      key={brand.id || idx}
                       type="button"
                       onClick={() => selectBoat(idx)}
                       className={`font-luxurySans text-[9px] sm:text-[10.5px] font-medium uppercase tracking-[0.14em] whitespace-nowrap transition-opacity duration-300 ${isActive
@@ -738,54 +842,79 @@ export default function LaPausaHomeExperience({
                         : "text-[rgba(0,26,47,0.88)] opacity-40 hover:opacity-75"
                         }`}
                     >
-                      {boat.badge || boat.lengthLabel}
+                      {brand.name}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Right Full-Height Yacht Image Card */}
-            <div className="w-full lg:flex-1 h-[420px] lg:h-full">
+            {/* Right Full-Height Black Brand Logo + Luminous Ocean Visual + Glassy Box */}
+            <div className="w-full lg:flex-1 h-[440px] lg:h-full">
               <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#001a2f]">
-                {boats.map((boat, idx) => {
-                  const isActive = idx === activeBoatIdx % boats.length;
-                  const isPrev = idx === prevBoatIdx % boats.length && !isActive;
+                {brandItems.map((brand, idx) => {
+                  const isActive = idx === activeBoatIdx % brandItems.length;
+                  const isPrev = idx === prevBoatIdx % brandItems.length && !isActive;
                   return (
                     <div
-                      key={boat.id || idx}
-                      className={`lp-anchor__img-layer ${isActive ? "is-active" : isPrev ? "is-prev" : ""}`}
+                      key={brand.id || idx}
+                      className={`lp-anchor__img-layer flex flex-col items-center justify-center pb-44 sm:pb-52 px-8 ${
+                        isActive ? "is-active" : isPrev ? "is-prev" : ""
+                      }`}
                     >
                       <Image
-                        src={boat.imageUrl || "/media/yachts/asmaraty-77.jpg"}
-                        alt={boat.name}
+                        src={brand.showcaseImageUrl || "/media/yachts/calm-sea.png"}
+                        alt={brand.name}
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#000c18]/55 via-transparent to-transparent" />
+                      {/* Luminous upper mist for razor-sharp black logos transitioning into deep ocean below */}
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(248, 246, 242, 0.92) 0%, rgba(242, 238, 231, 0.72) 44%, rgba(0, 26, 47, 0.18) 72%, rgba(0, 12, 24, 0.48) 100%)",
+                        }}
+                      />
+
+                      {/* Crisp Monochrome Black Brand Emblem + Spaced Subtitle (matching PDF right panel) */}
+                      <div className="relative z-10 flex flex-col items-center text-center">
+                        <div className="relative w-56 sm:w-80 h-28 sm:h-40">
+                          <Image
+                            src={brand.logoUrl || "/assets/brand-asmaraty.svg"}
+                            alt={brand.logoAlt || `${brand.name} brand logo`}
+                            fill
+                            sizes="(max-width: 640px) 224px, 320px"
+                            className="object-contain brightness-0"
+                          />
+                        </div>
+                        <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#111111] mt-3">
+                          {brand.sublabel}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
 
-                {/* Frosted-Glass Bottom-Right Overlay Box */}
+                {/* Translucent Frosted-Glass Bottom-Right Box (Exact Screenshot Style) */}
                 <div className="relative z-10 h-full flex items-end justify-end p-5 sm:p-7 pointer-events-none">
-                  <div className="pointer-events-auto w-full max-w-[360px] min-h-[168px] rounded-[18px] bg-white/[0.14] backdrop-blur-xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
-                    <div className="flex items-center justify-between">
-                      <Anchor className="w-5 h-5 text-white/90" />
-                      <span className="font-luxurySans text-[10px] uppercase tracking-[0.2em] text-white/75">
-                        {activeBoat.division} · {activeBoat.lengthLabel}
+                  <div className="pointer-events-auto w-full max-w-[380px] min-h-[186px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+                    <div className="flex items-center justify-between gap-4">
+                      <Anchor className="w-5 h-5 text-white/95 flex-shrink-0" />
+                      <span className="font-luxurySans text-[10px] uppercase tracking-[0.2em] text-white/85">
+                        {activeBrand.badge || activeBrand.division}
                       </span>
                     </div>
                     <div className="mt-5">
-                      <p className="font-luxurySans font-light text-[12.5px] sm:text-[13.5px] text-white/95 leading-[1.55]">
-                        {activeBoat.description}
+                      <p className="font-luxurySans font-light text-[13px] sm:text-[13.5px] text-white/95 leading-[1.55]">
+                        {activeBrand.description}
                       </p>
                       <Link
-                        href={activeBoat.href || `/yachts/${activeBoat.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-[#ffc261] hover:text-white mt-3 transition-colors"
+                        href={activeBrand.href || "/yachts"}
+                        className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-white hover:text-[#ffc261] mt-3 transition-colors"
                       >
-                        <span>Explore Yacht</span>
+                        <span>Explore {activeBrand.name}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

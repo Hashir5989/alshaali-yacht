@@ -567,7 +567,7 @@ export default function LaPausaHomeExperience({
                     />
                   </div>
                   <div>
-                    <p className="font-luxurySans text-[10px] uppercase tracking-[0.18em] text-[#ffc261] font-medium">
+                    <p className="lp-feature-card__label font-luxurySans text-[10px] uppercase tracking-[0.18em] font-medium">
                       {card.eyebrow}
                     </p>
                     <p className="font-luxurySans text-[13px] font-normal text-white leading-tight mt-0.5">

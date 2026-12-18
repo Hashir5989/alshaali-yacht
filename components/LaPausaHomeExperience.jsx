@@ -581,12 +581,12 @@ export default function LaPausaHomeExperience({
               ))}
             </div>
 
-            <div className="lg:text-right">
+            <div className="lp-hero__copy lg:text-right">
               <h1 className="font-luxurySerif italic font-medium text-[28px] sm:text-[34px] xl:text-[40px] leading-[1.15] text-white mb-[18px]">
                 <span className="block">{heroTitle1}</span>
                 <span className="block">{heroTitle2}</span>
               </h1>
-              <p className="font-luxurySans font-light text-[15px] sm:text-[18px] xl:text-[20px] text-white leading-[1.5] max-w-[490px] lg:ms-auto mb-5">
+              <p className="font-luxurySans font-normal text-[15px] sm:text-[18px] xl:text-[20px] text-white leading-[1.5] max-w-[490px] lg:ms-auto mb-5">
                 {heroBody}
               </p>
               <a

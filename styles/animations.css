@@ -192,6 +192,13 @@
   }
 }
 
+.lp-hero__copy > :is(h1, p) {
+  text-shadow:
+    0 0 2px rgba(0, 10, 20, 0.95),
+    0 1px 5px rgba(0, 10, 20, 0.8),
+    0 3px 14px rgba(0, 10, 20, 0.55);
+}
+
 .lp-feature-strip {
   display: grid;
   grid-template-columns: 1fr;

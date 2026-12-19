@@ -251,7 +251,7 @@ const HOMEPAGE_SECTIONS = [
       eyebrow: "Al Shaali Marine Group · Gulf Yacht Manufacturer · Est. 1965",
       titleLine1: "Crafting Luxury,",
       titleLine2: "Navigating Innovation.",
-      body: "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.",
+      body: "Step aboard an Al Shaali yacht, handcrafted in Ajman for long sunny days on the Arabian Gulf and quiet evenings at anchor.",
       primaryCta: {
         label: "Explore 2026 Fleet",
         href: "#brands",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Anchor, ArrowRight, ArrowUpRight, PhoneCall } from "lucide-react";
+import { Anchor, ArrowRight, PhoneCall } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { initLaPausaAnimations } from "@/lib/animations";
 import "@/styles/animations.css";
@@ -64,19 +64,21 @@ export default function LaPausaHomeExperience({
   comfortableBoats = null,
   onOpenEnquiry,
 }) {
-  const { isAr, t } = useLanguage();
+  const { t } = useLanguage();
 
   const [loaderDone, setLoaderDone] = useState(false);
-  const [loadPct, setLoadPct] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0, visible: false });
 
-  const [journeyPhase, setJourneyPhase] = useState(0); // 0..2 lines, 3 reel, 4 headline, 5 mosaic
+  const journeyControls = useRef(null);
   const [activeReelIdx, setActiveReelIdx] = useState(0);
-  const [reelDir, setReelDir] = useState("down");
+  const [detailIdx, setDetailIdx] = useState(0);
+  useEffect(() => {
+    if (detailIdx === activeReelIdx) return;
+    const timer = setTimeout(() => setDetailIdx(activeReelIdx), 300);
+    return () => clearTimeout(timer);
+  }, [activeReelIdx, detailIdx]);
   const [activeBoatIdx, setActiveBoatIdx] = useState(0);
-  const [prevBoatIdx, setPrevBoatIdx] = useState(0);
-  const [mosaicView, setMosaicView] = useState("full"); // "full" | "over"
 
   const rootRef = useRef(null);
   const heroScrollRef = useRef(null);
@@ -177,15 +179,16 @@ export default function LaPausaHomeExperience({
       : "asmaraty";
     return {
       ...b,
+      brandKey: matchKey,
       sublabel: b.division?.toUpperCase() || BRAND_SUBLABELS[matchKey],
       logoUrl:
         matchKey === "glory"
-          ? "/assets/brand-glory.svg"
+          ? "/assets/glory-gold-showcase.png"
           : matchKey === "warrior"
           ? "/assets/brand-warrior.svg"
           : matchKey === "sysc"
           ? "/assets/brand-sysc.webp"
-          : "/assets/brand-asmaraty.svg",
+          : "/assets/asmaraty-showcase.png",
       showcaseImageUrl:
         b.imageUrl ||
         BRAND_SHOWCASE_IMAGES[matchKey] ||
@@ -212,12 +215,13 @@ export default function LaPausaHomeExperience({
     "/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg";
   const journeyVideoUrl = "/media/alshaali-showcase/as77-clip-2.mp4";
   const journeyPosterUrl = "/media/alshaali-showcase/as77-clip-2-poster.jpg";
-  const heroEyebrow = heroData?.eyebrow || "Al Shaali Marine";
   const heroLocationStamp = heroData?.locationStamp || "EST. 1965 · AJMAN, UAE";
   const heroScrollCue = heroData?.scrollCueLabel || "Scroll For Experience";
   const heroTitle1 = heroData?.titleLine1 || t("hero_title_line1");
   const heroTitle2 = heroData?.titleLine2 || t("hero_title_line2");
-  const heroBody = heroData?.body || t("hero_body");
+  // Use the shorter introduction for existing installs with the original seed copy.
+  const originalIntro = "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.";
+  const heroBody = heroData?.body?.trim() === originalIntro ? t("hero_body") : heroData?.body || t("hero_body");
   const heroPrimaryLabel = heroData?.primaryCta?.label || t("hero_btn_fleet");
   const heroPrimaryHref = heroData?.primaryCta?.href || "#anchorages";
   const heroSecondaryLabel = heroData?.secondaryCta?.label || t("hero_btn_inquiry");
@@ -307,7 +311,7 @@ export default function LaPausaHomeExperience({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Initialize vanilla 60fps requestAnimationFrame scroll choreography + 180-frame canvas scrub
+  // Initialize vanilla 60fps requestAnimationFrame scroll choreography + 360-frame canvas scrub
   useEffect(() => {
     const cleanup = initLaPausaAnimations({
       root: rootRef.current,
@@ -323,54 +327,45 @@ export default function LaPausaHomeExperience({
       mosaicGridEl: mosaicGridRef.current,
       mosaicCaptionEl: mosaicCaptionRef.current,
       anchorScrollEl: anchorScrollRef.current,
-      frameCount: 226,
+      frameCount: 360,
       framePath: (n) => `/assets/frames/frame_${String(n).padStart(4, "0")}.webp`,
-      onFramesProgress: (pct) => setLoadPct(pct),
       onFramesReady: () => setLoaderDone(true),
       specs: [
         { value: Number(String(aboutMilestoneVal).replace(/\D/g, "")) || 1965, suffix: "", label: aboutMilestoneLbl },
         { value: 60, suffix: "+", label: "Years Craft" },
         { value: 77, suffix: " FT", label: "Flagship Length" },
+        { value: brandItems.length, suffix: "", label: "Marine Brands" },
         { value: 100, suffix: "%", label: "Bespoke UAE Build" },
       ],
-      onJourneyPhaseChange: setJourneyPhase,
-      onReelIndexChange: (nextIdx) => {
-        setActiveReelIdx((prev) => {
-          if (nextIdx !== prev) {
-            setReelDir(nextIdx > prev ? "down" : "up");
-          }
-          return nextIdx;
-        });
-      },
-      onAnchorIndexChange: (nextIdx) => {
-        setActiveBoatIdx((prev) => {
-          if (prev !== nextIdx) setPrevBoatIdx(prev);
-          return nextIdx;
-        });
-      },
+      journeyControls,
+      onReelIndexChange: setActiveReelIdx,
+      onAnchorIndexChange: setActiveBoatIdx,
       anchorCount: brandItems.length,
     });
     return cleanup;
   }, [aboutMilestoneVal, aboutMilestoneLbl, brandItems.length]);
 
   const selectReel = (nextIdx) => {
+    journeyControls.current?.select(nextIdx);
     if (nextIdx !== activeReelIdx) {
-      setReelDir(nextIdx > activeReelIdx ? "down" : "up");
       setActiveReelIdx(nextIdx);
     }
   };
 
   const selectBoat = (nextIdx) => {
+    journeyControls.current?.brand(nextIdx);
     if (nextIdx !== activeBoatIdx) {
-      setPrevBoatIdx(activeBoatIdx);
       setActiveBoatIdx(nextIdx);
     }
   };
+
+  const loopPath = (name) => "/media/alshaali-showcase/loops/" + name + ".mp4";
 
   // 5 Interactive Accordion Showcase Items with 2x2 Spec Grid
   const reelItems = [
     {
       title: "Welcome aboard",
+      clip: loopPath("lounge"),
       eyebrow: `${aboutMilestoneVal} · ${aboutTagline}`,
       heading: aboutTitle,
       copy: aboutParagraphs[0],
@@ -386,6 +381,7 @@ export default function LaPausaHomeExperience({
     },
     {
       title: "Custom New Build",
+      clip: loopPath("bow"),
       eyebrow: shipyardData?.tagline || "Shipyard Engineering",
       heading: shipyardCaps[0]?.title || shipyardData?.title || "Custom New Build",
       copy: shipyardCaps[0]?.desc || shipyardData?.subtitle || t("shipyard_cap1_desc"),
@@ -401,6 +397,7 @@ export default function LaPausaHomeExperience({
     },
     {
       title: "Precision Helm & Refit",
+      clip: loopPath("helm"),
       eyebrow: shipyardData?.featureTitle || "Refit & Restoration",
       heading: shipyardCaps[1]?.title || "Dry Dock Modernization",
       copy:
@@ -419,6 +416,7 @@ export default function LaPausaHomeExperience({
     },
     {
       title: "Offshore & Twilight Cruising",
+      clip: loopPath("cruise"),
       eyebrow: boats[1]?.division || "Performance & Stability",
       heading: boats[1]?.name || "Dolphin 40 (Center Console)",
       copy:
@@ -453,17 +451,15 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    "/media/alshaali-showcase/collage-01.webp",
-    "/media/alshaali-showcase/collage-02.webp",
-    "/media/alshaali-showcase/collage-03.webp",
-    "/media/alshaali-showcase/collage-04.webp",
-    "/media/alshaali-showcase/collage-05.webp",
-    "/media/alshaali-showcase/collage-06.webp",
-    "/media/alshaali-showcase/collage-07.webp",
-    "/media/alshaali-showcase/collage-08.webp",
+    { x: -50, y: -100, video: loopPath("wake"), poster: "01" },
+    { x: 50, y: -100, video: loopPath("salon"), poster: "02" },
+    { x: -100, y: 0, video: loopPath("lounge"), poster: "04" },
+    { x: 100, y: 0, video: loopPath("bow"), poster: "05" },
+    { x: -50, y: 100, video: loopPath("cabin"), poster: "07" },
+    { x: 50, y: 100, video: "/media/alshaali-showcase/showcase-video.mp4", poster: "08" },
   ];
 
-  const activeReel = reelItems[activeReelIdx % reelItems.length];
+  const activeReel = reelItems[detailIdx % reelItems.length];
   const activeBrand = brandItems[activeBoatIdx % brandItems.length] || brandItems[0];
 
   return (
@@ -479,19 +475,8 @@ export default function LaPausaHomeExperience({
     >
       {/* Loading Curtain (#loader) */}
       <div id="loader" className={`lp-loader ${loaderDone ? "is-done" : ""}`} aria-hidden="true">
-        <div className="w-full max-w-xs text-center">
-          <p className="font-luxurySerif text-2xl sm:text-3xl tracking-[0.14em] uppercase text-white">
-            {heroEyebrow}
-          </p>
-          <p className="font-luxurySans text-[10px] tracking-[0.28em] uppercase text-[#e8af69] mt-1">
-            {heroLocationStamp}
-          </p>
-          <div className="lp-loader__track">
-            <span className="lp-loader__fill" style={{ width: `${loadPct}%` }} />
-          </div>
-          <p className="font-luxurySans text-[11px] tracking-[0.22em] text-white/60">
-            {loadPct}%
-          </p>
+        <div className="lp-loader__inner whitespace-nowrap font-luxurySerif font-medium text-[min(8vw,62px)] leading-none tracking-[0.1em] uppercase text-white">
+          Al Shaali Marine
         </div>
       </div>
 
@@ -508,7 +493,7 @@ export default function LaPausaHomeExperience({
         <span>{heroScrollCue}</span>
       </p>
 
-      {/* ============ 1. SCROLL-SCRUBBED 400vh HERO (<canvas id="heroCanvas">) ============ */}
+      {/* ============ 1. SCROLL-SCRUBBED HERO (<canvas id="heroCanvas">) ============ */}
       <div ref={heroScrollRef} className="lp-hero-scroll">
         <section className="lp-hero">
           <div className="lp-hero__bg" style={{ backgroundImage: "url('/assets/frames/frame_0001.webp')" }}>
@@ -534,30 +519,25 @@ export default function LaPausaHomeExperience({
                 {
                   image: "/media/alshaali-showcase/hero-ain-dubai.jpg",
                   alt: "Panoramic yacht salon view of Ain Dubai at sunset",
-                  eyebrow: "Panoramic Interiors",
                   title: "Sunset Salon Views",
-                  desc: "Framed ocean horizons from bespoke Al Shaali Marine lounges.",
                 },
                 {
                   image: "/media/alshaali-showcase/hero-atlantis-royal.jpg",
                   alt: "Luxury yacht cruising past Atlantis The Royal, Dubai",
-                  eyebrow: "Dubai & UAE",
-                  title: "Arabian Gulf Cruising",
-                  desc: "Effortless coastal passages past iconic Dubai landmarks.",
+                  title: "Dubai Cruising",
                 },
                 {
                   image: "/media/alshaali-showcase/gallery-05.jpg",
                   alt: "AS Magellan 40 aerial deck view",
-                  eyebrow: "Since 1965 · Ajman",
                   title: "Bespoke UAE Craft",
-                  desc: "Handbuilt luxury yachts, offshore consoles, and custom refits.",
+                  href: heroPrimaryHref,
                 },
               ].map((card, idx) => (
                 <div
                   key={idx}
-                  className="lp-feature-card cursor-default select-none"
+                  className="lp-feature-card"
                 >
-                  <div className="relative w-full h-24 rounded-[14px] overflow-hidden">
+                  <div className="relative w-full flex-1 min-h-0 rounded-[14px] overflow-hidden">
                     <Image
                       src={card.image}
                       alt={card.alt}
@@ -566,55 +546,37 @@ export default function LaPausaHomeExperience({
                       className="object-cover"
                     />
                   </div>
-                  <div>
-                    <p className="lp-feature-card__label font-luxurySans text-[10px] uppercase tracking-[0.18em] font-medium">
-                      {card.eyebrow}
-                    </p>
-                    <p className="font-luxurySans text-[13px] font-normal text-white leading-tight mt-0.5">
-                      {card.title}
-                    </p>
-                    <p className="font-luxurySans font-light text-[10.5px] text-white/90 leading-[1.35] mt-1 line-clamp-2">
-                      {card.desc}
-                    </p>
-                  </div>
+                  {card.href ? (
+                    <a href={card.href} title={heroPrimaryLabel}>{card.title}</a>
+                  ) : <p>{card.title}</p>}
                 </div>
               ))}
             </div>
 
-            <div className="lp-hero__copy lg:text-right">
-              <h1 className="font-luxurySerif italic font-medium text-[28px] sm:text-[34px] xl:text-[40px] leading-[1.15] text-white mb-[18px]">
-                <span className="block">{heroTitle1}</span>
-                <span className="block">{heroTitle2}</span>
+            <div className="lp-hero__copy">
+              <h1 className="font-luxurySerif italic font-normal text-[clamp(26px,3vw,36px)] leading-[1.15] text-white mb-[18px]">
+                <a href={heroPrimaryHref} title={heroPrimaryLabel}>
+                  <span className="block">{heroTitle1}</span>
+                  <span className="block">{heroTitle2}</span>
+                </a>
               </h1>
-              <p className="font-luxurySans font-normal text-[15px] sm:text-[18px] xl:text-[20px] text-white leading-[1.5] max-w-[490px] lg:ms-auto mb-5">
+              <p className="font-luxurySans font-light text-[clamp(14px,1.32vw,16px)] text-white leading-[1.4] text-balance max-w-[410px] ms-auto">
                 {heroBody}
               </p>
-              <a
-                href={heroPrimaryHref}
-                className="inline-flex items-center gap-2 px-[34px] py-[13px] rounded-full bg-white text-[rgba(0,26,47,0.88)] hover:opacity-90 text-[15px] font-medium transition-all"
-              >
-                <span>{heroPrimaryLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
         </section>
       </div >
 
-      {/* ============ 2, 3, 4. BLURRED QUOTE LINES -> STICKY ACCORDION -> 3x3 MOSAIC ZOOM-OUT ============ */}
+      {/* ============ 2, 3, 4. BLURRED QUOTE LINES -> STICKY ACCORDION -> STAGGERED MOSAIC ZOOM-OUT ============ */}
       < div ref={journeyScrollRef} className="lp-journey-scroll" >
         <section className="lp-journey">
-          {/* Surrounding 3x3 Mosaic Grid */}
+          {/* Six tiles around the playing center video */}
           <div ref={mosaicGridRef} className="lp-mosaic-grid">
-            {mosaicTiles.slice(0, 4).map((src, i) => (
-              <div key={i} className="lp-mosaic-tile">
-                <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
-              </div>
-            ))}
-            <div />
-            {mosaicTiles.slice(4, 8).map((src, i) => (
-              <div key={`b-${i}`} className="lp-mosaic-tile">
-                <Image src={src} alt="" fill sizes="33vw" className="object-cover" />
+            {mosaicTiles.map(({ x, y, video, poster }) => (
+              <div key={video} className="lp-mosaic-tile" style={{ left: x + "%", top: y + "%" }}>
+                <video muted loop playsInline preload="none" src={video}
+                  poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
               </div>
             ))}
           </div>
@@ -633,28 +595,36 @@ export default function LaPausaHomeExperience({
               >
                 <source src={journeyVideoUrl} type="video/mp4" />
               </video>
-              <div className={`lp-journey__scrim ${journeyPhase === 3 ? "is-glassy" : ""}`} />
+              <div className="lp-journey__scrim" />
             </div>
 
             {/* Section 2: Sequential Line-by-Line Italic Quote Reveal */}
-            {journeyPhase < 3 && (
-              <div className="lp-journey__lines w-full h-40">
-                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 0 ? "is-active" : ""}`}>
-                  “Crafted in the Arabian Gulf since 1965.”
-                </p>
-                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 1 ? "is-active" : ""}`}>
-                  “Some voyages are about reaching a harbour.”
-                </p>
-                <p className={`lp-journey__line font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] ${journeyPhase === 2 ? "is-active" : ""}`}>
-                  “Others are about commanding the horizon.”
-                </p>
-              </div>
-            )}
+            <div className="lp-journey__lines" aria-live="off">
+              <p className="lp-journey__line">
+                “Crafted in the Arabian Gulf since 1965.”
+              </p>
+              <p className="lp-journey__line">
+                “Some voyages are about reaching a harbour.”
+              </p>
+              <p className="lp-journey__line">
+                “Others are about commanding the horizon.”
+              </p>
+              <p className="lp-journey__line">Welcome aboard.</p>
+              <p className="lp-journey__line lp-journey__brand">
+                Al Shaali Marine
+                <span>{heroLocationStamp}</span>
+              </p>
+            </div>
 
             {/* Section 3: Sticky Interactive 5-Item Accordion Showcase */}
-            <div className={`lp-reel ${journeyPhase === 3 ? "is-active" : ""}`}>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                <div className="lg:col-span-5 rounded-[18px] bg-white/[0.10] backdrop-blur-[22px] border border-white/[0.24] overflow-hidden shadow-2xl">
+            <div className="lp-reel">
+              <div className="lp-reel__backdrops" aria-hidden="true">
+                {reelItems.map((item, idx) => (
+                  <Image key={item.title} src={item.image} alt="" fill sizes="100vw" className={idx === activeReelIdx ? "is-active" : ""} />
+                ))}
+              </div>
+              <div className="lp-reel__content">
+                <div className="lp-reel__list">
                   {reelItems.map((item, idx) => {
                     const isOpen = idx === activeReelIdx;
                     const isLast = idx === reelItems.length - 1;
@@ -665,29 +635,26 @@ export default function LaPausaHomeExperience({
                       >
                         <button
                           type="button"
-                          onClick={() => selectReel(idx)}
+                          aria-expanded={isOpen}
+                          onClick={() => selectReel(isOpen ? (idx + 1) % reelItems.length : idx)}
                           className="w-full py-3.5 px-5 flex items-center justify-between text-left group hover:bg-white/[0.08] transition-colors"
                         >
-                          <span className="font-luxurySans font-semibold text-[14px] sm:text-[17px] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
+                          <span className="font-luxurySans font-semibold text-[clamp(14px,1.25vw,17px)] text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
                             {item.title}
                           </span>
                           <span
-                            className={`w-2 h-2 rounded-full transition-all duration-300 ${isOpen ? "bg-white scale-[1.6]" : "bg-white/50"
+                            className={`w-2 h-2 rounded-full transition-all duration-300 ${isOpen ? "bg-[#ffc261] scale-[1.6]" : "bg-white/[.35]"
                               }`}
                           />
                         </button>
                         <div className={`lp-reel-item__body ${isOpen ? "is-open" : ""}`}>
                           <div className="lp-reel-item__inner">
                             <div className="px-5 pb-4">
-                              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-white/20">
-                                <Image
-                                  src={item.image}
-                                  alt={item.title}
-                                  fill
-                                  sizes="400px"
-                                  className="object-cover"
-                                />
-                              </div>
+                              {item.clip ? (
+                                <video muted loop playsInline preload="none" poster={item.image} src={item.clip} />
+                              ) : (
+                                <Image src={item.image} alt={item.title} width={854} height={480} sizes="50vw" />
+                              )}
                             </div>
                           </div>
                         </div>
@@ -697,98 +664,68 @@ export default function LaPausaHomeExperience({
                 </div>
 
                 {/* Right Detail Panel with 2x2 Spec Grid */}
-                <div className="lg:col-span-7 overflow-hidden rounded-[18px] bg-white/[0.10] backdrop-blur-[22px] border border-white/[0.24] p-7 sm:p-10 shadow-2xl">
-                  <div
-                    key={`${activeReelIdx}-${reelDir}`}
-                    className={
-                      reelDir === "up"
-                        ? "lp-reel-panel--up"
-                        : "lp-reel-panel--down"
-                    }
-                  >
-                    <p className="font-luxurySans text-[11px] font-semibold uppercase tracking-[0.24em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] mb-[14px]">
+                <div className="lp-reel__detail" data-changing={activeReelIdx !== detailIdx}>
+                  <div>
+                    <p className="font-luxurySans text-[11px] uppercase tracking-[0.24em] text-[#ffc261] mb-[14px]">
                       {activeReel.eyebrow}
                     </p>
-                    <h2 className="font-luxurySerif italic font-medium text-[26px] sm:text-[34px] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)] leading-[1.25] mb-[14px]">
-                      {activeReel.heading}
+                    <h2 className="font-luxurySerif italic font-medium text-[clamp(20px,1.9vw,32px)] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.5)] leading-[1.25] mb-[14px]">
+                      <Link href={activeReel.href} title={activeReel.cta} className="hover:underline">{activeReel.heading}</Link>
                     </h2>
-                    <p className="font-luxurySans font-normal text-[14px] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] leading-[1.7] mb-6 max-w-[46ch]">
+                    <p className="font-luxurySans font-normal text-[14px] text-white/[0.82] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] leading-[1.7] mb-6 max-w-[46ch]">
                       {activeReel.copy}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-x-9 gap-y-4 border-y border-white/25 py-5 mb-7 max-w-[46ch]">
+                    <div className="lp-reel__meta grid grid-cols-2 gap-x-9 gap-y-4 max-w-[46ch]">
                       {activeReel.specs.map((sp, i) => (
                         <div key={i}>
-                          <span className="font-luxurySans text-[10px] font-medium uppercase tracking-[0.2em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] block">
+                          <span className="font-luxurySans text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 block">
                             {sp.label}
                           </span>
-                          <span className="font-luxurySans text-[15px] font-semibold text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)] mt-1 block">
+                          <span className="font-luxurySans text-[15px] font-normal text-white mt-1 block">
                             {sp.value}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    <Link
-                      href={activeReel.href}
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#000c18] text-[13px] font-semibold hover:bg-[#e8af69] transition-colors shadow-lg"
-                    >
-                      <span>{activeReel.cta}</span>
-                      <ArrowRight className={`w-3.5 h-3.5 ${isAr ? "rotate-180" : ""}`} />
-                    </Link>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Section 4: Blur-to-Focus Headline + Full view / Overview Toggle */}
-            {journeyPhase === 4 && (
-              <div className="relative z-20 text-center max-w-3xl mx-auto">
-                <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] mb-6">
-                  Every corner of her, considered.
-                </p>
-                <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25">
-                  <button
-                    type="button"
-                    onClick={() => setMosaicView("full")}
-                    className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "full" ? "bg-white text-[#000c18] font-semibold" : "text-white"
-                      }`}
-                  >
-                    Full view
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMosaicView("over")}
-                    className={`px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] transition-colors ${mosaicView === "over" ? "bg-white text-[#000c18] font-semibold" : "text-white"
-                      }`}
-                  >
-                    Overview
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
 
-          <div ref={mosaicCaptionRef} className="lp-mosaic-caption px-6">
-            <p className="font-luxurySerif italic text-3xl sm:text-5xl text-white drop-shadow-lg">
-              A whole horizon, one vessel at a time.
-            </p>
+          <div ref={mosaicCaptionRef} className="lp-mosaic-caption">
+            {["A whole horizon, one vessel at a time.", "Every corner of her, considered."].map((title) => (
+              <p key={title}>
+                {title.split(" ").map((word, index, words) => (
+                  <span key={index}>{word}{index < words.length - 1 ? " " : ""}</span>
+                ))}
+              </p>
+            ))}
           </div>
+
+          <div className="lp-mosaic-controls">
+            <button type="button" onClick={() => journeyControls.current?.view(false)}>Full view</button>
+            <button type="button" onClick={() => journeyControls.current?.view(true)}>Overview</button>
+          </div>
+
         </section>
       </div >
 
       {/* ============ 5. INTERACTIVE BRAND DIVISIONS SPLIT SWITCHER ============ */}
       <div ref={anchorScrollRef} id="anchorages" className="lp-anchor-scroll">
         <section className="lp-anchor">
-          <div className="max-w-[1500px] mx-auto w-full flex flex-col lg:flex-row gap-[clamp(12px,1.4vw,22px)] lg:h-[min(80vh,720px)]">
+          <div className="lp-anchor__stage max-w-[1500px] mx-auto w-full flex flex-col lg:flex-row gap-[clamp(12px,1.4vw,22px)] lg:h-[min(80vh,720px)]">
             {/* Left Cream Info Card (#efeae1) */}
             <div className="w-full lg:w-[42%] lg:flex-[0_0_42%] rounded-[22px] bg-[#efeae1] text-[rgba(0,26,47,0.88)] relative flex flex-col justify-between p-7 sm:p-10 min-h-[380px] lg:min-h-0 overflow-hidden">
               {/* Top Centered Eyebrow & Intro */}
               <div className="text-center max-w-[440px] mx-auto pt-1 sm:pt-2">
-                <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[rgba(0,26,47,0.55)]">
+                <p className="font-luxurySans text-[clamp(9.5px,0.7vw,12px)] font-medium uppercase tracking-[0.22em] text-[rgba(0,26,47,0.55)]">
                   {brandsData?.tagline || "Al Shaali Marine Group Divisions"}
                 </p>
-                <p className="font-luxurySans font-light text-[12px] sm:text-[13.5px] text-[rgba(0,26,47,0.55)] leading-[1.6] mt-3.5">
+                <p className="font-luxurySans font-light text-[clamp(11.5px,0.85vw,14px)] text-[rgba(0,26,47,0.5)] leading-[1.6] mt-3.5">
                   {Array.isArray(brandsData?.subtitleLines) && brandsData.subtitleLines.length > 0
                     ? brandsData.subtitleLines.join(" ")
                     : "Our fleet encompasses specialized, world-class brands engineered for every maritime calling — superyachts, offshore cruisers, and tactical consoles."}
@@ -796,7 +733,7 @@ export default function LaPausaHomeExperience({
               </div>
 
               {/* Center 3-Row Vertical Wheel */}
-              <div className="lp-anchor__wheel my-6 lg:my-0">
+              <div className="lp-anchor__wheel">
                 <ul
                   className="lp-anchor__names"
                   style={{
@@ -818,7 +755,7 @@ export default function LaPausaHomeExperience({
                         <button
                           type="button"
                           onClick={() => selectBoat(idx)}
-                          className="font-luxurySerif font-medium text-[24px] sm:text-[36px] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
+                          className="font-luxurySerif font-medium text-[clamp(24px,2.5vw,40px)] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
                         >
                           {brand.name}
                         </button>
@@ -853,13 +790,12 @@ export default function LaPausaHomeExperience({
             <div className="w-full lg:flex-1 h-[440px] lg:h-full">
               <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#001a2f]">
                 {brandItems.map((brand, idx) => {
-                  const isActive = idx === activeBoatIdx % brandItems.length;
-                  const isPrev = idx === prevBoatIdx % brandItems.length && !isActive;
+                  const shown = idx <= activeBoatIdx % brandItems.length;
                   return (
                     <div
                       key={brand.id || idx}
                       className={`lp-anchor__img-layer flex flex-col items-center justify-center pb-44 sm:pb-52 px-8 ${
-                        isActive ? "is-active" : isPrev ? "is-prev" : ""
+                        shown ? "is-active" : ""
                       }`}
                     >
                       <Image
@@ -869,27 +805,18 @@ export default function LaPausaHomeExperience({
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover"
                       />
-                      {/* Luminous upper mist for razor-sharp black logos transitioning into deep ocean below */}
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            "linear-gradient(180deg, rgba(248, 246, 242, 0.92) 0%, rgba(242, 238, 231, 0.72) 44%, rgba(0, 26, 47, 0.18) 72%, rgba(0, 12, 24, 0.48) 100%)",
-                        }}
-                      />
-
-                      {/* Crisp Monochrome Black Brand Emblem + Spaced Subtitle (matching PDF right panel) */}
+                      <div className="lp-anchor__logo-backdrop" aria-hidden="true" />
                       <div className="relative z-10 flex flex-col items-center text-center">
-                        <div className="relative w-56 sm:w-80 h-28 sm:h-40">
+                        <div className="relative lp-anchor__mark w-56 sm:w-80 h-28 sm:h-40" data-brand={brand.brandKey}>
                           <Image
-                            src={brand.logoUrl || "/assets/brand-asmaraty.svg"}
+                            src={brand.logoUrl}
                             alt={brand.logoAlt || `${brand.name} brand logo`}
                             fill
-                            sizes="(max-width: 640px) 224px, 320px"
-                            className="object-contain brightness-0"
+                            sizes="(max-width: 640px) 256px, 400px"
+                            className="lp-anchor__logo object-contain"
                           />
                         </div>
-                        <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#111111] mt-3">
+                        <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49] mt-3">
                           {brand.sublabel}
                         </p>
                       </div>
@@ -897,9 +824,22 @@ export default function LaPausaHomeExperience({
                   );
                 })}
 
-                {/* Translucent Frosted-Glass Bottom-Right Box (Exact Screenshot Style) */}
-                <div className="relative z-10 h-full flex items-end justify-end p-5 sm:p-7 pointer-events-none">
-                  <div className="pointer-events-auto w-full max-w-[380px] min-h-[186px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+                <div className="relative z-10 h-full flex items-end justify-end p-[clamp(16px,1.7vw,32px)] pointer-events-none">
+                  {activeBrand.brandKey === "asmaraty" ? (
+                    <a
+                      href="https://asmaraty.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lp-anchor__signature group pointer-events-auto flex flex-col gap-3 rounded-[18px] border border-white/25 bg-white/[0.14] px-6 py-4 text-white backdrop-blur-2xl shadow-2xl"
+                    >
+                      <span className="lp-anchor__signature-text">Signature of the Sea</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium group-hover:text-[#ffc261] transition-colors">
+                        Explore Asmaraty
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  ) : (
+                  <div key={activeBrand.id || activeBoatIdx} className="lp-anchor__info pointer-events-auto w-full max-w-[340px] min-h-[186px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
                     <div className="flex items-center justify-between gap-4">
                       <Anchor className="w-5 h-5 text-white/95 flex-shrink-0" />
                       <span className="font-luxurySans text-[10px] uppercase tracking-[0.2em] text-white/85">
@@ -919,56 +859,56 @@ export default function LaPausaHomeExperience({
                       </Link>
                     </div>
                   </div>
+                  )}
                 </div>
               </div>
             </div>
           </div>
+          <section className="lp-closing bg-[#000c18] text-white overflow-hidden text-center">
+            <video
+              key={ctaVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={ctaPoster}
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src={ctaVideo} type="video/mp4" />
+            </video>
+            <div className="lp-closing__scrim" />
+
+            <div className="lp-closing__copy relative z-10">
+              <p className="lp-closing__eyebrow">
+                {ctaTagline}
+              </p>
+              <h2 className="font-luxurySerif font-medium text-[clamp(32px,4.6vw,68px)] leading-[1.1] mt-[clamp(18px,2.4vh,30px)]">
+                {ctaTitle}
+              </h2>
+              <p className="lp-closing__text">
+                {ctaSubtitle}
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-4 mt-[clamp(24px,3.4vh,42px)]">
+                <button
+                  type="button"
+                  onClick={() => onOpenEnquiry && onOpenEnquiry(ctaPreselected)}
+                  className="lp-closing__action"
+                >
+                  {ctaBtn} →
+                </button>
+                <a
+                  href={ctaPhoneHref}
+                  className="lp-closing__action inline-flex items-center justify-center gap-2"
+                >
+                  <PhoneCall className="w-4 h-4" />
+                  <span dir="ltr">{ctaPhone}</span>
+                </a>
+              </div>
+            </div>
+          </section>
         </section>
+        <div id="contact" className="absolute bottom-0 h-screen pointer-events-none" />
       </div>
-
-      {/* ============ 6. AERIAL CLOSING CTA ============ */}
-      < section id="contact" className="relative py-28 lg:py-36 bg-[#000c18] text-white overflow-hidden text-center" >
-        <video
-          key={ctaVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={ctaPoster}
-          className="absolute inset-0 w-full h-full object-cover opacity-45"
-        >
-          <source src={ctaVideo} type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-[#000c18]/65" />
-
-        <div className="relative z-10 max-w-2xl mx-auto px-6" data-observe>
-          <p className="font-luxurySans text-[11px] uppercase tracking-[0.26em] text-[#e8af69] mb-3">
-            {ctaTagline}
-          </p>
-          <h2 className="font-luxurySerif text-4xl sm:text-6xl font-normal mb-5">
-            {ctaTitle}
-          </h2>
-          <p className="font-luxurySans text-sm sm:text-base text-white/80 mb-10">
-            {ctaSubtitle}
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => onOpenEnquiry && onOpenEnquiry(ctaPreselected)}
-              className="px-8 py-4 rounded-full bg-white text-[#001a2f] hover:bg-[#e8af69] hover:text-[#000c18] text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
-            >
-              {ctaBtn} →
-            </button>
-            <a
-              href={ctaPhoneHref}
-              className="px-8 py-4 rounded-full border border-white/40 hover:border-[#e8af69] text-white text-xs font-medium uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition-colors"
-            >
-              <PhoneCall className="w-4 h-4" />
-              <span dir="ltr">{ctaPhone}</span>
-            </a>
-          </div>
-        </div>
-      </section >
     </div >
   );
 }

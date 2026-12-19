@@ -301,7 +301,7 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
           isHomeExperience
-            ? "bg-transparent py-4 sm:py-5 text-white pointer-events-none"
+            ? "lp-home-header bg-transparent text-white pointer-events-none"
             : isLightHeader
             ? "bg-white/95 backdrop-blur-md border-b border-[#BFA06A]/25 py-3 shadow-sm text-[#1A1A1A]"
             : "bg-gradient-to-b from-black/60 via-black/20 to-transparent py-5 text-white"

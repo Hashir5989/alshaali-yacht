@@ -222,6 +222,13 @@ export default function LaPausaHomeExperience({
   // Use the shorter introduction for existing installs with the original seed copy.
   const originalIntro = "A luxury yacht is thousands of decisions, sculpted over years by master shipwrights who have to trust one another. Here in UAE, every hull answers to five decades of continuous Emirati composite shipbuilding mastery.";
   const heroBody = heroData?.body?.trim() === originalIntro ? t("hero_body") : heroData?.body || t("hero_body");
+  const heroBodyLines = heroBody === t("hero_body")
+    ? [
+      "Step aboard an Al Shaali yacht, handcrafted in Ajman",
+      "for long sunny days on the Arabian Gulf and quiet",
+      "evenings at anchor.",
+    ]
+    : [heroBody];
   const heroPrimaryLabel = heroData?.primaryCta?.label || t("hero_btn_fleet");
   const heroPrimaryHref = heroData?.primaryCta?.href || "#anchorages";
   const heroSecondaryLabel = heroData?.secondaryCta?.label || t("hero_btn_inquiry");
@@ -561,7 +568,17 @@ export default function LaPausaHomeExperience({
                 </a>
               </h1>
               <p className="font-luxurySans font-light text-[clamp(14px,1.32vw,16px)] text-white leading-[1.4] text-balance max-w-[410px] ms-auto">
-                {heroBody}
+                {heroBodyLines.map((line, index) => (
+                  <span
+                    key={`${line}-${index}`}
+                    className={`block lg:whitespace-nowrap ${heroBodyLines.length === 3 && index < 2
+                      ? "lp-hero__body-line--justified"
+                      : "text-right"
+                      }`}
+                  >
+                    {line}
+                  </span>
+                ))}
               </p>
             </div>
           </div>

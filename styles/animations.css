@@ -236,6 +236,7 @@
 .lp-experience p { text-align: inherit; }
 .lp-hero__copy { text-align: right; max-width: 490px; }
 .lp-hero__copy > :is(h1, p) { text-shadow: 0 2px 12px rgba(0,12,24,.55); }
+.lp-hero__body-line--justified { text-align: justify; text-align-last: justify; }
 .lp-feature-strip { display: flex; gap: 10px; flex-shrink: 0; }
 
 .lp-feature-card {

@@ -145,7 +145,7 @@ export default function LaPausaHomeExperience({
       badge: t("warrior_badge") || "Tournament Center Consoles",
       tagline: t("warrior_tagline") || "Tactical Center Consoles",
       description: BRAND_DESCRIPTION_MAP.warrior,
-      logoUrl: "/assets/brand-warrior.svg",
+      logoUrl: "/assets/brand-warrior.png",
       href: "/yachts",
     },
   ];
@@ -185,7 +185,7 @@ export default function LaPausaHomeExperience({
         matchKey === "glory"
           ? "/assets/glory-gold-showcase.png"
           : matchKey === "warrior"
-          ? "/assets/brand-warrior.svg"
+          ? "/assets/brand-warrior.png"
           : matchKey === "sysc"
           ? "/assets/brand-sysc.webp"
           : "/assets/asmaraty-showcase.png",
@@ -813,12 +813,15 @@ export default function LaPausaHomeExperience({
                             alt={brand.logoAlt || `${brand.name} brand logo`}
                             fill
                             sizes="(max-width: 640px) 256px, 400px"
-                            className="lp-anchor__logo object-contain"
+                            className={`lp-anchor__logo object-contain ${brand.brandKey === "warrior" ? "scale-[1.2]" : ""
+                              }`}
                           />
                         </div>
-                        <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49] mt-3">
-                          {brand.sublabel}
-                        </p>
+                        {brand.brandKey !== "warrior" && (
+                          <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49] mt-3">
+                            {brand.sublabel}
+                          </p>
+                        )}
                       </div>
                     </div>
                   );

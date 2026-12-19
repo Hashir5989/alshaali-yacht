@@ -163,7 +163,7 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
           label: "Warrior",
           description: "Tactical Tournament Offshore Craft",
           badge: "Tactical",
-          logoUrl: "/assets/brand-warrior.svg",
+          logoUrl: "/assets/brand-warrior.png",
           logoAlt: "Warrior logo",
           seedKey: "header-brands-warrior",
           href: "/yacht-categories/worrior-series",

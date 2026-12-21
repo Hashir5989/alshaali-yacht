@@ -151,7 +151,7 @@ export default function LaPausaHomeExperience({
   ];
 
   const BRAND_SHOWCASE_IMAGES = {
-    asmaraty: "/media/alshaali-showcase/asmaraty-cove.webp",
+    asmaraty: "/media/alshaali-showcase/asmaraty-arabian-sea.webp",
     glory: "/media/alshaali-showcase/hero-ain-dubai.jpg",
     warrior: "/media/yachts/calm-sea.png",
     sysc: "/media/yachts/calm-sea.png",

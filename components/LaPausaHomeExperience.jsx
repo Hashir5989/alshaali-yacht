@@ -458,11 +458,11 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    { x: -50, y: -100, video: loopPath("wake"), poster: "01" },
+    { x: -100, y: -100, video: loopPath("wake"), poster: "01" },
     { x: 50, y: -100, video: loopPath("salon"), poster: "02" },
     { x: -100, y: 0, video: loopPath("lounge"), poster: "04" },
     { x: 100, y: 0, video: loopPath("bow"), poster: "05" },
-    { x: -50, y: 100, video: loopPath("cabin"), poster: "07" },
+    { x: -100, y: 100, video: loopPath("cabin"), poster: "07" },
     { x: 50, y: 100, video: "/media/alshaali-showcase/showcase-video.mp4", poster: "08" },
   ];
 
@@ -591,7 +591,7 @@ export default function LaPausaHomeExperience({
           {/* Six tiles around the playing center video */}
           <div ref={mosaicGridRef} className="lp-mosaic-grid">
             {mosaicTiles.map(({ x, y, video, poster }) => (
-              <div key={video} className="lp-mosaic-tile" style={{ left: x + "%", top: y + "%" }}>
+              <div key={video} className="lp-mosaic-tile" style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
                 <video muted loop playsInline preload="none" src={video}
                   poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
               </div>

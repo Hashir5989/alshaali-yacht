@@ -151,7 +151,7 @@ export default function LaPausaHomeExperience({
   ];
 
   const BRAND_SHOWCASE_IMAGES = {
-    asmaraty: "/media/alshaali-showcase/hero-atlantis-royal.jpg",
+    asmaraty: "/media/yachts/calm-sea.png",
     glory: "/media/alshaali-showcase/hero-ain-dubai.jpg",
     warrior: "/media/yachts/calm-sea.png",
     sysc: "/media/yachts/calm-sea.png",
@@ -190,9 +190,9 @@ export default function LaPausaHomeExperience({
           ? "/assets/brand-sysc.webp"
           : "/assets/asmaraty-showcase.png",
       showcaseImageUrl:
-        b.imageUrl ||
-        BRAND_SHOWCASE_IMAGES[matchKey] ||
-        "/media/yachts/calm-sea.png",
+        matchKey === "asmaraty"
+          ? BRAND_SHOWCASE_IMAGES.asmaraty
+          : b.imageUrl || BRAND_SHOWCASE_IMAGES[matchKey] || "/media/yachts/calm-sea.png",
       description:
         b.description ||
         BRAND_DESCRIPTION_MAP[matchKey] ||

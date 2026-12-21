@@ -287,6 +287,9 @@
 
 /* Sections 2, 3, 4: Pinned Journey + Reel + 3x3 Mosaic Zoom-Out */
 .lp-journey-scroll {
+  /* Reserve space below the sticky viewport for the wider 16:9 bottom pair. */
+  --bottom-extension: max(0px, 28.125vw + 5.25px - 100vh / 3);
+  margin-bottom: var(--bottom-extension);
   position: relative;
   z-index: 5;
   height: 900vh;
@@ -301,7 +304,8 @@
   top: 0;
   height: 100vh;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
+  clip-path: inset(0 0 calc(-1 * var(--bottom-extension)));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -320,6 +324,17 @@
   width: 100%;
   height: 100%;
   clip-path: var(--tile-clip);
+}
+
+/* The overview scales the tile dimensions and insets down to one third. */
+.lp-mosaic-tile--bottom {
+  height: calc(100% + 3 * var(--bottom-extension));
+  box-sizing: border-box;
+  padding: 18px;
+}
+.lp-mosaic-tile--bottom video {
+  display: block;
+  object-fit: contain;
 }
 
 .lp-journey-stage {

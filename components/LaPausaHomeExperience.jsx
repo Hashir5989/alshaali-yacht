@@ -591,7 +591,8 @@ export default function LaPausaHomeExperience({
           {/* Six tiles around the playing center video */}
           <div ref={mosaicGridRef} className="lp-mosaic-grid">
             {mosaicTiles.map(({ x, y, video, poster }) => (
-              <div key={video} className="lp-mosaic-tile" style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
+              <div key={video} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
+                style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
                 <video muted loop playsInline preload="none" src={video}
                   poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
               </div>

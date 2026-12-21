@@ -823,7 +823,7 @@ export default function LaPausaHomeExperience({
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover"
                       />
-                      <div className="lp-anchor__logo-backdrop" aria-hidden="true" />
+                      <div className="lp-anchor__logo-backdrop" data-brand={brand.brandKey} aria-hidden="true" />
                       <div className="relative z-10 flex flex-col items-center text-center">
                         <div className="relative lp-anchor__mark w-56 sm:w-80 h-28 sm:h-40" data-brand={brand.brandKey}>
                           <Image

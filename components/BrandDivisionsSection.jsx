@@ -95,11 +95,6 @@ export default function BrandDivisionsSection({ content = null }) {
                 className="group flex flex-col items-center justify-between text-center cursor-pointer px-4 py-6 h-full transition-all duration-500 ease-out relative"
                 aria-label={isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
               >
-                {/* Division Badge */}
-                <span className="text-[9.5px] uppercase tracking-[0.26em] text-[#666666] group-hover:text-[#BFA06A] transition-colors duration-300 font-mono mb-4 block">
-                  {brand.badge}
-                </span>
-
                 {/* Borderless Logo Display with Smooth Lift & Warm Copper Aura */}
                 <div className="relative w-full h-20 sm:h-24 md:h-28 flex items-center justify-center my-3">
                   <div
@@ -123,7 +118,7 @@ export default function BrandDivisionsSection({ content = null }) {
                   </div>
                 </div>
 
-                {/* Slogan / Name below logo */}
+                {/* Explore label below logo */}
                 <div className="flex flex-col items-center mt-4">
                   <span className="font-luxurySans text-xs sm:text-[13.5px] tracking-wide text-[#666666] group-hover:text-[#1F1A1A] transition-colors duration-300 font-medium">
                     {isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}

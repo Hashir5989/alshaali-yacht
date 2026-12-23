@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Anchor, ArrowRight, PhoneCall } from "lucide-react";
+import { ArrowRight, PhoneCall } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { initLaPausaAnimations } from "@/lib/animations";
 import "@/styles/animations.css";
@@ -850,34 +850,22 @@ export default function LaPausaHomeExperience({
                       href="https://asmaraty.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="lp-anchor__signature group pointer-events-auto flex flex-col gap-3 rounded-[18px] border border-white/25 bg-white/[0.14] px-6 py-4 text-white backdrop-blur-2xl shadow-2xl"
+                      className="lp-anchor__info group pointer-events-auto w-[220px] min-h-[64px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white px-5 py-3 flex items-center justify-center shadow-2xl"
                     >
-                      <span className="lp-anchor__signature-text">Signature of the Sea</span>
                       <span className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium group-hover:text-[#ffc261] transition-colors">
-                        Explore Asmaraty
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        Explore {activeBrand.name}
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>
                     </a>
                   ) : (
-                  <div key={activeBrand.id || activeBoatIdx} className="lp-anchor__info pointer-events-auto w-full max-w-[340px] min-h-[186px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
-                    <div className="flex items-center justify-between gap-4">
-                      <Anchor className="w-5 h-5 text-white/95 flex-shrink-0" />
-                      <span className="font-luxurySans text-[10px] uppercase tracking-[0.2em] text-white/85">
-                        {activeBrand.badge || activeBrand.division}
-                      </span>
-                    </div>
-                    <div className="mt-5">
-                      <p className="font-luxurySans font-light text-[13px] sm:text-[13.5px] text-white/95 leading-[1.55]">
-                        {activeBrand.description}
-                      </p>
-                      <Link
-                        href={activeBrand.href || "/yachts"}
-                        className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-white hover:text-[#ffc261] mt-3 transition-colors"
-                      >
-                        <span>Explore {activeBrand.name}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
+                 <div key={activeBrand.id || activeBoatIdx} className="lp-anchor__info pointer-events-auto w-[220px] min-h-[64px] rounded-[18px] bg-white/[0.14] backdrop-blur-2xl border border-white/25 text-white px-5 py-3 flex items-center justify-center shadow-2xl">
+                   <Link
+                     href={activeBrand.href || "/yachts"}
+                     className="group inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-white hover:text-[#ffc261] transition-colors"
+                   >
+                     Explore {activeBrand.name}
+                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                   </Link>
                   </div>
                   )}
                 </div>

@@ -722,19 +722,12 @@
 .lp-anchor__logo {
   filter: drop-shadow(0 1px 1px rgba(0,26,47,.22));
 }
-.lp-anchor__mark:is([data-brand="asmaraty"], [data-brand="glory"]) {
+.lp-anchor__mark {
   width: min(240px, 30vh);
-  height: auto;
-}
-.lp-anchor__mark[data-brand="asmaraty"] { aspect-ratio: 1892 / 857; }
-.lp-anchor__mark[data-brand="glory"] { aspect-ratio: 1539 / 1183; }
-/* The gold artwork occupies 1183 of the PNG's 2464 vertical pixels. */
-.lp-anchor__mark[data-brand="glory"] img {
-  transform: scale(calc(2464 / 1183));
-  pointer-events: none;
+  aspect-ratio: 1;
 }
 @media (max-width: 1023px) {
-  .lp-anchor__mark:is([data-brand="asmaraty"], [data-brand="glory"]) {
+  .lp-anchor__mark {
     width: min(160px, 15vh);
   }
 }

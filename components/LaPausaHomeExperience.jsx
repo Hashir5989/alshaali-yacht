@@ -825,17 +825,16 @@ export default function LaPausaHomeExperience({
                       />
                       <div className="lp-anchor__logo-backdrop" data-brand={brand.brandKey} aria-hidden="true" />
                       <div className="relative z-10 flex flex-col items-center text-center">
-                        <div className="relative lp-anchor__mark w-56 sm:w-80 h-28 sm:h-40" data-brand={brand.brandKey}>
+                        <div className="relative lp-anchor__mark">
                           <Image
                             src={brand.logoUrl}
                             alt={brand.logoAlt || `${brand.name} brand logo`}
                             fill
-                            sizes="(max-width: 640px) 256px, 400px"
-                            className={`lp-anchor__logo object-contain ${brand.brandKey === "warrior" ? "scale-[1.2]" : ""
-                              }`}
+                            sizes="(max-width: 1023px) 160px, 240px"
+                            className="lp-anchor__logo object-contain"
                           />
                         </div>
-                        {brand.brandKey !== "warrior" && (
+                        {brand.brandKey === "sysc" && (
                           <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49] mt-3">
                             {brand.sublabel}
                           </p>

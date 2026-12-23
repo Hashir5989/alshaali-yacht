@@ -126,7 +126,7 @@ export default function BrandDivisionsSection({ content = null }) {
                 {/* Slogan / Name below logo */}
                 <div className="flex flex-col items-center mt-4">
                   <span className="font-luxurySans text-xs sm:text-[13.5px] tracking-wide text-[#666666] group-hover:text-[#1F1A1A] transition-colors duration-300 font-medium">
-                    {brand.tagline}
+                    {isAr ? `استكشف ${brand.name}` : `Explore ${brand.name}`}
                   </span>
 
                   {/* Animated Burnished Copper Underline Expansion */}

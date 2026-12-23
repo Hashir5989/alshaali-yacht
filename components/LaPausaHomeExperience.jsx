@@ -825,7 +825,7 @@ export default function LaPausaHomeExperience({
                       />
                       <div className="lp-anchor__logo-backdrop" data-brand={brand.brandKey} aria-hidden="true" />
                       <div className="relative z-10 flex flex-col items-center text-center">
-                        <div className="relative lp-anchor__mark">
+                        <div className="relative lp-anchor__mark" data-brand={brand.brandKey}>
                           <Image
                             src={brand.logoUrl}
                             alt={brand.logoAlt || `${brand.name} brand logo`}

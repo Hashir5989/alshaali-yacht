@@ -722,6 +722,14 @@
 .lp-anchor__logo {
   filter: drop-shadow(0 1px 1px rgba(0,26,47,.22));
 }
+/* Match the area enclosed by each logo's visible bounds to Asmaraty's.
+   Warrior also has uneven transparent margins. */
+.lp-anchor__mark[data-brand="glory"] .lp-anchor__logo {
+  transform: scale(.77);
+}
+.lp-anchor__mark[data-brand="warrior"] .lp-anchor__logo {
+  transform: translate(-1%, 1.83%) scale(.914);
+}
 .lp-anchor__mark {
   width: min(240px, 30vh);
   aspect-ratio: 1;

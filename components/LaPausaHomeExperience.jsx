@@ -458,12 +458,17 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    { x: -100, y: -100, video: loopPath("wake"), poster: "01" },
-    { x: 50, y: -100, video: loopPath("salon"), poster: "02" },
-    { x: -100, y: 0, video: loopPath("lounge"), poster: "04" },
-    { x: 100, y: 0, video: loopPath("bow"), poster: "05" },
-    { x: -100, y: 100, video: loopPath("cabin"), poster: "07" },
-    { x: 50, y: 100, video: "/media/alshaali-showcase/showcase-video.mp4", poster: "08" },
+    { x: -100, y: 0, image: "/media/alshaali-showcase/event-collage/showcase-05.jpg" },
+    { x: 100, y: 0, image: "/media/alshaali-showcase/event-collage/showcase-06.jpg" },
+    { x: -100, y: 100, image: "/media/alshaali-showcase/event-collage/showcase-07.jpg" },
+    { x: 50, y: 100, image: "/media/alshaali-showcase/event-collage/showcase-08.jpg" },
+  ];
+
+  const topMosaicTiles = [
+    "/media/alshaali-showcase/event-collage/showcase-01.jpg",
+    "/media/alshaali-showcase/event-collage/showcase-02.jpg",
+    "/media/alshaali-showcase/event-collage/showcase-03.jpg",
+    "/media/alshaali-showcase/event-collage/showcase-04.jpg",
   ];
 
   const activeReel = reelItems[detailIdx % reelItems.length];
@@ -590,11 +595,17 @@ export default function LaPausaHomeExperience({
         <section className="lp-journey">
           {/* Six tiles around the playing center video */}
           <div ref={mosaicGridRef} className="lp-mosaic-grid">
-            {mosaicTiles.map(({ x, y, video, poster }) => (
-              <div key={video} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
+            <div className="lp-mosaic-top-row">
+              {topMosaicTiles.map((image) => (
+                <div key={image} className="lp-mosaic-top-row__tile">
+                  <Image src={image} alt="Al Shaali Marine event showcase" fill sizes="25vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+            {mosaicTiles.map(({ x, y, image }) => (
+              <div key={image} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
                 style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
-                <video muted loop playsInline preload="none" src={video}
-                  poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
+                <Image src={image} alt="Al Shaali Marine event showcase" fill sizes="100vw" className="object-cover" />
               </div>
             ))}
           </div>

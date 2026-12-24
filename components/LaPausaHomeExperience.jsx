@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, PhoneCall } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { initLaPausaAnimations } from "@/lib/animations";
+import LatestEventsSection from "@/components/LatestEventsSection";
 import "@/styles/animations.css";
 
 const FALLBACK_BOATS = [
@@ -872,6 +873,7 @@ export default function LaPausaHomeExperience({
               </div>
             </div>
           </div>
+          <LatestEventsSection />
           <section className="lp-closing bg-[#000c18] text-white overflow-hidden text-center">
             <video
               key={ctaVideo}

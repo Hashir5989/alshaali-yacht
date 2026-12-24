@@ -213,8 +213,8 @@ export default function LaPausaHomeExperience({
   const posterUrl =
     heroData?.posterUrl ||
     "/media/yachts/ea4e54_76f5e127f2b94afeb48cce9d48a57fb6f000.jpg";
-  const journeyVideoUrl = "/media/alshaali-showcase/as77-clip-2.mp4";
-  const journeyPosterUrl = "/media/alshaali-showcase/as77-clip-2-poster.jpg";
+  const journeyVideoUrl = "/media/alshaali-showcase/deck-boat-rocking.mp4";
+  const journeyPosterUrl = "/media/alshaali-showcase/deck-boat-rocking-poster.webp";
   const heroLocationStamp = heroData?.locationStamp || "EST. 1965 · AJMAN, UAE";
   const heroScrollCue = heroData?.scrollCueLabel || "Scroll For Experience";
   const heroTitle1 = heroData?.titleLine1 || t("hero_title_line1");

@@ -318,35 +318,6 @@
   pointer-events: none;
 }
 
-.lp-mosaic-top-row {
-  /* The overview scales this row to one-third, so 36px renders as the same 12px gap below. */
-  --mosaic-gap: 36px;
-  --mosaic-radius: 18px;
-  position: absolute;
-  top: -100%;
-  left: -100%;
-  width: 300%;
-  height: 100%;
-  box-sizing: border-box;
-  padding-bottom: 18px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--mosaic-gap);
-  padding: 0;
-}
-.lp-mosaic-top-row__tile {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: var(--mosaic-radius);
-}
-.lp-mosaic-top-row__tile :is(img, video) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .lp-mosaic-tile video { width: 100%; height: 100%; object-fit: cover; }
 .lp-mosaic-tile {
   position: absolute;

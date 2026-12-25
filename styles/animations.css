@@ -346,7 +346,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 clamp(20px, 5vw, 72px);
+  padding: 0;
   background: var(--lp-navy-950);
   will-change: transform;
 }
@@ -362,9 +362,12 @@
   height: 100%;
   object-fit: cover;
   filter: none;
-  transform: scale(1.02);
+  transform: scale(1);
   will-change: transform, opacity;
   transition: opacity 0.3s ease;
+}
+.lp-journey-stage.is-mosaic .lp-journey__video {
+  object-fit: cover;
 }
 
 .lp-journey__scrim {

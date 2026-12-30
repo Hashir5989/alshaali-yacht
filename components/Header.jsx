@@ -326,7 +326,7 @@ export default function Header({ headerItems: propItems = null, headerSettings: 
           <nav
             className={
               isHomeExperience
-                ? "hidden lg:flex items-center gap-6 xl:gap-8 rounded-full bg-[rgba(217,217,217,0.3)] backdrop-blur-[6px] px-7 py-[11px]"
+                ? "hidden lg:flex items-center gap-6 xl:gap-8 rounded-full bg-[#BFA06A] px-7 py-[11px]"
                 : "hidden lg:flex items-center gap-7 xl:gap-9"
             }
           >

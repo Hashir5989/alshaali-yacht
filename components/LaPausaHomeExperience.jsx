@@ -379,7 +379,12 @@ export default function LaPausaHomeExperience({
   const reelItems = [
     {
       title: "Welcome aboard",
-      clip: loopPath("lounge"),
+      photo: {
+        src: "/media/alshaali-showcase/salon-open-sea.webp",
+        alt: "Yacht salon overlooking the open sea",
+        width: 1536,
+        height: 1024,
+      },
       eyebrow: `${aboutMilestoneVal} · ${aboutTagline}`,
       heading: aboutTitle,
       copy: aboutParagraphs[0],
@@ -395,7 +400,8 @@ export default function LaPausaHomeExperience({
     },
     {
       title: "Custom New Build",
-      clip: loopPath("bow"),
+      clip: loopPath("bow-navy"),
+      poster: "/media/alshaali-showcase/collage-bow-navy.webp",
       eyebrow: shipyardData?.tagline || "Shipyard Engineering",
       heading: shipyardCaps[0]?.title || shipyardData?.title || "Custom New Build",
       copy: shipyardCaps[0]?.desc || shipyardData?.subtitle || t("shipyard_cap1_desc"),
@@ -430,7 +436,7 @@ export default function LaPausaHomeExperience({
     },
     {
       title: "Offshore & Twilight Cruising",
-      clip: loopPath("cruise"),
+      clip: loopPath("cruise-navy"),
       eyebrow: boats[1]?.division || "Performance & Stability",
       heading: boats[1]?.name || "Dolphin 40 (Center Console)",
       copy:
@@ -438,6 +444,7 @@ export default function LaPausaHomeExperience({
         shipyardCaps[2]?.desc ||
         t("shipyard_cap3_desc"),
       image: "/media/alshaali-showcase/gallery-02.jpg",
+      poster: "/media/alshaali-showcase/cruise-navy.webp",
       specs: [
         { label: "Length", value: boats[1]?.lengthLabel || "40 FT" },
         { label: "Category", value: boats[1]?.badge || "Offshore" },
@@ -465,11 +472,11 @@ export default function LaPausaHomeExperience({
   ];
 
   const mosaicTiles = [
-    { x: -100, y: -100, video: loopPath("wake"), poster: "01" },
+    { x: -100, y: -100, video: loopPath("glory-d47-night"), poster: "glory-d47-night" },
     { x: 50, y: -100, video: loopPath("salon"), poster: "02" },
     { x: -100, y: 0, image: "/media/alshaali-showcase/salon-open-sea.webp", alt: "Yacht salon overlooking the open sea" },
     { x: 100, y: 0, video: loopPath("bow-navy"), poster: "bow-navy" },
-    { x: -100, y: 100, video: loopPath("cabin"), poster: "07" },
+    { x: -100, y: 100, image: "/media/alshaali-showcase/collage-cabin.webp", alt: "Yacht cabin with a double bed and a sea view" },
     { x: 50, y: 100, video: loopPath("glory-d47"), poster: "glory-d47" },
   ];
 
@@ -601,7 +608,16 @@ export default function LaPausaHomeExperience({
               <div key={image || video} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
                 style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
                 {image ? (
-                  <Image src={image} alt={alt} fill sizes="max(40vw, 50vh)" quality={90} className="object-cover" />
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes={y > 0 ? "50vw" : "max(40vw, 50vh)"}
+                      quality={90}
+                      className={y > 0 ? "object-contain" : "object-cover"}
+                    />
+                  </div>
                 ) : (
                   <video muted loop playsInline preload="none" src={video}
                     poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
@@ -680,9 +696,16 @@ export default function LaPausaHomeExperience({
                           <div className="lp-reel-item__inner">
                             <div className="px-5 pb-4">
                               {item.clip ? (
-                                <video muted loop playsInline preload="none" poster={item.image} src={item.clip} />
+                                <video muted loop playsInline preload="none" poster={item.poster || item.image} src={item.clip} />
                               ) : (
-                                <Image src={item.image} alt={item.title} width={854} height={480} sizes="50vw" />
+                                <Image
+                                  src={item.photo?.src || item.image}
+                                  alt={item.photo?.alt || item.title}
+                                  width={item.photo?.width || 854}
+                                  height={item.photo?.height || 480}
+                                  sizes="(max-width: 900px) 90vw, 50vw"
+                                  quality={item.photo ? 90 : undefined}
+                                />
                               )}
                             </div>
                           </div>

@@ -374,18 +374,14 @@
   z-index: 0;
 }
 
-/* Fade in below the horizon and keep the white deck highlights bright. */
+/* Match the video's cover crop so the blue reaches both sides of the bow. */
 .lp-journey__video-wrap::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 37%,
-    rgba(0, 35, 139, 0.58) 51% 63%,
-    transparent 87%
-  );
+  background: rgba(0, 35, 139, 0.58);
+  mask: url("/assets/journey-water-mask.svg") center / cover no-repeat;
   mix-blend-mode: overlay;
 }
 
@@ -406,12 +402,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 12, 24, 0.4) 37%,
-    rgba(0, 12, 24, 0.36) 51% 63%,
-    rgba(0, 12, 24, 0.4) 87%
-  );
+  background: linear-gradient(rgba(0, 12, 24, 0.4) 37%, rgba(0, 12, 24, 0.36) 43%);
 }
 
 .lp-journey__lines, .lp-reel {

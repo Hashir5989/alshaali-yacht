@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <filter id="feather" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <!-- Follow the horizon and leave the bow clear of the water tint. -->
+  <path fill="white" filter="url(#feather)"
+        d="M-20 107 H500 V290 H470 C380 237 294 184 240 184 S100 237 10 290 H-20 Z"/>
+</svg>

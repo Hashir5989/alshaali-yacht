@@ -158,6 +158,12 @@ export default function LaPausaHomeExperience({
     sysc: "/media/yachts/calm-sea.png",
   };
 
+  const BRAND_TITLES = {
+    asmaraty: "Yacht Series",
+    glory: "Luxury Power Boats",
+    warrior: "Center Console",
+  };
+
   const BRAND_SUBLABELS = {
     asmaraty: "YACHTS",
     glory: "POWER BOATS",
@@ -461,8 +467,8 @@ export default function LaPausaHomeExperience({
   const mosaicTiles = [
     { x: -100, y: -100, video: loopPath("wake"), poster: "01" },
     { x: 50, y: -100, video: loopPath("salon"), poster: "02" },
-    { x: -100, y: 0, video: loopPath("lounge"), poster: "04" },
-    { x: 100, y: 0, video: loopPath("bow"), poster: "05" },
+    { x: -100, y: 0, image: "/media/alshaali-showcase/salon-open-sea.webp", alt: "Yacht salon overlooking the open sea" },
+    { x: 100, y: 0, video: loopPath("bow-navy"), poster: "bow-navy" },
     { x: -100, y: 100, video: loopPath("cabin"), poster: "07" },
     { x: 50, y: 100, video: loopPath("glory-d47"), poster: "glory-d47" },
   ];
@@ -591,11 +597,15 @@ export default function LaPausaHomeExperience({
         <section className="lp-journey">
           {/* Six tiles around the playing center video */}
           <div ref={mosaicGridRef} className="lp-mosaic-grid">
-            {mosaicTiles.map(({ x, y, video, poster }) => (
-              <div key={video} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
+            {mosaicTiles.map(({ x, y, video, poster, image, alt }) => (
+              <div key={image || video} className={y > 0 ? "lp-mosaic-tile lp-mosaic-tile--bottom" : "lp-mosaic-tile"}
                 style={{ left: x + "%", top: y + "%", width: y === 0 ? "100%" : "150%" }}>
-                <video muted loop playsInline preload="none" src={video}
-                  poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
+                {image ? (
+                  <Image src={image} alt={alt} fill sizes="max(40vw, 50vh)" quality={90} className="object-cover" />
+                ) : (
+                  <video muted loop playsInline preload="none" src={video}
+                    poster={"/media/alshaali-showcase/collage-" + poster + ".webp"} />
+                )}
               </div>
             ))}
           </div>
@@ -774,9 +784,9 @@ export default function LaPausaHomeExperience({
                         <button
                           type="button"
                           onClick={() => selectBoat(idx)}
-                          className="font-luxurySerif font-medium uppercase text-[clamp(24px,2.5vw,40px)] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
+                          className="font-luxurySerif font-medium uppercase text-[min(24px,5.4vw)] lg:text-[clamp(24px,2.5vw,40px)] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
                         >
-                          {brand.name}
+                          {BRAND_TITLES[brand.brandKey] || brand.name}
                         </button>
                       </li>
                     );

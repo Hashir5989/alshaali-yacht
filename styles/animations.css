@@ -681,7 +681,7 @@
   .lp-anchor__stage > :last-child { min-height: 0; flex: 1; }
   .lp-anchor__stage .lp-anchor__wheel { --anchor-row: clamp(29px,4vh,40px); margin: 0; }
   .lp-anchor__stage .lp-anchor__img-layer .relative { max-height: 12vh; }
-  .lp-anchor__stage .lp-anchor__info { min-height: 108px; padding: 13px 15px; max-width: 210px; }
+  .lp-anchor__stage .lp-anchor__info { min-height: 48px; padding: 10px 15px; max-width: 210px; }
   .lp-anchor__info > div:first-child span { display: none; }
   .lp-anchor__info p {
     display: -webkit-box;
@@ -701,7 +701,6 @@
     min-height: 44px;
   }
   .lp-anchor__info a { margin: 0; }
-  .lp-anchor__stage .lp-anchor__img-layer { padding-bottom: 14vh; }
 }
 @media (max-width: 1023px) and (max-height: 800px) {
   .lp-anchor__stage > :first-child p:nth-child(2) { display: none; }
@@ -772,12 +771,12 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 64% 42% at 50% 30%, #f7fbff 0%, rgba(239,247,252,.88) 48%, transparent 100%),
+    radial-gradient(ellipse 64% 42% at center, #f7fbff 0%, rgba(239,247,252,.88) 48%, transparent 100%),
     linear-gradient(180deg, rgba(204,222,235,.96), rgba(203,222,235,.7) 47%, rgba(7,38,63,.16) 74%, rgba(0,12,24,.52));
 }
 .lp-anchor__logo-backdrop[data-brand="asmaraty"] {
   background:
-    radial-gradient(ellipse 62% 35% at 50% 30%, rgba(255, 248, 232, .85), transparent),
+    radial-gradient(ellipse 62% 35% at center, rgba(255, 248, 232, .85), transparent),
     linear-gradient(180deg, rgba(255, 248, 232, .18), transparent 50%, rgba(0, 17, 31, .62));
 }
 .lp-anchor__logo {

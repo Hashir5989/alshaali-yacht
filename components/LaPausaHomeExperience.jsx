@@ -813,7 +813,7 @@ export default function LaPausaHomeExperience({
                   return (
                     <div
                       key={brand.id || idx}
-                      className={`lp-anchor__img-layer flex flex-col items-center justify-center pb-44 sm:pb-52 px-8 ${
+                      className={`lp-anchor__img-layer flex flex-col items-center justify-center px-8 ${
                         shown ? "is-active" : ""
                       }`}
                     >
@@ -836,7 +836,7 @@ export default function LaPausaHomeExperience({
                           />
                         </div>
                         {brand.brandKey === "sysc" && (
-                          <p className="font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49] mt-3">
+                          <p className="absolute top-[85%] mt-1 whitespace-nowrap font-luxurySans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#082B49]">
                             {brand.sublabel}
                           </p>
                         )}

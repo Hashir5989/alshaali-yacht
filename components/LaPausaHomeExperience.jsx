@@ -336,7 +336,7 @@ export default function LaPausaHomeExperience({
       mosaicCaptionEl: mosaicCaptionRef.current,
       anchorScrollEl: anchorScrollRef.current,
       frameCount: 360,
-      framePath: (n) => `/assets/frames/frame_${String(n).padStart(4, "0")}.webp`,
+      detailFramePath: (n) => `/assets/frames/4k/frame_${String(n).padStart(4, "0")}.webp`,
       onFramesReady: () => setLoaderDone(true),
       specs: [
         { value: Number(String(aboutMilestoneVal).replace(/\D/g, "")) || 1965, suffix: "", label: aboutMilestoneLbl },
@@ -813,6 +813,7 @@ export default function LaPausaHomeExperience({
                   return (
                     <div
                       key={brand.id || idx}
+                      data-brand={brand.brandKey}
                       className={`lp-anchor__img-layer flex flex-col items-center justify-center px-8 ${
                         shown ? "is-active" : ""
                       }`}
@@ -820,6 +821,7 @@ export default function LaPausaHomeExperience({
                       <Image
                         src={brand.showcaseImageUrl || "/media/yachts/calm-sea.png"}
                         alt={brand.name}
+                        loading={brand.brandKey === "asmaraty" ? "eager" : "lazy"}
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"
                         className="object-cover"
@@ -831,7 +833,7 @@ export default function LaPausaHomeExperience({
                             src={brand.logoUrl}
                             alt={brand.logoAlt || `${brand.name} brand logo`}
                             fill
-                            sizes="(max-width: 1023px) 160px, 240px"
+                            sizes="(max-width: 1023px) min(200px, 20vh, 55vw), min(320px, 40vh)"
                             className="lp-anchor__logo object-contain"
                           />
                         </div>

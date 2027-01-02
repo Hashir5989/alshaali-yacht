@@ -464,7 +464,7 @@ export default function LaPausaHomeExperience({
     { x: -100, y: 0, video: loopPath("lounge"), poster: "04" },
     { x: 100, y: 0, video: loopPath("bow"), poster: "05" },
     { x: -100, y: 100, video: loopPath("cabin"), poster: "07" },
-    { x: 50, y: 100, video: "/media/alshaali-showcase/showcase-video.mp4", poster: "08" },
+    { x: 50, y: 100, video: loopPath("glory-d47"), poster: "glory-d47" },
   ];
 
   const activeReel = reelItems[detailIdx % reelItems.length];

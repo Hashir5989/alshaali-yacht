@@ -774,7 +774,7 @@ export default function LaPausaHomeExperience({
                         <button
                           type="button"
                           onClick={() => selectBoat(idx)}
-                          className="font-luxurySerif font-medium text-[clamp(24px,2.5vw,40px)] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
+                          className="font-luxurySerif font-medium uppercase text-[clamp(24px,2.5vw,40px)] text-[rgba(0,26,47,0.92)] whitespace-nowrap truncate max-w-full px-2"
                         >
                           {brand.name}
                         </button>
